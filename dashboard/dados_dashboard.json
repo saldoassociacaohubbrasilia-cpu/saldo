@@ -1,0 +1,3762 @@
+{
+ "meta": {
+  "data_referencia": "09/12/2026",
+  "gerado_em": "09/12/2026 15:48",
+  "fonte": "Planilha de Checagem e Controle Operacional + API Ludos Pro (extração de 09/12/2026)",
+  "curso": "Trilha Saldo+ (CourseId 41)",
+  "regras": {
+   "estudante_2s": "turma vinculada ao curso 41, com professor responsável (managerId), fora da conta de teste e dos grupos excluídos; sem filtro de status (todos bloqueados no encerramento em 30/11/2026)",
+   "engajado": "progresso > 0",
+   "concluinte": "progresso = 100",
+   "ativacao": "engajados ÷ inscritos",
+   "retencao": "concluintes ÷ engajados",
+   "nota": "média da melhor tentativa concluída de cada atividade, por módulo; nota do estudante = média dos módulos",
+   "ranking_2s": "(ativação + concluintes÷inscritos + nota média) ÷ 3",
+   "itf": "(média dos 5 itens de frequência comuns ao pré e ao pós − 1) ÷ 4 × 100",
+   "formularios": "pré = Formulário Inicial/T0; pós = Formulário Final/T1 em base única (digital + impresso)"
+  }
+ },
+ "ciclos": {
+  "piloto": {
+   "nome": "Piloto",
+   "meta": 100,
+   "inscritos": 333,
+   "engajados": 88,
+   "concluintes": 29,
+   "escolas": 2,
+   "turmas": null,
+   "professores": null,
+   "nota_media": null,
+   "fonte": "números validados pela equipe (fixos)",
+   "ativacao": 26.4,
+   "retencao": 33.0,
+   "concluintes_sobre_inscritos": 8.7,
+   "atingimento_meta": 333.0,
+   "motivo_nota": "nota da plataforma não registrada para o Piloto",
+   "motivo_professores": "contagem de professores não consta nos números validados"
+  },
+  "s1": {
+   "nome": "1º Semestre 2026",
+   "meta": 500,
+   "inscritos": 1096,
+   "engajados": 504,
+   "concluintes": 168,
+   "escolas": 8,
+   "turmas": 33,
+   "professores": null,
+   "nota_media": null,
+   "fonte": "números validados pela equipe (fixos)",
+   "ativacao": 46.0,
+   "retencao": 33.3,
+   "concluintes_sobre_inscritos": 15.3,
+   "atingimento_meta": 219.2,
+   "motivo_nota": "estudantes do 1º semestre não estão mais na API; nota não consta nos números validados",
+   "motivo_professores": "contagem de professores não consta nos números validados"
+  },
+  "s2": {
+   "nome": "2º Semestre 2026",
+   "meta": null,
+   "inscritos": 555,
+   "engajados": 366,
+   "concluintes": 140,
+   "escolas": 6,
+   "turmas": 21,
+   "professores": 8,
+   "nota_media": 97.7,
+   "fonte": "API Ludos Pro (extração de 09/12/2026)",
+   "ativacao": 65.9,
+   "retencao": 38.3,
+   "concluintes_sobre_inscritos": 25.2,
+   "atingimento_meta": null,
+   "motivo_meta": "meta do 2º semestre não informada"
+  }
+ },
+ "acumulado": {
+  "escolas_distintas_1s_2s": 11,
+  "escolas_por_ciclo": {
+   "piloto": 2,
+   "s1": 8,
+   "s2": 6
+  },
+  "turmas_soma": 54,
+  "turmas_obs": "Piloto sem contagem de turmas registrada",
+  "professores_s2": 8,
+  "professores_obs": "Piloto e 1º semestre sem contagem validada",
+  "estudantes_mobilizados": 1984,
+  "estudantes_obs": "soma de inscrições nos 3 ciclos"
+ },
+ "s1": {
+  "fonte_detalhe": "Dashboard publicado do 1º semestre (saldoassociacaohubbrasilia-cpu.github.io/saldo/)",
+  "escolas": [
+   {
+    "escola": "CED 104 Recanto das Emas",
+    "ativacao": 88.9,
+    "inscritos": 189,
+    "lat": -15.9006715,
+    "lng": -48.0715538
+   },
+   {
+    "escola": "CEMI Taguatinga",
+    "ativacao": 70.6,
+    "inscritos": 102,
+    "lat": -15.8043094,
+    "lng": -48.1002538
+   },
+   {
+    "escola": "CED 01 Itapoã",
+    "ativacao": 64.4,
+    "inscritos": 270,
+    "lat": -15.7505399,
+    "lng": -47.7614468
+   },
+   {
+    "escola": "CED Jardins Mangueiral",
+    "ativacao": 49.1,
+    "inscritos": 116,
+    "lat": -15.8903233,
+    "lng": -47.811984
+   },
+   {
+    "escola": "CED Incra 08",
+    "ativacao": 35.5,
+    "inscritos": 76,
+    "lat": -15.7435291,
+    "lng": -48.1701137
+   },
+   {
+    "escola": "CED Pompílio Marques de Souza",
+    "ativacao": 6.2,
+    "inscritos": 48,
+    "lat": -15.5990458,
+    "lng": -47.6829676
+   },
+   {
+    "escola": "CEMAB",
+    "ativacao": 2.1,
+    "inscritos": 144,
+    "lat": -15.8363812,
+    "lng": -48.0539054
+   },
+   {
+    "escola": "CEM 03 Ceilândia",
+    "ativacao": 0.0,
+    "inscritos": 151,
+    "lat": -15.8264226,
+    "lng": -48.0964692
+   }
+  ],
+  "turmas": [
+   {
+    "turma": "CED 104 Recanto - C",
+    "ativacao": 96.9
+   },
+   {
+    "turma": "CED 104 Recanto - B",
+    "ativacao": 93.9
+   },
+   {
+    "turma": "CED 104 Recanto - A",
+    "ativacao": 90.3
+   },
+   {
+    "turma": "CED 104 Recanto - H",
+    "ativacao": 90.3
+   },
+   {
+    "turma": "CED 104 Recanto - G",
+    "ativacao": 87.5
+   },
+   {
+    "turma": "ITAPOÃ - C",
+    "ativacao": 79.5
+   },
+   {
+    "turma": "ITAPOÃ - D",
+    "ativacao": 79.4
+   },
+   {
+    "turma": "Incra 08 - A",
+    "ativacao": 78.8
+   },
+   {
+    "turma": "ITAPOÃ - E",
+    "ativacao": 78.1
+   },
+   {
+    "turma": "CEMI Tag. - A",
+    "ativacao": 77.8
+   },
+   {
+    "turma": "ITAPOÃ - A",
+    "ativacao": 75.0
+   },
+   {
+    "turma": "CED 104 Recanto - I",
+    "ativacao": 73.3
+   },
+   {
+    "turma": "ITAPOÃ - B",
+    "ativacao": 71.1
+   },
+   {
+    "turma": "CEMI Tag. - C",
+    "ativacao": 66.7
+   },
+   {
+    "turma": "CEMI Tag. - E",
+    "ativacao": 66.7
+   },
+   {
+    "turma": "ITAPOÃ - G",
+    "ativacao": 66.7
+   },
+   {
+    "turma": "Jardins Mang. - D",
+    "ativacao": 64.9
+   },
+   {
+    "turma": "ITAPOÃ - F",
+    "ativacao": 54.5
+   },
+   {
+    "turma": "Jardins Mang. - C",
+    "ativacao": 50.0
+   },
+   {
+    "turma": "Jardins Mang. - B",
+    "ativacao": 32.4
+   },
+   {
+    "turma": "Pompílio M.S. - A",
+    "ativacao": 8.0
+   },
+   {
+    "turma": "Cemab - B",
+    "ativacao": 5.6
+   },
+   {
+    "turma": "Pompílio M.S. - C",
+    "ativacao": 4.3
+   },
+   {
+    "turma": "Incra 08 - B",
+    "ativacao": 3.8
+   },
+   {
+    "turma": "Cemab - A",
+    "ativacao": 2.9
+   },
+   {
+    "turma": "Incra 08 - Av",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "ITAPOÃ - K",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "CEM 03 Ceil. - C",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "CEM 03 Ceil. - D",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "CEM 03 Ceil. - E",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "CEM 03 Ceil. - F",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "Cemab - H",
+    "ativacao": 0.0
+   },
+   {
+    "turma": "Cemab - I",
+    "ativacao": 0.0
+   }
+  ],
+  "podio_premiacao": [
+   "CED 104 Recanto das Emas",
+   "CED 01 Itapoã",
+   "CED Jardins Mangueiral"
+  ],
+  "modulos": {
+   "valor": null,
+   "status": "pendente",
+   "motivo": "Estudantes do 1º semestre não estão mais na API; distribuição por módulo não foi registrada."
+  },
+  "engajamento_espontaneo": {
+   "valor": null,
+   "status": "pendente",
+   "motivo": "Jogadas do 1º semestre não estão mais na API."
+  },
+  "formulario_publicado": {
+   "itf_3_dimensoes_1a5": {
+    "T0": 3.71,
+    "T1": 3.9,
+    "n_T0": 142,
+    "n_T1": 137
+   },
+   "dimensoes": {
+    "Conhecimento": [
+     3.88,
+     4.09
+    ],
+    "Comportamento": [
+     3.67,
+     3.87
+    ],
+    "Planejamento": [
+     3.57,
+     3.73
+    ]
+   }
+  }
+ },
+ "s2": {
+  "totais": {
+   "inscritos": 555,
+   "engajados": 366,
+   "concluintes": 140,
+   "ativacao": 65.9,
+   "retencao": 38.3,
+   "concluintes_sobre_inscritos": 25.2,
+   "nota_media": 97.7
+  },
+  "escolas": [
+   {
+    "inscritos": 17,
+    "engajados": 17,
+    "concluintes": 17,
+    "ativacao": 100.0,
+    "retencao": 100.0,
+    "concluintes_sobre_inscritos": 100.0,
+    "nota_media": 95.8,
+    "escola": "CED Incra 08",
+    "turmas": 1,
+    "professores": 1,
+    "lat": -15.7404,
+    "lng": -48.1704,
+    "engajamento_espontaneo": 100.0,
+    "indice_ranking": 98.6,
+    "posicao": 1
+   },
+   {
+    "inscritos": 115,
+    "engajados": 84,
+    "concluintes": 42,
+    "ativacao": 73.0,
+    "retencao": 50.0,
+    "concluintes_sobre_inscritos": 36.5,
+    "nota_media": 97.1,
+    "escola": "CEMAB",
+    "turmas": 3,
+    "professores": 1,
+    "lat": -15.8368,
+    "lng": -48.0528,
+    "engajamento_espontaneo": 71.4,
+    "indice_ranking": 68.9,
+    "posicao": 2
+   },
+   {
+    "inscritos": 218,
+    "engajados": 160,
+    "concluintes": 59,
+    "ativacao": 73.4,
+    "retencao": 36.9,
+    "concluintes_sobre_inscritos": 27.1,
+    "nota_media": 97.8,
+    "escola": "CED 01 Itapoã",
+    "turmas": 7,
+    "professores": 2,
+    "lat": -15.7483,
+    "lng": -47.7592,
+    "engajamento_espontaneo": 41.2,
+    "indice_ranking": 66.1,
+    "posicao": 3
+   },
+   {
+    "inscritos": 44,
+    "engajados": 31,
+    "concluintes": 0,
+    "ativacao": 70.5,
+    "retencao": 0.0,
+    "concluintes_sobre_inscritos": 0.0,
+    "nota_media": 99.0,
+    "escola": "CEMI 310",
+    "turmas": 2,
+    "professores": 1,
+    "lat": -16.0122,
+    "lng": -48.0142,
+    "engajamento_espontaneo": 3.2,
+    "indice_ranking": 56.5,
+    "posicao": 4
+   },
+   {
+    "inscritos": 107,
+    "engajados": 56,
+    "concluintes": 15,
+    "ativacao": 52.3,
+    "retencao": 26.8,
+    "concluintes_sobre_inscritos": 14.0,
+    "nota_media": 98.5,
+    "escola": "CEDLAN",
+    "turmas": 6,
+    "professores": 2,
+    "lat": -15.7386,
+    "lng": -47.8594,
+    "engajamento_espontaneo": 26.8,
+    "indice_ranking": 54.9,
+    "posicao": 5
+   },
+   {
+    "inscritos": 54,
+    "engajados": 18,
+    "concluintes": 7,
+    "ativacao": 33.3,
+    "retencao": 38.9,
+    "concluintes_sobre_inscritos": 13.0,
+    "nota_media": 97.3,
+    "escola": "CED 17 CEI",
+    "turmas": 2,
+    "professores": 1,
+    "lat": -15.815,
+    "lng": -48.1072,
+    "engajamento_espontaneo": 44.4,
+    "indice_ranking": 47.9,
+    "posicao": 6
+   }
+  ],
+  "professores": [
+   {
+    "inscritos": 17,
+    "engajados": 17,
+    "concluintes": 17,
+    "ativacao": 100.0,
+    "retencao": 100.0,
+    "concluintes_sobre_inscritos": 100.0,
+    "nota_media": 95.8,
+    "professor": "Schneyder H.",
+    "escola": "CED Incra 08",
+    "indice_ranking": 98.6,
+    "posicao": 1
+   },
+   {
+    "inscritos": 56,
+    "engajados": 38,
+    "concluintes": 27,
+    "ativacao": 67.9,
+    "retencao": 71.1,
+    "concluintes_sobre_inscritos": 48.2,
+    "nota_media": 97.4,
+    "professor": "Marcelo S.",
+    "escola": "CED 01 Itapoã",
+    "indice_ranking": 71.2,
+    "posicao": 2
+   },
+   {
+    "inscritos": 115,
+    "engajados": 84,
+    "concluintes": 42,
+    "ativacao": 73.0,
+    "retencao": 50.0,
+    "concluintes_sobre_inscritos": 36.5,
+    "nota_media": 97.1,
+    "professor": "Welligton L.",
+    "escola": "CEMAB",
+    "indice_ranking": 68.9,
+    "posicao": 3
+   },
+   {
+    "inscritos": 162,
+    "engajados": 122,
+    "concluintes": 32,
+    "ativacao": 75.3,
+    "retencao": 26.2,
+    "concluintes_sobre_inscritos": 19.8,
+    "nota_media": 97.9,
+    "professor": "Fabiana R.",
+    "escola": "CED 01 Itapoã",
+    "indice_ranking": 64.3,
+    "posicao": 4
+   },
+   {
+    "inscritos": 75,
+    "engajados": 42,
+    "concluintes": 12,
+    "ativacao": 56.0,
+    "retencao": 28.6,
+    "concluintes_sobre_inscritos": 16.0,
+    "nota_media": 98.6,
+    "professor": "Suene M.",
+    "escola": "CEDLAN",
+    "indice_ranking": 56.9,
+    "posicao": 5
+   },
+   {
+    "inscritos": 44,
+    "engajados": 31,
+    "concluintes": 0,
+    "ativacao": 70.5,
+    "retencao": 0.0,
+    "concluintes_sobre_inscritos": 0.0,
+    "nota_media": 99.0,
+    "professor": "Michelle T.",
+    "escola": "CEMI 310",
+    "indice_ranking": 56.5,
+    "posicao": 6
+   },
+   {
+    "inscritos": 32,
+    "engajados": 14,
+    "concluintes": 3,
+    "ativacao": 43.8,
+    "retencao": 21.4,
+    "concluintes_sobre_inscritos": 9.4,
+    "nota_media": 98.1,
+    "professor": "Sandra R.",
+    "escola": "CEDLAN",
+    "indice_ranking": 50.4,
+    "posicao": 7
+   },
+   {
+    "inscritos": 54,
+    "engajados": 18,
+    "concluintes": 7,
+    "ativacao": 33.3,
+    "retencao": 38.9,
+    "concluintes_sobre_inscritos": 13.0,
+    "nota_media": 97.3,
+    "professor": "Isabel O.",
+    "escola": "CED 17 CEI",
+    "indice_ranking": 47.9,
+    "posicao": 8
+   }
+  ],
+  "turmas": [
+   {
+    "inscritos": 34,
+    "engajados": 23,
+    "concluintes": 0,
+    "ativacao": 67.6,
+    "retencao": 0.0,
+    "concluintes_sobre_inscritos": 0.0,
+    "nota_media": 98.3,
+    "turma": "CED 01 ITAPOÃ Turma H",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     64.7,
+     64.7,
+     64.7,
+     50.0,
+     50.0,
+     47.1,
+     41.2,
+     38.2,
+     29.4,
+     23.5,
+     17.6,
+     5.9,
+     5.9,
+     5.9,
+     5.9,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "inscritos": 32,
+    "engajados": 25,
+    "concluintes": 6,
+    "ativacao": 78.1,
+    "retencao": 24.0,
+    "concluintes_sobre_inscritos": 18.8,
+    "nota_media": 98.3,
+    "turma": "CED 01 ITAPOÃ Turma I",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     75.0,
+     71.9,
+     65.6,
+     65.6,
+     56.2,
+     43.8,
+     37.5,
+     34.4,
+     34.4,
+     28.1,
+     21.9,
+     21.9,
+     21.9,
+     21.9,
+     18.8,
+     18.8,
+     18.8,
+     18.8,
+     18.8,
+     18.8
+    ]
+   },
+   {
+    "inscritos": 29,
+    "engajados": 21,
+    "concluintes": 11,
+    "ativacao": 72.4,
+    "retencao": 52.4,
+    "concluintes_sobre_inscritos": 37.9,
+    "nota_media": 96.8,
+    "turma": "CED 01 ITAPOÃ Turma J",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     72.4,
+     69.0,
+     69.0,
+     69.0,
+     65.5,
+     55.2,
+     55.2,
+     55.2,
+     55.2,
+     55.2,
+     51.7,
+     41.4,
+     37.9,
+     37.9,
+     37.9,
+     37.9,
+     37.9,
+     37.9,
+     37.9,
+     37.9
+    ]
+   },
+   {
+    "inscritos": 30,
+    "engajados": 21,
+    "concluintes": 1,
+    "ativacao": 70.0,
+    "retencao": 4.8,
+    "concluintes_sobre_inscritos": 3.3,
+    "nota_media": 98.4,
+    "turma": "CED 01 ITAPOÃ Turma K",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     70.0,
+     50.0,
+     33.3,
+     23.3,
+     16.7,
+     16.7,
+     16.7,
+     13.3,
+     13.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3,
+     3.3
+    ]
+   },
+   {
+    "inscritos": 37,
+    "engajados": 32,
+    "concluintes": 14,
+    "ativacao": 86.5,
+    "retencao": 43.8,
+    "concluintes_sobre_inscritos": 37.8,
+    "nota_media": 97.8,
+    "turma": "CED 01 ITAPOÃ Turma L",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     86.5,
+     83.8,
+     78.4,
+     75.7,
+     73.0,
+     73.0,
+     70.3,
+     67.6,
+     67.6,
+     62.2,
+     59.5,
+     54.1,
+     48.6,
+     45.9,
+     45.9,
+     43.2,
+     40.5,
+     37.8,
+     37.8,
+     37.8
+    ]
+   },
+   {
+    "inscritos": 30,
+    "engajados": 22,
+    "concluintes": 20,
+    "ativacao": 73.3,
+    "retencao": 90.9,
+    "concluintes_sobre_inscritos": 66.7,
+    "nota_media": 96.6,
+    "turma": "CED 01 ITAPOÃ Turma M",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     73.3,
+     73.3,
+     70.0,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7,
+     66.7
+    ]
+   },
+   {
+    "inscritos": 26,
+    "engajados": 16,
+    "concluintes": 7,
+    "ativacao": 61.5,
+    "retencao": 43.8,
+    "concluintes_sobre_inscritos": 26.9,
+    "nota_media": 98.5,
+    "turma": "CED 01 ITAPOÃ Turma N",
+    "escola": "CED 01 Itapoã",
+    "modulos_concluidos_pct": [
+     61.5,
+     57.7,
+     53.8,
+     42.3,
+     34.6,
+     34.6,
+     30.8,
+     30.8,
+     30.8,
+     30.8,
+     26.9,
+     26.9,
+     26.9,
+     26.9,
+     26.9,
+     26.9,
+     26.9,
+     26.9,
+     26.9,
+     26.9
+    ]
+   },
+   {
+    "inscritos": 27,
+    "engajados": 5,
+    "concluintes": 0,
+    "ativacao": 18.5,
+    "retencao": 0.0,
+    "concluintes_sobre_inscritos": 0.0,
+    "nota_media": 99.2,
+    "turma": "CED 17 CEI Turma G",
+    "escola": "CED 17 CEI",
+    "modulos_concluidos_pct": [
+     18.5,
+     14.8,
+     7.4,
+     3.7,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "inscritos": 27,
+    "engajados": 13,
+    "concluintes": 7,
+    "ativacao": 48.1,
+    "retencao": 53.8,
+    "concluintes_sobre_inscritos": 25.9,
+    "nota_media": 96.6,
+    "turma": "CED 17 CEI Turma H",
+    "escola": "CED 17 CEI",
+    "modulos_concluidos_pct": [
+     44.4,
+     44.4,
+     40.7,
+     37.0,
+     37.0,
+     37.0,
+     37.0,
+     37.0,
+     37.0,
+     37.0,
+     33.3,
+     33.3,
+     33.3,
+     33.3,
+     33.3,
+     33.3,
+     29.6,
+     29.6,
+     25.9,
+     25.9
+    ]
+   },
+   {
+    "inscritos": 17,
+    "engajados": 17,
+    "concluintes": 17,
+    "ativacao": 100.0,
+    "retencao": 100.0,
+    "concluintes_sobre_inscritos": 100.0,
+    "nota_media": 95.8,
+    "turma": "CED Incra 08 Turma C",
+    "escola": "CED Incra 08",
+    "modulos_concluidos_pct": [
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0,
+     100.0
+    ]
+   },
+   {
+    "inscritos": 17,
+    "engajados": 5,
+    "concluintes": 2,
+    "ativacao": 29.4,
+    "retencao": 40.0,
+    "concluintes_sobre_inscritos": 11.8,
+    "nota_media": 99.4,
+    "turma": "CEDLAN Turma A",
+    "escola": "CEDLAN",
+    "modulos_concluidos_pct": [
+     29.4,
+     17.6,
+     17.6,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8,
+     11.8
+    ]
+   },
+   {
+    "inscritos": 15,
+    "engajados": 9,
+    "concluintes": 1,
+    "ativacao": 60.0,
+    "retencao": 11.1,
+    "concluintes_sobre_inscritos": 6.7,
+    "nota_media": 97.4,
+    "turma": "CEDLAN Turma B",
+    "escola": "CEDLAN",
+    "modulos_concluidos_pct": [
+     60.0,
+     60.0,
+     40.0,
+     26.7,
+     40.0,
+     40.0,
+     40.0,
+     40.0,
+     40.0,
+     33.3,
+     26.7,
+     20.0,
+     20.0,
+     13.3,
+     13.3,
+     13.3,
+     13.3,
+     13.3,
+     13.3,
+     13.3
+    ]
+   },
+   {
+    "inscritos": 20,
+    "engajados": 8,
+    "concluintes": 1,
+    "ativacao": 40.0,
+    "retencao": 12.5,
+    "concluintes_sobre_inscritos": 5.0,
+    "nota_media": 99.3,
+    "turma": "CEDLAN Turma C",
+    "escola": "CEDLAN",
+    "modulos_concluidos_pct": [
+     40.0,
+     25.0,
+     25.0,
+     10.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0,
+     5.0
+    ]
+   },
+   {
+    "inscritos": 20,
+    "engajados": 14,
+    "concluintes": 5,
+    "ativacao": 70.0,
+    "retencao": 35.7,
+    "concluintes_sobre_inscritos": 25.0,
+    "nota_media": 99.2,
+    "turma": "CEDLAN Turma D",
+    "escola": "CEDLAN",
+    "modulos_concluidos_pct": [
+     65.0,
+     55.0,
+     45.0,
+     45.0,
+     45.0,
+     40.0,
+     40.0,
+     35.0,
+     35.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0,
+     25.0
+    ]
+   },
+   {
+    "inscritos": 17,
+    "engajados": 10,
+    "concluintes": 4,
+    "ativacao": 58.8,
+    "retencao": 40.0,
+    "concluintes_sobre_inscritos": 23.5,
+    "nota_media": 97.7,
+    "turma": "CEDLAN Turma E",
+    "escola": "CEDLAN",
+    "modulos_concluidos_pct": [
+     58.8,
+     52.9,
+     47.1,
+     41.2,
+     41.2,
+     29.4,
+     29.4,
+     29.4,
+     29.4,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5,
+     23.5
+    ]
+   },
+   {
+    "inscritos": 18,
+    "engajados": 10,
+    "concluintes": 2,
+    "ativacao": 55.6,
+    "retencao": 20.0,
+    "concluintes_sobre_inscritos": 11.1,
+    "nota_media": 98.2,
+    "turma": "CEDLAN Turma F",
+    "escola": "CEDLAN",
+    "modulos_concluidos_pct": [
+     55.6,
+     44.4,
+     33.3,
+     16.7,
+     16.7,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1,
+     11.1
+    ]
+   },
+   {
+    "inscritos": 37,
+    "engajados": 25,
+    "concluintes": 8,
+    "ativacao": 67.6,
+    "retencao": 32.0,
+    "concluintes_sobre_inscritos": 21.6,
+    "nota_media": 97.5,
+    "turma": "CEMAB Turma J",
+    "escola": "CEMAB",
+    "modulos_concluidos_pct": [
+     67.6,
+     67.6,
+     67.6,
+     54.1,
+     48.6,
+     40.5,
+     40.5,
+     37.8,
+     37.8,
+     32.4,
+     29.7,
+     29.7,
+     27.0,
+     27.0,
+     24.3,
+     24.3,
+     24.3,
+     24.3,
+     21.6,
+     21.6
+    ]
+   },
+   {
+    "inscritos": 38,
+    "engajados": 30,
+    "concluintes": 17,
+    "ativacao": 78.9,
+    "retencao": 56.7,
+    "concluintes_sobre_inscritos": 44.7,
+    "nota_media": 97.2,
+    "turma": "CEMAB Turma K",
+    "escola": "CEMAB",
+    "modulos_concluidos_pct": [
+     78.9,
+     76.3,
+     71.1,
+     71.1,
+     71.1,
+     71.1,
+     68.4,
+     68.4,
+     68.4,
+     65.8,
+     60.5,
+     55.3,
+     47.4,
+     44.7,
+     44.7,
+     44.7,
+     44.7,
+     44.7,
+     44.7,
+     44.7
+    ]
+   },
+   {
+    "inscritos": 40,
+    "engajados": 29,
+    "concluintes": 17,
+    "ativacao": 72.5,
+    "retencao": 58.6,
+    "concluintes_sobre_inscritos": 42.5,
+    "nota_media": 96.7,
+    "turma": "CEMAB Turma L",
+    "escola": "CEMAB",
+    "modulos_concluidos_pct": [
+     72.5,
+     70.0,
+     62.5,
+     62.5,
+     62.5,
+     60.0,
+     55.0,
+     52.5,
+     52.5,
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     45.0,
+     42.5,
+     42.5,
+     42.5,
+     42.5,
+     42.5,
+     42.5
+    ]
+   },
+   {
+    "inscritos": 21,
+    "engajados": 18,
+    "concluintes": 0,
+    "ativacao": 85.7,
+    "retencao": 0.0,
+    "concluintes_sobre_inscritos": 0.0,
+    "nota_media": 98.7,
+    "turma": "CEMI 310 Turma C",
+    "escola": "CEMI 310",
+    "modulos_concluidos_pct": [
+     85.7,
+     76.2,
+     57.1,
+     14.3,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "inscritos": 23,
+    "engajados": 13,
+    "concluintes": 0,
+    "ativacao": 56.5,
+    "retencao": 0.0,
+    "concluintes_sobre_inscritos": 0.0,
+    "nota_media": 99.3,
+    "turma": "CEMI 310 Turma D",
+    "escola": "CEMI 310",
+    "modulos_concluidos_pct": [
+     56.5,
+     30.4,
+     8.7,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "modulos": [
+   {
+    "posicao": 1,
+    "modulo": "Boas-vindas: conte-nos um pouco mais sobre você!",
+    "estudantes_neste_modulo": 14,
+    "concluiram": 362,
+    "nota_media": 99.9
+   },
+   {
+    "posicao": 2,
+    "modulo": "Canvas de Vida",
+    "estudantes_neste_modulo": 27,
+    "concluiram": 331,
+    "nota_media": 100.0
+   },
+   {
+    "posicao": 3,
+    "modulo": "Dinheiro, e agora?",
+    "estudantes_neste_modulo": 35,
+    "concluiram": 295,
+    "nota_media": 94.4
+   },
+   {
+    "posicao": 4,
+    "modulo": "Grana com propósito: decisões inteligentes",
+    "estudantes_neste_modulo": 33,
+    "concluiram": 254,
+    "nota_media": 98.0
+   },
+   {
+    "posicao": 5,
+    "modulo": "Comunicação Positiva",
+    "estudantes_neste_modulo": 20,
+    "concluiram": 240,
+    "nota_media": 97.4
+   },
+   {
+    "posicao": 6,
+    "modulo": "Grana na mão: controle e organização",
+    "estudantes_neste_modulo": 20,
+    "concluiram": 224,
+    "nota_media": 97.6
+   },
+   {
+    "posicao": 7,
+    "modulo": "Dinheiro virtual",
+    "estudantes_neste_modulo": 6,
+    "concluiram": 215,
+    "nota_media": 96.1
+   },
+   {
+    "posicao": 8,
+    "modulo": "1ª Roda de Apoio",
+    "estudantes_neste_modulo": 6,
+    "concluiram": 208,
+    "nota_media": 100.0
+   },
+   {
+    "posicao": 9,
+    "modulo": "1ª Mentoria Coletiva",
+    "estudantes_neste_modulo": 6,
+    "concluiram": 205,
+    "nota_media": 91.7
+   },
+   {
+    "posicao": 10,
+    "modulo": "Falando bem e melhor, como?",
+    "estudantes_neste_modulo": 18,
+    "concluiram": 186,
+    "nota_media": 95.5
+   },
+   {
+    "posicao": 11,
+    "modulo": "Hackeando as novas economias",
+    "estudantes_neste_modulo": 11,
+    "concluiram": 174,
+    "nota_media": 94.3
+   },
+   {
+    "posicao": 12,
+    "modulo": "Empreender: do sonho à ação",
+    "estudantes_neste_modulo": 12,
+    "concluiram": 162,
+    "nota_media": 97.7
+   },
+   {
+    "posicao": 13,
+    "modulo": "Dinheiro que cresce",
+    "estudantes_neste_modulo": 6,
+    "concluiram": 155,
+    "nota_media": 93.8
+   },
+   {
+    "posicao": 14,
+    "modulo": "2ª Roda de Apoio",
+    "estudantes_neste_modulo": 4,
+    "concluiram": 152,
+    "nota_media": 100.0
+   },
+   {
+    "posicao": 15,
+    "modulo": "2ª Mentoria Coletiva",
+    "estudantes_neste_modulo": 2,
+    "concluiram": 149,
+    "nota_media": 85.1
+   },
+   {
+    "posicao": 16,
+    "modulo": "Marca pessoal: seu lugar no mercado",
+    "estudantes_neste_modulo": 3,
+    "concluiram": 146,
+    "nota_media": 97.9
+   },
+   {
+    "posicao": 17,
+    "modulo": "Atividade Multiplicadora",
+    "estudantes_neste_modulo": 2,
+    "concluiram": 144,
+    "nota_media": 100.0
+   },
+   {
+    "posicao": 18,
+    "modulo": "Revisando o Canvas de  Vida",
+    "estudantes_neste_modulo": 2,
+    "concluiram": 143,
+    "nota_media": 100.0
+   },
+   {
+    "posicao": 19,
+    "modulo": "Não para por aqui, viu?",
+    "estudantes_neste_modulo": 1,
+    "concluiram": 141,
+    "nota_media": 100.0
+   },
+   {
+    "posicao": 20,
+    "modulo": "Atividade de encerramento",
+    "estudantes_neste_modulo": 141,
+    "concluiram": 141,
+    "nota_media": 100.0
+   }
+  ],
+  "nomes_modulos": [
+   "Boas-vindas: conte-nos um pouco mais sobre você!",
+   "Canvas de Vida",
+   "Dinheiro, e agora?",
+   "Grana com propósito: decisões inteligentes",
+   "Comunicação Positiva",
+   "Grana na mão: controle e organização",
+   "Dinheiro virtual",
+   "1ª Roda de Apoio",
+   "1ª Mentoria Coletiva",
+   "Falando bem e melhor, como?",
+   "Hackeando as novas economias",
+   "Empreender: do sonho à ação",
+   "Dinheiro que cresce",
+   "2ª Roda de Apoio",
+   "2ª Mentoria Coletiva",
+   "Marca pessoal: seu lugar no mercado",
+   "Atividade Multiplicadora",
+   "Revisando o Canvas de  Vida",
+   "Não para por aqui, viu?",
+   "Atividade de encerramento"
+  ],
+  "engajamento_espontaneo": {
+   "geral": 45.6,
+   "janela": "sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)",
+   "base": "estudantes engajados (progresso > 0)"
+  },
+  "premiacao_top3_30_11": [
+   "CED Incra 08",
+   "CEMAB",
+   "CED 01 Itapoã"
+  ]
+ },
+ "formularios": {
+  "s1": {
+   "n_pre": 144,
+   "n_pos": 136,
+   "itf": {
+    "pre": 65.8,
+    "pos": 71.2,
+    "n_pre": 144,
+    "n_pos": 136,
+    "variacao": 5.4
+   },
+   "conscientizacao": {
+    "pre": 3.78,
+    "pos": 3.98,
+    "n_pre": 144,
+    "n_pos": 136,
+    "variacao": 0.2
+   },
+   "conhecimento_aprox": {
+    "pre": 69.5,
+    "pos": 74.5,
+    "n_pre": 144,
+    "n_pos": 136,
+    "variacao": 5.0
+   },
+   "controla": {
+    "pre": 39.6,
+    "pos": 47.4,
+    "n_pre": 144,
+    "n_pos": 135,
+    "variacao": 7.8
+   },
+   "compara": {
+    "pre": 74.3,
+    "pos": 82.4,
+    "n_pre": 144,
+    "n_pos": 131,
+    "variacao": 8.1
+   },
+   "guarda_algum_valor": {
+    "pre": 75.0,
+    "pos": 90.4,
+    "n_pre": 40,
+    "n_pos": 135,
+    "variacao": 15.4
+   },
+   "conta_bancaria_pre": {
+    "pct": 89.6,
+    "n": 144
+   },
+   "radar_pre": {
+    "planeja": 3.65,
+    "futuro": 3.49,
+    "controla": 3.2,
+    "compara": 4.14,
+    "guarda": 3.69,
+    "orcamento": 3.38,
+    "poupar": 4.18
+   },
+   "radar_pos": {
+    "planeja": 3.94,
+    "futuro": 3.76,
+    "controla": 3.42,
+    "compara": 4.35,
+    "guarda": 3.8,
+    "orcamento": 3.66,
+    "poupar": 4.32
+   },
+   "faixas_guarda_pos": {
+    "De R$ 51 a R$ 100": 39,
+    "Até R$ 50": 42,
+    "Não guardo dinheiro": 13,
+    "Acima de R$ 300": 18,
+    "De R$ 101 a R$ 300": 23
+   },
+   "passou_planejar": {
+    "pct": 85.8,
+    "n": 134
+   },
+   "passou_controlar": {
+    "pct": 80.6,
+    "n": 134
+   },
+   "passou_guardar": {
+    "pct": 83.5,
+    "n": 133
+   },
+   "passou_pensar": {
+    "pct": 85.1,
+    "n": 134
+   },
+   "familia": {
+    "pct": 41.2,
+    "n": 136
+   },
+   "compartilhou": {
+    "pct": 46.7,
+    "n": 135
+   },
+   "preparado": {
+    "media": 3.88,
+    "n": 136
+   },
+   "mudou_consumo": {
+    "media": 3.76,
+    "n": 136
+   },
+   "continuar": {
+    "media": 4.17,
+    "n": 134
+   },
+   "percebeu_mudanca": {
+    "Sim, alguma mudança": 62,
+    "Pouca mudança": 29,
+    "Sim, grande mudança": 37,
+    "Nenhuma mudança": 6
+   }
+  },
+  "s2": {
+   "n_pre": 362,
+   "n_pos": 141,
+   "itf": {
+    "pre": 65.5,
+    "pos": 69.0,
+    "n_pre": 362,
+    "n_pos": 141,
+    "variacao": 3.5
+   },
+   "conscientizacao": {
+    "pre": 3.9,
+    "pos": 3.82,
+    "n_pre": 362,
+    "n_pos": 141,
+    "variacao": -0.08
+   },
+   "conhecimento_aprox": {
+    "pre": 72.5,
+    "pos": 70.5,
+    "n_pre": 362,
+    "n_pos": 141,
+    "variacao": -2.0
+   },
+   "controla": {
+    "pre": 40.3,
+    "pos": 49.6,
+    "n_pre": 362,
+    "n_pos": 141,
+    "variacao": 9.3
+   },
+   "compara": {
+    "pre": 69.6,
+    "pos": 63.1,
+    "n_pre": 362,
+    "n_pos": 141,
+    "variacao": -6.5
+   },
+   "guarda_algum_valor": {
+    "pre": 81.2,
+    "pos": 92.9,
+    "n_pre": 362,
+    "n_pos": 141,
+    "variacao": 11.7
+   },
+   "conta_bancaria_pre": {
+    "pct": 91.2,
+    "n": 362
+   },
+   "radar_pre": {
+    "planeja": 3.48,
+    "futuro": 3.68,
+    "controla": 3.15,
+    "compara": 3.97,
+    "guarda": 3.86,
+    "orcamento": 3.56,
+    "poupar": 4.23
+   },
+   "radar_pos": {
+    "planeja": 3.67,
+    "futuro": 3.96,
+    "controla": 3.53,
+    "compara": 3.84,
+    "guarda": 3.82,
+    "orcamento": 3.51,
+    "poupar": 4.12
+   },
+   "faixas_guarda_pos": {
+    "Não guardo dinheiro": 10,
+    "Acima de R$ 300": 41,
+    "De R$ 101 a R$ 300": 33,
+    "De R$ 51 a R$ 100": 40,
+    "Até R$ 50": 17
+   },
+   "passou_planejar": {
+    "pct": 78.7,
+    "n": 141
+   },
+   "passou_controlar": {
+    "pct": 76.6,
+    "n": 141
+   },
+   "passou_guardar": {
+    "pct": 81.6,
+    "n": 141
+   },
+   "passou_pensar": {
+    "pct": 77.3,
+    "n": 141
+   },
+   "familia": {
+    "pct": 63.8,
+    "n": 141
+   },
+   "compartilhou": {
+    "pct": 63.8,
+    "n": 141
+   },
+   "preparado": {
+    "media": 3.57,
+    "n": 141
+   },
+   "mudou_consumo": {
+    "media": 3.77,
+    "n": 141
+   },
+   "continuar": {
+    "media": 3.87,
+    "n": 141
+   },
+   "usa_melhor": {
+    "Sim, um pouco melhor": 45,
+    "Sim, muito melhor": 67,
+    "Não mudou": 17,
+    "Piorou": 12
+   },
+   "itf_pareado": {
+    "pre": 65.2,
+    "pos": 69.0,
+    "n_pre": 141,
+    "n_pos": 141,
+    "variacao": 3.8
+   },
+   "pareado": {
+    "n": 141,
+    "itf": {
+     "pre": 65.2,
+     "pos": 69.0,
+     "n_pre": 141,
+     "n_pos": 141,
+     "variacao": 3.8
+    },
+    "conscientizacao": {
+     "pre": 3.85,
+     "pos": 3.82,
+     "n_pre": 141,
+     "n_pos": 141,
+     "variacao": -0.03
+    },
+    "controla": {
+     "pre": 44.0,
+     "pos": 49.6,
+     "n_pre": 141,
+     "n_pos": 141,
+     "variacao": 5.6
+    },
+    "compara": {
+     "pre": 70.2,
+     "pos": 63.1,
+     "n_pre": 141,
+     "n_pos": 141,
+     "variacao": -7.1
+    },
+    "guarda_algum_valor": {
+     "pre": 83.0,
+     "pos": 92.9,
+     "n_pre": 141,
+     "n_pos": 141,
+     "variacao": 9.9
+    }
+   }
+  }
+ },
+ "matriz": {
+  "R1": {
+   "titulo": "Aumento na conscientização sobre poupança, planejamento financeiro e finanças pessoais básicas",
+   "ods": "4.4",
+   "nivel": "estrategico",
+   "aba": "impacto",
+   "indicadores": {
+    "1.1": {
+     "nome": "% de alunos com nível adequado de conhecimento em finanças pessoais básicas",
+     "s1": null,
+     "s2": {
+      "valor": 100.0,
+      "n": 314,
+      "modulos": [
+       "Dinheiro, e agora?",
+       "Grana com propósito: decisões inteligentes",
+       "Grana na mão: controle e organização"
+      ],
+      "nota_media": 96.4
+     },
+     "status": "parcial",
+     "aproximado": true,
+     "motivo": "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários. Usada a nota (≥70) nos módulos de poupança, orçamento e planejamento da plataforma, só no pós.",
+     "unidade": "%",
+     "tipo": "pos",
+     "nota": null,
+     "como_medir": "% de alunos que acertam pelo menos 70% das questões sobre poupança, orçamento e planejamento financeiro, comparando pré e pós.",
+     "como_medimos": "Ainda sem teste de conhecimento: usamos a nota nos módulos de poupança, orçamento e planejamento da plataforma, só no fim."
+    },
+    "1.2": {
+     "nome": "Variação na nota média de conhecimento financeiro",
+     "s1": {
+      "pre": 69.5,
+      "pos": 74.5,
+      "n_pre": 144,
+      "n_pos": 136,
+      "variacao": 5.0
+     },
+     "s2": {
+      "pre": 72.5,
+      "pos": 70.5,
+      "n_pre": 362,
+      "n_pos": 141,
+      "variacao": -2.0
+     },
+     "status": "parcial",
+     "aproximado": true,
+     "motivo": "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários. Usada a autoavaliação (0–100) em orçamento e importância de poupar.",
+     "unidade": "pts",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Diferença entre a nota média do teste de conhecimento no início e no fim do semestre.",
+     "como_medimos": "Ainda sem teste de conhecimento: usamos a autoavaliação (0–100) em orçamento e importância de poupar, pré e pós."
+    },
+    "1.3": {
+     "nome": "Nível de conscientização autodeclarada sobre a importância de poupar e planejar",
+     "s1": {
+      "pre": 3.78,
+      "pos": 3.98,
+      "n_pre": 144,
+      "n_pos": 136,
+      "variacao": 0.2
+     },
+     "s2": {
+      "pre": 3.9,
+      "pos": 3.82,
+      "n_pre": 362,
+      "n_pos": 141,
+      "variacao": -0.08
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": null,
+     "unidade": "1–5",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Grau de concordância (escala de 1 a 5) com afirmações como \"sei a importância de guardar dinheiro\" e \"consigo planejar meus gastos do mês\".",
+     "como_medimos": "Média (1 a 5) dos itens \"entendo a importância de poupar\" e \"sei organizar um orçamento\" dos formulários inicial e final."
+    }
+   },
+   "resultado_oficial": "Aumento na conscientização sobre poupança, planejamento financeiro e conceitos básicos de finanças pessoais entre os jovens participantes.",
+   "status": "parcial"
+  },
+  "R2": {
+   "titulo": "Maior interesse e compreensão sobre temas como juros compostos e diversificação de risco",
+   "ods": "4.4",
+   "nivel": "estrategico",
+   "aba": "impacto",
+   "indicadores": {
+    "2.1": {
+     "nome": "% de acerto em questões sobre juros compostos, inflação e diversificação de risco",
+     "s1": null,
+     "s2": {
+      "valor": 100.0,
+      "n": 160,
+      "modulos": [
+       "Dinheiro que cresce"
+      ],
+      "nota_media": 93.8
+     },
+     "status": "parcial",
+     "aproximado": true,
+     "motivo": "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários. Usada a nota (≥70) no módulo \"Dinheiro que cresce\", só no pós.",
+     "unidade": "%",
+     "tipo": "pos",
+     "nota": null,
+     "como_medir": "% de alunos que acertam as questões de conceitos intermediários (juros compostos, inflação, risco x retorno, diversificação), comparando pré e pós.",
+     "como_medimos": "Ainda sem teste de conhecimento: usamos a nota no módulo \"Dinheiro que cresce\" da plataforma, só no fim."
+    },
+    "2.2": {
+     "nome": "Nível de interesse declarado por temas financeiros",
+     "s1": null,
+     "s2": null,
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "Pergunta A7 ainda não aplicada (entra no T1 v3).",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de alunos que declaram interesse em continuar aprendendo sobre finanças e investimentos (escala de 1 a 5).",
+     "como_medimos": null
+    },
+    "2.3": {
+     "nome": "Engajamento espontâneo na plataforma",
+     "s1": null,
+     "s2": {
+      "geral": 45.6,
+      "janela": "sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)",
+      "base": "estudantes engajados (progresso > 0)"
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": "1º semestre: jogadas não disponíveis na API.",
+     "unidade": "%",
+     "tipo": "por_escola",
+     "nota": "% de engajados com jogadas fora do horário de aula: sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)",
+     "como_medir": "% de alunos que fazem atividades opcionais/desafios extras ou acessam a plataforma além do que foi pedido em sala.",
+     "como_medimos": "Estudantes engajados que jogaram fora do horário de aula (sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)), por escola."
+    }
+   },
+   "resultado_oficial": "Maior interesse e compreensão sobre temas financeiros como juros compostos e diversificação de risco.",
+   "status": "parcial"
+  },
+  "R3": {
+   "titulo": "Melhoria nos comportamentos financeiros, com maior controle de gastos e consumo consciente",
+   "ods": "12.8",
+   "nivel": "estrategico",
+   "aba": "impacto",
+   "indicadores": {
+    "3.1": {
+     "nome": "% de alunos que registram/controlam os próprios gastos",
+     "s1": {
+      "pre": 39.6,
+      "pos": 47.4,
+      "n_pre": 144,
+      "n_pos": 135,
+      "variacao": 7.8
+     },
+     "s2": {
+      "pre": 40.3,
+      "pos": 49.6,
+      "n_pre": 362,
+      "n_pos": 141,
+      "variacao": 9.3
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": null,
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": "% que respondeu 'frequentemente' ou 'sempre'",
+     "como_medir": "% de alunos que declaram anotar ou acompanhar o que gastam (caderno, planilha ou app), comparando pré e pós.",
+     "como_medimos": "% que controla ou registra os gastos \"frequentemente\" ou \"sempre\", pré e pós."
+    },
+    "3.2": {
+     "nome": "% de alunos que planejam antes de comprar",
+     "s1": {
+      "pre": 74.3,
+      "pos": 82.4,
+      "n_pre": 144,
+      "n_pos": 131,
+      "variacao": 8.1
+     },
+     "s2": {
+      "pre": 69.6,
+      "pos": 63.1,
+      "n_pre": 362,
+      "n_pos": 141,
+      "variacao": -6.5
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": null,
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": "% que compara preços 'frequentemente' ou 'sempre'",
+     "como_medir": "% de alunos que declaram pesquisar preço, comparar opções ou esperar antes de uma compra não planejada (redução de compra por impulso).",
+     "como_medimos": "% que compara preços antes de comprar \"frequentemente\" ou \"sempre\", pré e pós."
+    },
+    "3.3": {
+     "nome": "Índice de comportamento financeiro",
+     "s1": {
+      "pre": 65.8,
+      "pos": 71.2,
+      "n_pre": 144,
+      "n_pos": 136,
+      "variacao": 5.4
+     },
+     "s2": {
+      "pre": 65.5,
+      "pos": 69.0,
+      "n_pre": 362,
+      "n_pos": 141,
+      "variacao": 3.5
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": null,
+     "unidade": "0–100",
+     "tipo": "pre_pos",
+     "nota": "(média dos 5 itens de frequência comuns − 1) ÷ 4 × 100: planeja, pensa no futuro, controla, compara preços, guarda",
+     "como_medir": "Índice composto (0 a 100) com perguntas de comportamento baseadas na metodologia da OCDE/INFE de letramento financeiro (controle de gastos, poupança, consumo consciente).",
+     "como_medimos": "ITF: (média dos 5 itens de frequência comuns aos dois formulários − 1) ÷ 4 × 100. Inspirado na OCDE/INFE, ainda não é o índice completo."
+    }
+   },
+   "resultado_oficial": "Melhoria nos comportamentos financeiros, com maior controle de gastos e atitudes mais conscientes em relação ao consumo.",
+   "status": "medido"
+  },
+  "R4": {
+   "titulo": "Aplicação dos conceitos na vida diária e uso de ferramentas financeiras próprias",
+   "ods": "8.1",
+   "nivel": "estrategico",
+   "aba": "impacto",
+   "indicadores": {
+    "4.1": {
+     "nome": "% de alunos que passaram a poupar regularmente",
+     "s1": {
+      "pre": 75.0,
+      "pos": 90.4,
+      "n_pre": 40,
+      "n_pos": 135,
+      "variacao": 15.4
+     },
+     "s2": {
+      "pre": 81.2,
+      "pos": 92.9,
+      "n_pre": 362,
+      "n_pos": 141,
+      "variacao": 11.7
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": null,
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": "% que guarda algum valor por mês",
+     "como_medir": "% de alunos que declaram guardar algum valor todo mês (independente do valor)",
+     "como_medimos": "% que declara guardar algum valor por mês, pré e pós."
+    },
+    "4.2": {
+     "nome": "% de alunos que usam ferramentas financeiras próprias",
+     "s1": {
+      "pct": 89.6,
+      "n": 144
+     },
+     "s2": {
+      "pct": 91.2,
+      "n": 362
+     },
+     "status": "parcial",
+     "aproximado": false,
+     "motivo": "Só há a linha de base (conta bancária ou digital); o pós entra no T1 v3.",
+     "unidade": "%",
+     "tipo": "pre",
+     "nota": null,
+     "como_medir": "% de alunos que possuem e usam conta poupança, conta digital, investimento ou app de controle financeiro.",
+     "como_medimos": "Só há a linha de base: % com conta bancária ou digital no formulário inicial."
+    },
+    "4.3": {
+     "nome": "% de alunos que fizeram um orçamento pessoal ou familiar",
+     "s1": null,
+     "s2": null,
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "Pergunta A6 ainda não aplicada (entra no T1 v3).",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de alunos que declaram ter montado um orçamento (pessoal ou com a família) depois do programa.",
+     "como_medimos": null
+    }
+   },
+   "resultado_oficial": "Aplicação dos conceitos aprendidos na vida diária e uso de ferramentas financeiras próprias (conta poupança, investimentos, controle de gastos e consumo consciente).",
+   "status": "parcial"
+  },
+  "R5": {
+   "titulo": "Redução do abandono e da evasão escolar",
+   "ods": "4.1",
+   "nivel": "estrategico",
+   "aba": "mobilizacao",
+   "indicadores": {
+    "5.1": {
+     "nome": "Taxa de abandono escolar das turmas participantes",
+     "s1": null,
+     "s2": null,
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "Aguardando dados da SEEDF/Censo Escolar.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de alunos participantes que abandonaram a escola no ano, comparada com a média da escola/rede (SEEDF). Indicador de contribuição, não de atribuição direta.",
+     "como_medimos": null
+    },
+    "5.2": {
+     "nome": "Frequência escolar média dos participantes",
+     "s1": null,
+     "s2": null,
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "Aguardando dados das escolas/SEEDF.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Frequência média dos alunos participantes ao longo do semestre, comparada com a média da escola.",
+     "como_medimos": null
+    },
+    "5.3": {
+     "nome": "% de alunos que relatam mais motivação para continuar estudando",
+     "s1": null,
+     "s2": null,
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "Pergunta S7 ainda não aplicada (entra no T1 v3).",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de alunos que concordam que o programa aumentou sua motivação com a escola e com o projeto de vida.",
+     "como_medimos": null,
+     "sinal": {
+      "descricao": "Sinal de projeto de vida (não substitui o 5.3): % dos objetivos do Canvas de Vida que citam estudos.",
+      "valor": 32.2
+     }
+    }
+   },
+   "resultado_oficial": "Redução do abandono e evasão escolar.",
+   "status": "pendente"
+  },
+  "R6": {
+   "titulo": "Jovens beneficiários agindo como multiplicadores",
+   "ods": "4.7",
+   "nivel": "estrategico",
+   "aba": "impacto",
+   "indicadores": {
+    "6.1": {
+     "nome": "% de alunos que compartilham o que aprenderam com família e amigos",
+     "s1": {
+      "compartilhou": {
+       "pct": 46.7,
+       "n": 135
+      },
+      "familia": {
+       "pct": 41.2,
+       "n": 136
+      }
+     },
+     "s2": {
+      "compartilhou": {
+       "pct": 63.8,
+       "n": 141
+      },
+      "familia": {
+       "pct": 63.8,
+       "n": 141
+      }
+     },
+     "status": "medido",
+     "aproximado": false,
+     "motivo": null,
+     "unidade": "%",
+     "tipo": "pos",
+     "nota": null,
+     "como_medir": "% de alunos que declaram ter conversado ou ensinado algum conteúdo do programa a familiares ou amigos.",
+     "como_medimos": "% que conversou sobre dinheiro com a família e % que compartilhou o que aprendeu (formulário final)."
+    },
+    "6.2": {
+     "nome": "Nº de jovens capacitados como multiplicadores",
+     "s1": null,
+     "s2": {
+      "valor": 140,
+      "registraram_atividade": 146,
+      "meta": null
+     },
+     "status": "parcial",
+     "aproximado": false,
+     "motivo": "Meta não definida. Contagem = estudantes que registraram a Atividade Multiplicadora na plataforma.",
+     "unidade": "nº",
+     "tipo": "contagem",
+     "nota": null,
+     "como_medir": "Quantidade de jovens que concluíram a trilha e atuam como multiplicadores (ex.: monitores, embaixadores, apresentadores em atividades).",
+     "como_medimos": "Estudantes que concluíram a trilha e registraram a Atividade Multiplicadora na plataforma. Entre parênteses, todos que registraram a atividade. Meta ainda não definida."
+    },
+    "6.3": {
+     "nome": "Nº de ações de multiplicação e pessoas alcançadas indiretamente",
+     "s1": null,
+     "s2": {
+      "registros": 146,
+      "formato": {
+       "n": 144,
+       "itens": [
+        {
+         "rotulo": "On-line",
+         "n": 102,
+         "pct": 70.8
+        },
+        {
+         "rotulo": "Presencial",
+         "n": 26,
+         "pct": 18.1
+        },
+        {
+         "rotulo": "Híbrido",
+         "n": 16,
+         "pct": 11.1
+        }
+       ]
+      },
+      "pessoas_alcancadas": null
+     },
+     "status": "parcial",
+     "aproximado": false,
+     "motivo": "Pessoas alcançadas não são registradas em número (resposta aberta). Ações = registros individuais; atividades em grupo podem se repetir.",
+     "unidade": "nº",
+     "tipo": "contagem",
+     "nota": null,
+     "como_medir": "Quantidade de ações feitas pelos multiplicadores (rodas de conversa, apresentações, conteúdos) e estimativa de pessoas alcançadas.",
+     "como_medimos": "Registros da Atividade Multiplicadora, com formato, tipo de ação e quem participou. Pessoas alcançadas não são contadas em número."
+    }
+   },
+   "resultado_oficial": "Jovens beneficiários do programa agindo como multiplicadores.",
+   "status": "parcial"
+  },
+  "R7": {
+   "titulo": "Adultos financeiramente responsáveis",
+   "ods": "1.4 / 8.10",
+   "nivel": "impacto",
+   "aba": "impacto",
+   "proximo_marco": "Pesquisa anual com egressos, 1 a 2 anos após o programa (escala de bem-estar financeiro CFPB/BCB).",
+   "indicadores": {
+    "7.1": {
+     "nome": "Índice de bem-estar financeiro dos egressos",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Medição anual com egressos.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Pontuação na escala de bem-estar financeiro (metodologia CFPB, adaptada pelo Banco Central do Brasil) aplicada a egressos 1 a 2 anos após o programa.",
+     "como_medimos": null
+    },
+    "7.2": {
+     "nome": "% de egressos com reserva financeira e sem dívidas em atraso",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Medição anual com egressos.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de egressos que declaram ter reserva para emergências e não ter contas em atraso.",
+     "como_medimos": null
+    }
+   },
+   "resultado_oficial": "Formação de adultos financeiramente responsáveis, capazes de gerir suas finanças de maneira eficiente e de contribuir para a estabilidade econômica local.",
+   "status": "proximo_marco"
+  },
+  "R8": {
+   "titulo": "Redução do endividamento familiar",
+   "ods": "1.4 / 10.2",
+   "nivel": "impacto",
+   "aba": "impacto",
+   "proximo_marco": "Follow-up (T2) de 3 a 6 meses após o fim do semestre, aplicado em sala às 1ª e 2ª séries.",
+   "indicadores": {
+    "8.1": {
+     "nome": "% de famílias que mudaram hábitos financeiros a partir do aluno",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Follow-up (T2) ainda não aplicado.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de alunos que relatam que a família passou a organizar orçamento, poupar ou evitar dívidas depois das conversas sobre o programa.",
+     "como_medimos": null
+    },
+    "8.2": {
+     "nome": "Percepção de redução de dívidas em atraso na família",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Follow-up (T2) ainda não aplicado.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "% de alunos que relatam diminuição de dívidas em atraso ou do uso de crédito caro (cartão rotativo, cheque especial) na família. Usar dados de endividamento do DF (Serasa / PEIC-CNC) só como contexto.",
+     "como_medimos": null
+    }
+   },
+   "resultado_oficial": "Redução do endividamento familiar e criação de um ambiente econômico mais estável nas comunidades.",
+   "status": "proximo_marco"
+  },
+  "R9": {
+   "titulo": "Saldo+ como modelo para políticas públicas",
+   "ods": "17.17",
+   "nivel": "impacto",
+   "aba": "impacto",
+   "proximo_marco": "Levantamento anual em registros da equipe, parceiros e documentos públicos.",
+   "indicadores": {
+    "9.1": {
+     "nome": "Nº de redes de ensino/regiões que adotam ou replicam o modelo Saldo+",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Medição anual.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Quantidade de secretarias, redes ou regiões que implementam o programa ou uma adaptação dele.",
+     "como_medimos": null
+    },
+    "9.2": {
+     "nome": "Nº de citações ou incorporações do programa em políticas públicas e currículo",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Medição anual.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Menções do Saldo+ em documentos oficiais, itinerários formativos, normativas ou eventos de políticas públicas.",
+     "como_medimos": null
+    },
+    "9.3": {
+     "nome": "Nº de novos parceiros e recursos captados para expansão",
+     "s1": null,
+     "s2": null,
+     "status": "proximo_marco",
+     "aproximado": false,
+     "motivo": "Medição anual.",
+     "unidade": "%",
+     "tipo": "pre_pos",
+     "nota": null,
+     "como_medir": "Quantidade de parceiros (públicos e privados) e volume de recursos captados para escalar o programa.",
+     "como_medimos": null
+    }
+   },
+   "resultado_oficial": "Programa modelo para políticas públicas em outras regiões ou países, influenciando a criação de iniciativas semelhantes voltadas para a educação financeira.",
+   "status": "proximo_marco"
+  }
+ },
+ "mobilizacao": {
+  "fonte": "Dashboard publicado do 1º semestre (saldoassociacaohubbrasilia-cpu.github.io/saldo/) — aba Visitas e Limitações",
+  "escolas_visitadas": 8,
+  "com_limitacoes": 6,
+  "alto_engajamento": 2,
+  "limitacoes": [
+   {
+    "categoria": "Gestão descontínua",
+    "escolas": 3,
+    "legenda": "Professor(a) ou coordenação saiu, mudou de função ou entrou em licença no meio do processo."
+   },
+   {
+    "categoria": "Infraestrutura",
+    "escolas": 2,
+    "legenda": "Internet instável ou poucos computadores impedem o acesso regular à plataforma."
+   },
+   {
+    "categoria": "Rotina escolar",
+    "escolas": 2,
+    "legenda": "Dias letivos perdidos ou planejamento já fechado, sem espaço na rotina para a trilha."
+   },
+   {
+    "categoria": "Metodologia sem plataforma",
+    "escolas": 1,
+    "legenda": "A escola aplica o conteúdo em sala, mas os alunos ainda não estão cadastrados na plataforma."
+   },
+   {
+    "categoria": "Sem nota",
+    "escolas": 1,
+    "legenda": "A trilha não compõe a nota oficial, o que reduz a prioridade para os alunos."
+   }
+  ],
+  "matriz_escola_limitacao": {
+   "CED Pompílio Marques de Souza": [
+    "Gestão descontínua"
+   ],
+   "CEMAB": [
+    "Gestão descontínua",
+    "Rotina escolar"
+   ],
+   "CEM 03 Ceilândia": [
+    "Infraestrutura"
+   ],
+   "CED Jardins Mangueiral": [
+    "Infraestrutura",
+    "Rotina escolar",
+    "Sem nota"
+   ],
+   "CED Incra 08": [
+    "Metodologia sem plataforma"
+   ],
+   "CED 01 Itapoã": [],
+   "CED 104 Recanto das Emas": [],
+   "CEMI Taguatinga": [
+    "Gestão descontínua"
+   ]
+  },
+  "feedback_professores": {
+   "valor": null,
+   "status": "pendente",
+   "motivo": "Formulário de avaliação dos educadores do 2º semestre ainda não aplicado."
+  }
+ },
+ "enquetes": {
+  "fonte": "Export de enquetes da Ludos Pro (ludospro_enquetes_2026-12-04T16-26-50.xlsx)",
+  "perfil": {
+   "n": 362,
+   "idade": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "14",
+      "n": 4,
+      "pct": 1.1
+     },
+     {
+      "rotulo": "15",
+      "n": 127,
+      "pct": 35.1
+     },
+     {
+      "rotulo": "16",
+      "n": 175,
+      "pct": 48.3
+     },
+     {
+      "rotulo": "17",
+      "n": 47,
+      "pct": 13.0
+     },
+     {
+      "rotulo": "18",
+      "n": 9,
+      "pct": 2.5
+     },
+     {
+      "rotulo": "19",
+      "n": 0,
+      "pct": 0.0
+     },
+     {
+      "rotulo": "20",
+      "n": 0,
+      "pct": 0.0
+     },
+     {
+      "rotulo": "21 ou mais",
+      "n": 0,
+      "pct": 0.0
+     }
+    ]
+   },
+   "trabalha": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Não",
+      "n": 263,
+      "pct": 72.7
+     },
+     {
+      "rotulo": "Sim",
+      "n": 99,
+      "pct": 27.3
+     }
+    ]
+   },
+   "conta_bancaria": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Sim",
+      "n": 330,
+      "pct": 91.2
+     },
+     {
+      "rotulo": "Não",
+      "n": 32,
+      "pct": 8.8
+     }
+    ]
+   },
+   "renda_propria": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Não possuo renda",
+      "n": 154,
+      "pct": 42.5
+     },
+     {
+      "rotulo": "Sim, renda ocasional",
+      "n": 104,
+      "pct": 28.7
+     },
+     {
+      "rotulo": "Sim, renda fixa mensal",
+      "n": 104,
+      "pct": 28.7
+     }
+    ]
+   },
+   "como_usa_dinheiro": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Gasto uma parte e guardo outra",
+      "n": 206,
+      "pct": 56.9
+     },
+     {
+      "rotulo": "Gasto quase tudo e não consigo guardar",
+      "n": 66,
+      "pct": 18.2
+     },
+     {
+      "rotulo": "Guardo a maior parte do dinheiro",
+      "n": 58,
+      "pct": 16.0
+     },
+     {
+      "rotulo": "Gasto todo o dinheiro",
+      "n": 32,
+      "pct": 8.8
+     }
+    ]
+   },
+   "quanto_guarda": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Não guardo nada",
+      "n": 68,
+      "pct": 18.8
+     },
+     {
+      "rotulo": "Até R$ 50",
+      "n": 91,
+      "pct": 25.1
+     },
+     {
+      "rotulo": "De R$ 51 a R$ 100",
+      "n": 92,
+      "pct": 25.4
+     },
+     {
+      "rotulo": "De R$ 101 a R$ 300",
+      "n": 67,
+      "pct": 18.5
+     },
+     {
+      "rotulo": "Acima de R$ 300",
+      "n": 44,
+      "pct": 12.2
+     }
+    ]
+   },
+   "conhece_pe_de_meia": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Sim",
+      "n": 320,
+      "pct": 88.4
+     },
+     {
+      "rotulo": "Não",
+      "n": 42,
+      "pct": 11.6
+     }
+    ]
+   },
+   "intencao_pe_de_meia": {
+    "n": 362,
+    "itens": [
+     {
+      "rotulo": "Guardar o dinheiro",
+      "n": 130,
+      "pct": 35.9
+     },
+     {
+      "rotulo": "Gastar no dia a dia",
+      "n": 71,
+      "pct": 19.6
+     },
+     {
+      "rotulo": "Ainda não sei",
+      "n": 52,
+      "pct": 14.4
+     },
+     {
+      "rotulo": "Ajudar a família",
+      "n": 41,
+      "pct": 11.3
+     },
+     {
+      "rotulo": "Investir em estudos",
+      "n": 37,
+      "pct": 10.2
+     },
+     {
+      "rotulo": "Não conheço o Programa Pé-de-Meia",
+      "n": 31,
+      "pct": 8.6
+     }
+    ]
+   }
+  },
+  "pareado": {
+   "n": 141,
+   "itens": [
+    {
+     "item": "Planeja os gastos",
+     "chave": "planeja",
+     "n": 141,
+     "media_pre": 3.32,
+     "media_pos": 3.67,
+     "pct_alto_pre": 41.1,
+     "pct_alto_pos": 52.5,
+     "melhorou": 39.0,
+     "piorou": 24.1
+    },
+    {
+     "item": "Pensa no futuro antes de gastar",
+     "chave": "futuro",
+     "n": 141,
+     "media_pre": 3.57,
+     "media_pos": 3.96,
+     "pct_alto_pre": 51.1,
+     "pct_alto_pos": 66.0,
+     "melhorou": 40.4,
+     "piorou": 16.3
+    },
+    {
+     "item": "Controla/registra gastos",
+     "chave": "controla",
+     "n": 141,
+     "media_pre": 3.21,
+     "media_pos": 3.53,
+     "pct_alto_pre": 44.0,
+     "pct_alto_pos": 49.6,
+     "melhorou": 41.8,
+     "piorou": 29.8
+    },
+    {
+     "item": "Compara preços",
+     "chave": "compara",
+     "n": 141,
+     "media_pre": 4.02,
+     "media_pos": 3.84,
+     "pct_alto_pre": 70.2,
+     "pct_alto_pos": 63.1,
+     "melhorou": 24.1,
+     "piorou": 37.6
+    },
+    {
+     "item": "Guarda dinheiro quando possível",
+     "chave": "guarda",
+     "n": 141,
+     "media_pre": 3.95,
+     "media_pos": 3.82,
+     "pct_alto_pre": 66.7,
+     "pct_alto_pos": 59.6,
+     "melhorou": 22.0,
+     "piorou": 33.3
+    },
+    {
+     "item": "Sabe organizar um orçamento",
+     "chave": "orcamento",
+     "n": 141,
+     "media_pre": 3.46,
+     "media_pos": 3.51,
+     "pct_alto_pre": 55.3,
+     "pct_alto_pos": 55.3,
+     "melhorou": 35.5,
+     "piorou": 27.0
+    },
+    {
+     "item": "Entende a importância de poupar",
+     "chave": "poupar",
+     "n": 141,
+     "media_pre": 4.23,
+     "media_pos": 4.12,
+     "pct_alto_pre": 87.9,
+     "pct_alto_pos": 80.1,
+     "melhorou": 20.6,
+     "piorou": 24.1
+    }
+   ],
+   "quanto_guarda": {
+    "pre": {
+     "n": 141,
+     "itens": [
+      {
+       "rotulo": "Não guardo",
+       "n": 24,
+       "pct": 17.0
+      },
+      {
+       "rotulo": "Até R$ 50",
+       "n": 33,
+       "pct": 23.4
+      },
+      {
+       "rotulo": "De R$ 51 a R$ 100",
+       "n": 32,
+       "pct": 22.7
+      },
+      {
+       "rotulo": "De R$ 101 a R$ 300",
+       "n": 33,
+       "pct": 23.4
+      },
+      {
+       "rotulo": "Acima de R$ 300",
+       "n": 19,
+       "pct": 13.5
+      }
+     ]
+    },
+    "pos": {
+     "n": 141,
+     "itens": [
+      {
+       "rotulo": "Não guardo",
+       "n": 10,
+       "pct": 7.1
+      },
+      {
+       "rotulo": "Até R$ 50",
+       "n": 17,
+       "pct": 12.1
+      },
+      {
+       "rotulo": "De R$ 51 a R$ 100",
+       "n": 40,
+       "pct": 28.4
+      },
+      {
+       "rotulo": "De R$ 101 a R$ 300",
+       "n": 33,
+       "pct": 23.4
+      },
+      {
+       "rotulo": "Acima de R$ 300",
+       "n": 41,
+       "pct": 29.1
+      }
+     ]
+    }
+   },
+   "aviso": "Necessidade x desejo mudou de escala (Likert no Inicial, Sim/Não no Final) e não é comparado."
+  },
+  "autodeclaracao": {
+   "n": 141,
+   "sim_nao": [
+    {
+     "item": "Passou a planejar melhor os gastos",
+     "pct_sim": 78.7,
+     "n": 141
+    },
+    {
+     "item": "Passou a controlar ou registrar gastos",
+     "pct_sim": 76.6,
+     "n": 141
+    },
+    {
+     "item": "Passou a guardar dinheiro",
+     "pct_sim": 81.6,
+     "n": 141
+    },
+    {
+     "item": "Passou a pensar mais antes de comprar",
+     "pct_sim": 77.3,
+     "n": 141
+    }
+   ],
+   "concordancia": [
+    {
+     "item": "Sente-se mais preparado(a) para lidar com dinheiro",
+     "media": 3.57,
+     "pct_concorda": 58.9
+    },
+    {
+     "item": "Mudou a forma de pensar sobre consumo",
+     "media": 3.77,
+     "pct_concorda": 61.7
+    },
+    {
+     "item": "Pretende continuar aplicando o que aprendeu",
+     "media": 3.87,
+     "pct_concorda": 69.5
+    },
+    {
+     "item": "Tem objetivos financeiros definidos",
+     "media": 3.84,
+     "pct_concorda": 63.8
+    }
+   ],
+   "usa_melhor": {
+    "n": 141,
+    "itens": [
+     {
+      "rotulo": "Sim, muito melhor",
+      "n": 67,
+      "pct": 47.5
+     },
+     {
+      "rotulo": "Sim, um pouco melhor",
+      "n": 45,
+      "pct": 31.9
+     },
+     {
+      "rotulo": "Não mudou",
+      "n": 17,
+      "pct": 12.1
+     },
+     {
+      "rotulo": "Piorou",
+      "n": 12,
+      "pct": 8.5
+     }
+    ]
+   },
+   "descreve_mudanca": {
+    "n_validas": 54,
+    "n_sem_conteudo": 87,
+    "itens": [
+     {
+      "rotulo": "Guardar dinheiro / reserva",
+      "n": 9,
+      "pct": 16.7
+     },
+     {
+      "rotulo": "Anotar e controlar gastos",
+      "n": 5,
+      "pct": 9.3
+     },
+     {
+      "rotulo": "Evitar compras por impulso",
+      "n": 5,
+      "pct": 9.3
+     },
+     {
+      "rotulo": "Segurança digital",
+      "n": 1,
+      "pct": 1.9
+     },
+     {
+      "rotulo": "Investir",
+      "n": 1,
+      "pct": 1.9
+     },
+     {
+      "rotulo": "Pensar antes de gastar / dar valor ao dinheiro",
+      "n": 17,
+      "pct": 31.5
+     },
+     {
+      "rotulo": "Todos os temas",
+      "n": 2,
+      "pct": 3.7
+     },
+     {
+      "rotulo": "Nenhum / nada a acrescentar",
+      "n": 2,
+      "pct": 3.7
+     },
+     {
+      "rotulo": "Educação financeira em geral",
+      "n": 4,
+      "pct": 7.4
+     },
+     {
+      "rotulo": "Outros",
+      "n": 22,
+      "pct": 40.7
+     }
+    ]
+   }
+  },
+  "multiplicacao": {
+   "estudantes_com_registro": 146,
+   "por_escola": {
+    "CEMAB": 43,
+    "CEDLAN": 16,
+    "CED 01 Itapoã": 61,
+    "CED 17 CEI": 9,
+    "CED Incra 08": 17
+   },
+   "formato": {
+    "n": 144,
+    "itens": [
+     {
+      "rotulo": "On-line",
+      "n": 102,
+      "pct": 70.8
+     },
+     {
+      "rotulo": "Presencial",
+      "n": 26,
+      "pct": 18.1
+     },
+     {
+      "rotulo": "Híbrido",
+      "n": 16,
+      "pct": 11.1
+     }
+    ]
+   },
+   "tipo_acao": {
+    "n_validas": 72,
+    "n_sem_conteudo": 72,
+    "itens": [
+     {
+      "rotulo": "Roda de conversa",
+      "n": 29,
+      "pct": 40.3
+     },
+     {
+      "rotulo": "Palestra ou apresentação",
+      "n": 7,
+      "pct": 9.7
+     },
+     {
+      "rotulo": "Trabalho em grupo ou simulação",
+      "n": 1,
+      "pct": 1.4
+     },
+     {
+      "rotulo": "Feira, gincana ou evento",
+      "n": 3,
+      "pct": 4.2
+     },
+     {
+      "rotulo": "Atividade on-line / no computador",
+      "n": 5,
+      "pct": 6.9
+     },
+     {
+      "rotulo": "Não realizou",
+      "n": 6,
+      "pct": 8.3
+     },
+     {
+      "rotulo": "Outros",
+      "n": 21,
+      "pct": 29.2
+     }
+    ]
+   },
+   "quem_participou": {
+    "n_validas": 80,
+    "n_sem_conteudo": 64,
+    "itens": [
+     {
+      "rotulo": "Colegas de turma",
+      "n": 54,
+      "pct": 67.5
+     },
+     {
+      "rotulo": "Família",
+      "n": 4,
+      "pct": 5.0
+     },
+     {
+      "rotulo": "Amigos, vizinhos e comunidade",
+      "n": 8,
+      "pct": 10.0
+     },
+     {
+      "rotulo": "Outras turmas e escola",
+      "n": 16,
+      "pct": 20.0
+     },
+     {
+      "rotulo": "Outros",
+      "n": 17,
+      "pct": 21.2
+     }
+    ]
+   },
+   "duracao": {
+    "n_validas": 56,
+    "n_sem_conteudo": 88,
+    "itens": [
+     {
+      "rotulo": "Até 1 hora",
+      "n": 14,
+      "pct": 25.0
+     },
+     {
+      "rotulo": "Algumas horas ou 1 dia",
+      "n": 5,
+      "pct": 8.9
+     },
+     {
+      "rotulo": "Vários dias",
+      "n": 2,
+      "pct": 3.6
+     },
+     {
+      "rotulo": "1 semana ou mais",
+      "n": 5,
+      "pct": 8.9
+     },
+     {
+      "rotulo": "Outros",
+      "n": 30,
+      "pct": 53.6
+     }
+    ]
+   },
+   "temas": {
+    "n_validas": 77,
+    "n_sem_conteudo": 69,
+    "itens": [
+     {
+      "rotulo": "Investimentos",
+      "n": 2,
+      "pct": 2.6
+     },
+     {
+      "rotulo": "Golpes e segurança digital",
+      "n": 1,
+      "pct": 1.3
+     },
+     {
+      "rotulo": "Poupar e reserva de emergência",
+      "n": 4,
+      "pct": 5.2
+     },
+     {
+      "rotulo": "Organização e controle de gastos",
+      "n": 4,
+      "pct": 5.2
+     },
+     {
+      "rotulo": "Consumo consciente",
+      "n": 1,
+      "pct": 1.3
+     },
+     {
+      "rotulo": "Pix, bancos e dinheiro digital",
+      "n": 3,
+      "pct": 3.9
+     },
+     {
+      "rotulo": "Empreendedorismo e trabalho",
+      "n": 3,
+      "pct": 3.9
+     },
+     {
+      "rotulo": "Comunicação e oratória",
+      "n": 4,
+      "pct": 5.2
+     },
+     {
+      "rotulo": "Economia verde e criativa",
+      "n": 1,
+      "pct": 1.3
+     },
+     {
+      "rotulo": "Canvas de Vida e projeto de vida",
+      "n": 2,
+      "pct": 2.6
+     },
+     {
+      "rotulo": "Outros",
+      "n": 61,
+      "pct": 79.2
+     }
+    ]
+   },
+   "conversou_familia_pct": 63.8,
+   "compartilhou_pct": 63.8
+  },
+  "engajamento_por_modulo": [
+   {
+    "posicao": 1,
+    "modulo": "Boas-vindas: conte-nos um pouco mais sobre você!",
+    "estudantes": 362,
+    "data_p25": "11/09",
+    "data_mediana": "21/09",
+    "data_p75": "22/10"
+   },
+   {
+    "posicao": 2,
+    "modulo": "Canvas de Vida",
+    "estudantes": 356,
+    "data_p25": "18/09",
+    "data_mediana": "24/09",
+    "data_p75": "22/10"
+   },
+   {
+    "posicao": 3,
+    "modulo": "Dinheiro, e agora?",
+    "estudantes": 295,
+    "data_p25": "21/09",
+    "data_mediana": "25/09",
+    "data_p75": "07/11"
+   },
+   {
+    "posicao": 5,
+    "modulo": "Comunicação Positiva",
+    "estudantes": 240,
+    "data_p25": "27/09",
+    "data_mediana": "06/11",
+    "data_p75": "12/11"
+   },
+   {
+    "posicao": 7,
+    "modulo": "Dinheiro virtual",
+    "estudantes": 215,
+    "data_p25": "22/10",
+    "data_mediana": "06/11",
+    "data_p75": "13/11"
+   },
+   {
+    "posicao": 8,
+    "modulo": "1ª Roda de Apoio",
+    "estudantes": 213,
+    "data_p25": "22/10",
+    "data_mediana": "10/11",
+    "data_p75": "15/11"
+   },
+   {
+    "posicao": 9,
+    "modulo": "1ª Mentoria Coletiva",
+    "estudantes": 205,
+    "data_p25": "24/10",
+    "data_mediana": "10/11",
+    "data_p75": "16/11"
+   },
+   {
+    "posicao": 10,
+    "modulo": "Falando bem e melhor, como?",
+    "estudantes": 186,
+    "data_p25": "06/11",
+    "data_mediana": "11/11",
+    "data_p75": "16/11"
+   },
+   {
+    "posicao": 11,
+    "modulo": "Hackeando as novas economias",
+    "estudantes": 174,
+    "data_p25": "06/11",
+    "data_mediana": "11/11",
+    "data_p75": "16/11"
+   },
+   {
+    "posicao": 13,
+    "modulo": "Dinheiro que cresce",
+    "estudantes": 155,
+    "data_p25": "06/11",
+    "data_mediana": "12/11",
+    "data_p75": "17/11"
+   },
+   {
+    "posicao": 14,
+    "modulo": "2ª Roda de Apoio",
+    "estudantes": 154,
+    "data_p25": "06/11",
+    "data_mediana": "13/11",
+    "data_p75": "17/11"
+   },
+   {
+    "posicao": 15,
+    "modulo": "2ª Mentoria Coletiva",
+    "estudantes": 149,
+    "data_p25": "06/11",
+    "data_mediana": "13/11",
+    "data_p75": "17/11"
+   },
+   {
+    "posicao": 16,
+    "modulo": "Marca pessoal: seu lugar no mercado",
+    "estudantes": 146,
+    "data_p25": "06/11",
+    "data_mediana": "13/11",
+    "data_p75": "17/11"
+   },
+   {
+    "posicao": 17,
+    "modulo": "Atividade Multiplicadora",
+    "estudantes": 146,
+    "data_p25": "06/11",
+    "data_mediana": "13/11",
+    "data_p75": "17/11"
+   },
+   {
+    "posicao": 18,
+    "modulo": "Revisando o Canvas de  Vida",
+    "estudantes": 144,
+    "data_p25": "06/11",
+    "data_mediana": "13/11",
+    "data_p75": "18/11"
+   },
+   {
+    "posicao": 19,
+    "modulo": "Não para por aqui, viu?",
+    "estudantes": 141,
+    "data_p25": "06/11",
+    "data_mediana": "13/11",
+    "data_p75": "17/11"
+   }
+  ],
+  "linha_do_tempo": [
+   {
+    "semana": "31/08",
+    "estudantes_ativos": 33,
+    "chegaram_ao_final_acum": 0
+   },
+   {
+    "semana": "07/09",
+    "estudantes_ativos": 85,
+    "chegaram_ao_final_acum": 0
+   },
+   {
+    "semana": "14/09",
+    "estudantes_ativos": 82,
+    "chegaram_ao_final_acum": 0
+   },
+   {
+    "semana": "21/09",
+    "estudantes_ativos": 183,
+    "chegaram_ao_final_acum": 3
+   },
+   {
+    "semana": "28/09",
+    "estudantes_ativos": 28,
+    "chegaram_ao_final_acum": 4
+   },
+   {
+    "semana": "05/10",
+    "estudantes_ativos": 11,
+    "chegaram_ao_final_acum": 6
+   },
+   {
+    "semana": "12/10",
+    "estudantes_ativos": 2,
+    "chegaram_ao_final_acum": 6
+   },
+   {
+    "semana": "19/10",
+    "estudantes_ativos": 41,
+    "chegaram_ao_final_acum": 10
+   },
+   {
+    "semana": "26/10",
+    "estudantes_ativos": 52,
+    "chegaram_ao_final_acum": 18
+   },
+   {
+    "semana": "02/11",
+    "estudantes_ativos": 88,
+    "chegaram_ao_final_acum": 43
+   },
+   {
+    "semana": "09/11",
+    "estudantes_ativos": 148,
+    "chegaram_ao_final_acum": 93
+   },
+   {
+    "semana": "16/11",
+    "estudantes_ativos": 65,
+    "chegaram_ao_final_acum": 119
+   },
+   {
+    "semana": "23/11",
+    "estudantes_ativos": 50,
+    "chegaram_ao_final_acum": 140
+   },
+   {
+    "semana": "30/11",
+    "estudantes_ativos": 1,
+    "chegaram_ao_final_acum": 141
+   }
+  ],
+  "qualitativo": {
+   "temas_que_chamaram_atencao": {
+    "n_validas": 710,
+    "n_sem_conteudo": 160,
+    "itens": [
+     {
+      "rotulo": "Investimentos",
+      "n": 89,
+      "pct": 12.5
+     },
+     {
+      "rotulo": "Golpes e segurança digital",
+      "n": 31,
+      "pct": 4.4
+     },
+     {
+      "rotulo": "Poupar e reserva de emergência",
+      "n": 66,
+      "pct": 9.3
+     },
+     {
+      "rotulo": "Organização e controle de gastos",
+      "n": 31,
+      "pct": 4.4
+     },
+     {
+      "rotulo": "Consumo consciente",
+      "n": 6,
+      "pct": 0.8
+     },
+     {
+      "rotulo": "Pix, bancos e dinheiro digital",
+      "n": 37,
+      "pct": 5.2
+     },
+     {
+      "rotulo": "Empreendedorismo e trabalho",
+      "n": 10,
+      "pct": 1.4
+     },
+     {
+      "rotulo": "Criptomoedas",
+      "n": 1,
+      "pct": 0.1
+     },
+     {
+      "rotulo": "Juros, taxas e impostos",
+      "n": 11,
+      "pct": 1.5
+     },
+     {
+      "rotulo": "Comunicação e oratória",
+      "n": 31,
+      "pct": 4.4
+     },
+     {
+      "rotulo": "Economia verde e criativa",
+      "n": 25,
+      "pct": 3.5
+     },
+     {
+      "rotulo": "Canvas de Vida e projeto de vida",
+      "n": 9,
+      "pct": 1.3
+     },
+     {
+      "rotulo": "Todos os temas",
+      "n": 165,
+      "pct": 23.2
+     },
+     {
+      "rotulo": "Nenhum / nada a acrescentar",
+      "n": 110,
+      "pct": 15.5
+     },
+     {
+      "rotulo": "Educação financeira em geral",
+      "n": 80,
+      "pct": 11.3
+     },
+     {
+      "rotulo": "Outros",
+      "n": 104,
+      "pct": 14.6
+     }
+    ]
+   },
+   "o_que_querem_aprender": {
+    "n_validas": 668,
+    "n_sem_conteudo": 202,
+    "itens": [
+     {
+      "rotulo": "Investimentos",
+      "n": 99,
+      "pct": 14.8
+     },
+     {
+      "rotulo": "Golpes e segurança digital",
+      "n": 12,
+      "pct": 1.8
+     },
+     {
+      "rotulo": "Poupar e reserva de emergência",
+      "n": 90,
+      "pct": 13.5
+     },
+     {
+      "rotulo": "Organização e controle de gastos",
+      "n": 73,
+      "pct": 10.9
+     },
+     {
+      "rotulo": "Consumo consciente",
+      "n": 10,
+      "pct": 1.5
+     },
+     {
+      "rotulo": "Pix, bancos e dinheiro digital",
+      "n": 22,
+      "pct": 3.3
+     },
+     {
+      "rotulo": "Empreendedorismo e trabalho",
+      "n": 4,
+      "pct": 0.6
+     },
+     {
+      "rotulo": "Criptomoedas",
+      "n": 3,
+      "pct": 0.4
+     },
+     {
+      "rotulo": "Juros, taxas e impostos",
+      "n": 5,
+      "pct": 0.7
+     },
+     {
+      "rotulo": "Comunicação e oratória",
+      "n": 4,
+      "pct": 0.6
+     },
+     {
+      "rotulo": "Economia verde e criativa",
+      "n": 3,
+      "pct": 0.4
+     },
+     {
+      "rotulo": "Canvas de Vida e projeto de vida",
+      "n": 16,
+      "pct": 2.4
+     },
+     {
+      "rotulo": "Todos os temas",
+      "n": 77,
+      "pct": 11.5
+     },
+     {
+      "rotulo": "Nenhum / nada a acrescentar",
+      "n": 98,
+      "pct": 14.7
+     },
+     {
+      "rotulo": "Educação financeira em geral",
+      "n": 83,
+      "pct": 12.4
+     },
+     {
+      "rotulo": "Outros",
+      "n": 176,
+      "pct": 26.3
+     }
+    ]
+   },
+   "duvidas": {
+    "n_validas": 669,
+    "n_sem_conteudo": 201,
+    "itens": [
+     {
+      "rotulo": "Investimentos",
+      "n": 89,
+      "pct": 13.3
+     },
+     {
+      "rotulo": "Golpes e segurança digital",
+      "n": 15,
+      "pct": 2.2
+     },
+     {
+      "rotulo": "Poupar e reserva de emergência",
+      "n": 40,
+      "pct": 6.0
+     },
+     {
+      "rotulo": "Organização e controle de gastos",
+      "n": 30,
+      "pct": 4.5
+     },
+     {
+      "rotulo": "Consumo consciente",
+      "n": 4,
+      "pct": 0.6
+     },
+     {
+      "rotulo": "Pix, bancos e dinheiro digital",
+      "n": 13,
+      "pct": 1.9
+     },
+     {
+      "rotulo": "Empreendedorismo e trabalho",
+      "n": 1,
+      "pct": 0.1
+     },
+     {
+      "rotulo": "Criptomoedas",
+      "n": 2,
+      "pct": 0.3
+     },
+     {
+      "rotulo": "Juros, taxas e impostos",
+      "n": 23,
+      "pct": 3.4
+     },
+     {
+      "rotulo": "Comunicação e oratória",
+      "n": 4,
+      "pct": 0.6
+     },
+     {
+      "rotulo": "Economia verde e criativa",
+      "n": 4,
+      "pct": 0.6
+     },
+     {
+      "rotulo": "Canvas de Vida e projeto de vida",
+      "n": 8,
+      "pct": 1.2
+     },
+     {
+      "rotulo": "Todos os temas",
+      "n": 103,
+      "pct": 15.4
+     },
+     {
+      "rotulo": "Nenhum / nada a acrescentar",
+      "n": 251,
+      "pct": 37.5
+     },
+     {
+      "rotulo": "Educação financeira em geral",
+      "n": 28,
+      "pct": 4.2
+     },
+     {
+      "rotulo": "Outros",
+      "n": 125,
+      "pct": 18.7
+     }
+    ]
+   },
+   "rodas_principal_aprendizado": {
+    "n_validas": 255,
+    "n_sem_conteudo": 112,
+    "itens": [
+     {
+      "rotulo": "Investimentos",
+      "n": 15,
+      "pct": 5.9
+     },
+     {
+      "rotulo": "Golpes e segurança digital",
+      "n": 12,
+      "pct": 4.7
+     },
+     {
+      "rotulo": "Poupar e reserva de emergência",
+      "n": 32,
+      "pct": 12.5
+     },
+     {
+      "rotulo": "Organização e controle de gastos",
+      "n": 17,
+      "pct": 6.7
+     },
+     {
+      "rotulo": "Consumo consciente",
+      "n": 4,
+      "pct": 1.6
+     },
+     {
+      "rotulo": "Pix, bancos e dinheiro digital",
+      "n": 13,
+      "pct": 5.1
+     },
+     {
+      "rotulo": "Empreendedorismo e trabalho",
+      "n": 4,
+      "pct": 1.6
+     },
+     {
+      "rotulo": "Juros, taxas e impostos",
+      "n": 3,
+      "pct": 1.2
+     },
+     {
+      "rotulo": "Comunicação e oratória",
+      "n": 5,
+      "pct": 2.0
+     },
+     {
+      "rotulo": "Economia verde e criativa",
+      "n": 2,
+      "pct": 0.8
+     },
+     {
+      "rotulo": "Canvas de Vida e projeto de vida",
+      "n": 2,
+      "pct": 0.8
+     },
+     {
+      "rotulo": "Todos os temas",
+      "n": 36,
+      "pct": 14.1
+     },
+     {
+      "rotulo": "Nenhum / nada a acrescentar",
+      "n": 39,
+      "pct": 15.3
+     },
+     {
+      "rotulo": "Educação financeira em geral",
+      "n": 30,
+      "pct": 11.8
+     },
+     {
+      "rotulo": "Outros",
+      "n": 74,
+      "pct": 29.0
+     }
+    ]
+   },
+   "rodas_pequeno_passo": {
+    "n_validas": 240,
+    "n_sem_conteudo": 127,
+    "itens": [
+     {
+      "rotulo": "Guardar dinheiro / reserva",
+      "n": 64,
+      "pct": 26.7
+     },
+     {
+      "rotulo": "Anotar e controlar gastos",
+      "n": 26,
+      "pct": 10.8
+     },
+     {
+      "rotulo": "Evitar compras por impulso",
+      "n": 14,
+      "pct": 5.8
+     },
+     {
+      "rotulo": "Segurança digital",
+      "n": 6,
+      "pct": 2.5
+     },
+     {
+      "rotulo": "Investir",
+      "n": 15,
+      "pct": 6.2
+     },
+     {
+      "rotulo": "Pensar antes de gastar / dar valor ao dinheiro",
+      "n": 17,
+      "pct": 7.1
+     },
+     {
+      "rotulo": "Todos os temas",
+      "n": 15,
+      "pct": 6.2
+     },
+     {
+      "rotulo": "Nenhum / nada a acrescentar",
+      "n": 20,
+      "pct": 8.3
+     },
+     {
+      "rotulo": "Educação financeira em geral",
+      "n": 20,
+      "pct": 8.3
+     },
+     {
+      "rotulo": "Outros",
+      "n": 77,
+      "pct": 32.1
+     }
+    ]
+   },
+   "canvas_de_vida": {
+    "objetivos_inicial": {
+     "n_validas": 332,
+     "n_sem_conteudo": 17,
+     "itens": [
+      {
+       "rotulo": "Faculdade, cursos e estudos",
+       "n": 107,
+       "pct": 32.2
+      },
+      {
+       "rotulo": "Carreira e emprego",
+       "n": 106,
+       "pct": 31.9
+      },
+      {
+       "rotulo": "Casa própria",
+       "n": 42,
+       "pct": 12.7
+      },
+      {
+       "rotulo": "Carro ou moto",
+       "n": 19,
+       "pct": 5.7
+      },
+      {
+       "rotulo": "Ajudar a família",
+       "n": 92,
+       "pct": 27.7
+      },
+      {
+       "rotulo": "Negócio próprio",
+       "n": 7,
+       "pct": 2.1
+      },
+      {
+       "rotulo": "Viajar",
+       "n": 24,
+       "pct": 7.2
+      },
+      {
+       "rotulo": "Independência financeira",
+       "n": 36,
+       "pct": 10.8
+      },
+      {
+       "rotulo": "Todos os temas",
+       "n": 11,
+       "pct": 3.3
+      },
+      {
+       "rotulo": "Nenhum / nada a acrescentar",
+       "n": 1,
+       "pct": 0.3
+      },
+      {
+       "rotulo": "Educação financeira em geral",
+       "n": 20,
+       "pct": 6.0
+      },
+      {
+       "rotulo": "Outros",
+       "n": 80,
+       "pct": 24.1
+      }
+     ]
+    },
+    "objetivos_revisado": {
+     "n_validas": 54,
+     "n_sem_conteudo": 90,
+     "itens": [
+      {
+       "rotulo": "Mudaram ou se ampliaram",
+       "n": 13,
+       "pct": 24.1
+      },
+      {
+       "rotulo": "Continuam os mesmos",
+       "n": 27,
+       "pct": 50.0
+      },
+      {
+       "rotulo": "Outros",
+       "n": 14,
+       "pct": 25.9
+      }
+     ]
+    },
+    "revisado_n_validas": 54,
+    "revisado_relatam_mudanca_pct": 22.2,
+    "estudos_inicial_pct": 32.2
+   }
+  },
+  "vozes": [
+   {
+    "texto": "Eu consegui passar o que aprendi para outras pessoas e percebi que, quando a gente ensina, a gente aprende mais.",
+    "contexto": "Atividade Multiplicadora"
+   },
+   {
+    "texto": "Hoje penso melhor antes de gastar meu dinheiro. Estou aprendendo a economizar, evitar compras desnecessárias e separar uma parte para realizar meus objetivos.",
+    "contexto": "Formulário Final"
+   },
+   {
+    "texto": "Me ajudou a enxergar que a educação financeira não é fácil, mas também não é um bicho de sete cabeças.",
+    "contexto": "Roda de Apoio"
+   },
+   {
+    "texto": "Eu já conseguia guardar meu dinheiro, mas com o tempo consegui melhorar isso e organizar, não só guardar.",
+    "contexto": "Formulário Final"
+   },
+   {
+    "texto": "Um colega falou sobre separar o dinheiro assim que recebe, guardando um pouquinho antes de gastar. Quero experimentar isso.",
+    "contexto": "Roda de Apoio"
+   },
+   {
+    "texto": "Isso é importante para nós, jovens que estamos começando a mexer com a vida financeira.",
+    "contexto": "Roda de Apoio"
+   }
+  ],
+  "cvp": {
+   "curso": "CVP Trilha Saldo+ (CourseId 45)",
+   "inscritos": 35,
+   "engajados": 13,
+   "concluintes": 0,
+   "ativacao": 37.1,
+   "retencao": 0.0,
+   "progresso_medio_engajados": 20.2,
+   "formulario_inicial_n": 12,
+   "modulos_com_resposta": [
+    {
+     "modulo": "Boas-vindas: conte-nos um pouco mais sobre você!",
+     "estudantes": 12
+    },
+    {
+     "modulo": "Canvas de Vida",
+     "estudantes": 8
+    },
+    {
+     "modulo": "Dinheiro, e agora?",
+     "estudantes": 6
+    },
+    {
+     "modulo": "Comunicação Positiva",
+     "estudantes": 4
+    },
+    {
+     "modulo": "Dinheiro virtual",
+     "estudantes": 2
+    },
+    {
+     "modulo": "1ª Roda de Apoio",
+     "estudantes": 2
+    },
+    {
+     "modulo": "1ª Mentoria Coletiva",
+     "estudantes": 2
+    },
+    {
+     "modulo": "Falando bem e melhor, como?",
+     "estudantes": 1
+    },
+    {
+     "modulo": "Hackeando as novas economias",
+     "estudantes": 1
+    }
+   ],
+   "obs": "Turma em andamento; regra: grupo 'CVP - 46', login no padrão cvp<data>.nome, sem contas da equipe."
+  }
+ }
+}
