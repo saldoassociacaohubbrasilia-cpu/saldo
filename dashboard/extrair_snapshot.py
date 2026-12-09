@@ -589,8 +589,9 @@ matriz = {
         "1.1": ind("% de alunos com nível adequado de conhecimento", None, pct_nota_70(MODS_BASICOS), "parcial", True,
                    APROX + " Usada a nota (≥70) nos módulos de poupança, orçamento e planejamento da plataforma, só no pós.",
                    tipo="pos"),
-        "1.2": ind("Variação na nota média de conhecimento financeiro", form_s1["conhecimento_aprox"], form_s2["conhecimento_aprox"],
-                   "parcial", True, APROX + " Usada a autoavaliação (0–100) em orçamento e importância de poupar.", "pts"),
+        # 1.2: a autoavaliação em orçamento e poupar já é o 1.3; sem teste de conhecimento, o 1.2 fica pendente
+        "1.2": ind("Variação na nota média de conhecimento financeiro", status="pendente",
+                   motivo="O teste de conhecimento (C1 a C8) ainda não foi aplicado.", unidade="pts"),
         "1.3": ind("Nível de conscientização autodeclarada sobre poupar e planejar", form_s1["conscientizacao"],
                    form_s2["conscientizacao"], unidade="1–5"),
     }},
@@ -728,7 +729,6 @@ INDICADOR_OFICIAL = {
 # Como o dado atual se relaciona com a definição oficial (mostrado no card quando a medida difere).
 COMO_MEDIMOS = {
     "1.1": "Ainda sem teste de conhecimento: usamos a nota nos módulos de poupança, orçamento e planejamento da plataforma, só no fim.",
-    "1.2": "Ainda sem teste de conhecimento: usamos a autoavaliação (0–100) em orçamento e importância de poupar, pré e pós.",
     "1.3": "Média (1 a 5) dos itens \"entendo a importância de poupar\" e \"sei organizar um orçamento\" dos formulários inicial e final.",
     "2.1": "Ainda sem teste de conhecimento: usamos a nota no módulo \"Dinheiro que cresce\" da plataforma, só no fim.",
     "2.3": "Estudantes engajados que jogaram fora do horário de aula (" + JANELA_ESPONTANEA + "), por escola.",
@@ -765,7 +765,7 @@ mobilizacao = {
         {"categoria": "Rotina escolar", "escolas": 2,
          "legenda": "Dias letivos perdidos ou planejamento já fechado, sem espaço na rotina para a trilha."},
         {"categoria": "Metodologia sem plataforma", "escolas": 1,
-         "legenda": "A escola aplica o conteúdo em sala, mas os alunos ainda não estão cadastrados na plataforma."},
+         "legenda": "A escola aplicava o conteúdo em sala, mas duas turmas ainda não estavam cadastradas na plataforma."},
         {"categoria": "Sem nota", "escolas": 1,
          "legenda": "A trilha não compõe a nota oficial, o que reduz a prioridade para os alunos."},
     ],
@@ -966,7 +966,7 @@ for k in LIK_COMUNS:
     b = [likert(resp_s2["pos"][i].get(k)) for i in ids_par]
     pares = [(x, y) for x, y in zip(a, b) if x is not None and y is not None]
     pareado_itens.append({
-        "item": ROT[k], "chave": k, "n": len(pares),
+        "item": ROT[k], "chave": k, "itf": k in ITF_ITENS, "n": len(pares),
         "media_pre": media([x for x, _ in pares]), "media_pos": media([y for _, y in pares]),
         "pct_alto_pre": pct(sum(1 for x, _ in pares if x >= 4), len(pares)),
         "pct_alto_pos": pct(sum(1 for _, y in pares if y >= 4), len(pares)),
@@ -1166,9 +1166,12 @@ s2_pos_p = [resp_s2["pos"][i] for i in ids_par]
 s2_pos_all = list(resp_s2["pos"].values())
 likert_dist = {
     "frequencia": {
-        "escala_s1": rotulos_escala([s1_pre, s1_pos], [k for k, _ in ITENS_LIK]),
-        "escala_s2": rotulos_escala([s2_pre_p, s2_pos_p], [k for k, _ in ITENS_LIK]),
-        "itens": [{"chave": k, "item": rot,
+        # escala de frequência (Nunca…Sempre) só nos hábitos do ITF; orçamento e poupar são de concordância
+        "escala_s1": rotulos_escala([s1_pre, s1_pos], ITF_ITENS),
+        "escala_s2": rotulos_escala([s2_pre_p, s2_pos_p], ITF_ITENS),
+        "escala_concordancia_s1": rotulos_escala([s1_pre, s1_pos], [k for k, _ in ITENS_LIK if k not in ITF_ITENS]),
+        "escala_concordancia_s2": rotulos_escala([s2_pre_p, s2_pos_p], [k for k, _ in ITENS_LIK if k not in ITF_ITENS]),
+        "itens": [{"chave": k, "item": rot, "itf": k in ITF_ITENS,
                    "s1": {"pre": dist_lik(s1_pre, k), "pos": dist_lik(s1_pos, k)},
                    "s2": {"pre": dist_lik(s2_pre_p, k), "pos": dist_lik(s2_pos_p, k)}} for k, rot in ITENS_LIK],
     },

@@ -1784,28 +1784,16 @@
     },
     "1.2": {
      "nome": "Variação na nota média de conhecimento financeiro",
-     "s1": {
-      "pre": 69.5,
-      "pos": 74.5,
-      "n_pre": 144,
-      "n_pos": 136,
-      "variacao": 5.0
-     },
-     "s2": {
-      "pre": 72.5,
-      "pos": 70.5,
-      "n_pre": 362,
-      "n_pos": 141,
-      "variacao": -2.0
-     },
-     "status": "parcial",
-     "aproximado": true,
-     "motivo": "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários. Usada a autoavaliação (0–100) em orçamento e importância de poupar.",
+     "s1": null,
+     "s2": null,
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "O teste de conhecimento (C1 a C8) ainda não foi aplicado.",
      "unidade": "pts",
      "tipo": "pre_pos",
      "nota": null,
      "como_medir": "Diferença entre a nota média do teste de conhecimento no início e no fim do semestre.",
-     "como_medimos": "Ainda sem teste de conhecimento: usamos a autoavaliação (0–100) em orçamento e importância de poupar, pré e pós."
+     "como_medimos": null
     },
     "1.3": {
      "nome": "Nível de conscientização autodeclarada sobre a importância de poupar e planejar",
@@ -2344,7 +2332,7 @@
    {
     "categoria": "Metodologia sem plataforma",
     "escolas": 1,
-    "legenda": "A escola aplica o conteúdo em sala, mas os alunos ainda não estão cadastrados na plataforma."
+    "legenda": "A escola aplicava o conteúdo em sala, mas duas turmas ainda não estavam cadastradas na plataforma."
    },
    {
     "categoria": "Sem nota",
@@ -2647,7 +2635,8 @@
      "pct_alto_pre": 41.1,
      "pct_alto_pos": 52.5,
      "melhorou": 39.0,
-     "piorou": 24.1
+     "piorou": 24.1,
+     "itf": true
     },
     {
      "item": "Pensa no futuro antes de gastar",
@@ -2658,7 +2647,8 @@
      "pct_alto_pre": 51.1,
      "pct_alto_pos": 66.0,
      "melhorou": 40.4,
-     "piorou": 16.3
+     "piorou": 16.3,
+     "itf": true
     },
     {
      "item": "Controla/registra gastos",
@@ -2669,7 +2659,8 @@
      "pct_alto_pre": 44.0,
      "pct_alto_pos": 49.6,
      "melhorou": 41.8,
-     "piorou": 29.8
+     "piorou": 29.8,
+     "itf": true
     },
     {
      "item": "Compara preços",
@@ -2680,7 +2671,8 @@
      "pct_alto_pre": 70.2,
      "pct_alto_pos": 63.1,
      "melhorou": 24.1,
-     "piorou": 37.6
+     "piorou": 37.6,
+     "itf": true
     },
     {
      "item": "Guarda dinheiro quando possível",
@@ -2691,7 +2683,8 @@
      "pct_alto_pre": 66.7,
      "pct_alto_pos": 59.6,
      "melhorou": 22.0,
-     "piorou": 33.3
+     "piorou": 33.3,
+     "itf": true
     },
     {
      "item": "Sabe organizar um orçamento",
@@ -2702,7 +2695,8 @@
      "pct_alto_pre": 55.3,
      "pct_alto_pos": 55.3,
      "melhorou": 35.5,
-     "piorou": 27.0
+     "piorou": 27.0,
+     "itf": false
     },
     {
      "item": "Entende a importância de poupar",
@@ -2713,7 +2707,8 @@
      "pct_alto_pre": 87.9,
      "pct_alto_pos": 80.1,
      "melhorou": 20.6,
-     "piorou": 24.1
+     "piorou": 24.1,
+     "itf": false
     }
    ],
    "quanto_guarda": {
@@ -3886,6 +3881,20 @@
      "Frequentemente",
      "Sempre"
     ],
+    "escala_concordancia_s1": [
+     "Discordo totalmente",
+     "Discordo",
+     "Nem concordo nem discordo",
+     "Concordo",
+     "Concordo totalmente"
+    ],
+    "escala_concordancia_s2": [
+     "Discordo totalmente",
+     "Discordo",
+     "Nem concordo nem discordo",
+     "Concordo",
+     "Concordo totalmente"
+    ],
     "itens": [
      {
       "chave": "planeja",
@@ -3933,7 +3942,8 @@
          29.1
         ]
        }
-      }
+      },
+      "itf": true
      },
      {
       "chave": "futuro",
@@ -3981,7 +3991,8 @@
          41.1
         ]
        }
-      }
+      },
+      "itf": true
      },
      {
       "chave": "controla",
@@ -4029,7 +4040,8 @@
          29.8
         ]
        }
-      }
+      },
+      "itf": true
      },
      {
       "chave": "compara",
@@ -4077,7 +4089,8 @@
          37.6
         ]
        }
-      }
+      },
+      "itf": true
      },
      {
       "chave": "guarda",
@@ -4125,7 +4138,8 @@
          37.6
         ]
        }
-      }
+      },
+      "itf": true
      },
      {
       "chave": "orcamento",
@@ -4173,7 +4187,8 @@
          19.1
         ]
        }
-      }
+      },
+      "itf": false
      },
      {
       "chave": "poupar",
@@ -4221,7 +4236,8 @@
          43.3
         ]
        }
-      }
+      },
+      "itf": false
      }
     ]
    },

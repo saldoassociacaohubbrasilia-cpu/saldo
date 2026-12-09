@@ -51,8 +51,8 @@ Ou publique com o GitHub Pages: em **Settings → Pages**, selecione a branch e 
 - **46,0%** taxa de ativação
 - **15,3%** taxa de conclusão
 - **33,3%** taxa de retenção
-- **ITF geral:** 3,71 → 4,10 (T0 → T1)
-- **94,1%** dos concluintes passaram a planejar gastos
+- **ITF geral:** 3,71 → 3,90 (T0 → T1)
+- **85,9%** dos concluintes passaram a planejar gastos
 
 ## Notas sobre os dados
 

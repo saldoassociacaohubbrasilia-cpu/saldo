@@ -62,7 +62,7 @@ R6. Jovens como multiplicadores (ODS 4.7)
 - Ativação = engajados ÷ inscritos. Retenção = concluintes ÷ engajados. "Concluintes sobre inscritos" aparece como número secundário (é a conta do Painel de Indicadores).
 - Nota na plataforma = campo performance (0 a 100) do /report/play/course, melhor tentativa com completed: true. scoreBest é pontuação, não nota.
 - ITF (0 a 100) = (média dos itens de frequência comuns ao pré e ao pós − 1) ÷ 4 × 100.
-- Ranking do 1º semestre = metodologia da premiação (engajamento = conta ativa ÷ cadastrados), mantendo o Top 3 anunciado: Incra 08, CEMAB e Itapoã. Ranking do 2º semestre e de professores = (engajamento + conclusão + performance) ÷ 3.
+- Ranking do 1º semestre = metodologia da premiação (engajamento = conta ativa ÷ cadastrados), mantendo o pódio anunciado: CED 104 Recanto das Emas, CED 01 Itapoã e CED Jardins Mangueiral. (Incra 08, CEMAB e Itapoã é o Top 3 do 2º semestre.) Ranking do 2º semestre e de professores = (engajamento + conclusão + performance) ÷ 3.
 - Números validados que não podem ser recalculados:
   - Piloto: meta 100, com 333 inscritos, 88 engajados e 29 concluintes
   - 1º Semestre 2026: meta 500, com 1.096 inscritos, 504 engajados e 168 concluintes
