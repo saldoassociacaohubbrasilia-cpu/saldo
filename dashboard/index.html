@@ -299,7 +299,7 @@ footer.foot ul{margin:6px 0 10px;padding-left:18px}
 </div></header>
 <main>
   <div class="cabecalho">
-    <div><div class="subtitulo">Programa Saldo+ · Educação Financeira Gamificada · Piloto, 1º e 2º Semestre de 2026</div><h1>Painel de Indicadores</h1></div>
+    <div></div>
     <div class="ref" id="ref"></div>
   </div>
   <section class="painel" id="p-visao" data-panel="visao"></section>
@@ -400,7 +400,6 @@ function ichip(code){
   else if(I.tipo==='pos'){v=`<span class="pos">${pc(I.s2.valor)}</span>`;d=`nota média ${pc(I.s2.nota_media)} · ${nf(I.s2.n)} estudantes`;}
   else if(I.tipo==='pre'){v=`<span class="pre">${pc(I.s2.pct)}</span>`;d='só a linha de base (início)';}
   else if(I.tipo==='por_escola'){v=pc(I.s2.geral);d='dos engajados jogaram fora da aula';}
-  if(I.aproximado) extra=selo('aprox',I.motivo)+extra;
   return `<div class="ichip" style="--ic:${RCOL(r)}"><div class="t"><span>${code}</span>${stBadge(I.status)}</div><div class="n">${esc(SHORT[code])}</div>
     <div class="v">${v}</div>${d?`<div class="d">${d}</div>`:''}${extra}<span class="how" data-tippy-content="${attr(how+(tipx?'<br><br>'+tipx:''))}"><i data-lucide="circle-help"></i>como é medido</span></div>`;
 }
@@ -799,16 +798,16 @@ const R1MODS=R11.s2.modulos.map(n=>{const m=MODN(n);return {l:MODCURTO[n]||n,not
 CH.r1Mods=ch=>modBars(R1MODS,ch);
 const wafHTML=on=>`<div class="waf" role="img" aria-label="${on} de cada 10 alunos">${Array.from({length:10},(_,i)=>`<span class="${i<on?'on':''}"><i data-lucide="user"></i></span>`).join('')}</div>`;
 const r1Visual=()=>`<div class="grid">
-  ${card({t:[['R1','1.1']],name:'Conhecimento adequado',title:'Quem chega aos módulos de dinheiro aprende: todas as notas ficam acima de 90%',sub:`Nota média em cada módulo de poupança, orçamento e planejamento · linha tracejada = mínimo de 70% · ao lado, quantos alunos concluíram o módulo (2º semestre)`,body:chart('r1Mods','h240')+selo('aprox',R11.motivo),
+  ${card({t:[['R1','1.1']],name:'Conhecimento adequado',title:'Quem chega aos módulos de dinheiro aprende: todas as notas ficam acima de 90%',sub:`Nota média em cada módulo de poupança, orçamento e planejamento · linha tracejada = mínimo de 70% · ao lado, quantos alunos concluíram o módulo (2º semestre)`,body:chart('r1Mods','h240'),
     insight:`A nota fica bem acima do mínimo em todos os módulos. O desafio é o alcance: dos ${nf(ENG2)} alunos que iniciaram a trilha, ${nf(R1MODS[0].alc.split(' ')[0])} concluíram o primeiro módulo de dinheiro e ${R1MODS[R1MODS.length-1].alc} o último.`})}
-  ${card({t:[['R1','1.2'],['R1','1.3']],name:'Conhecimento e conscientização, antes x depois',title:'Os dois subiram no 1º semestre e ficaram estáveis no 2º',sub:'Em %: 0% = nada, 100% = máximo · cinza = antes da trilha, ciano = depois · passe o mouse para ver quantos responderam',body:chart('r1Bars','h320')+selo('aprox',R12.motivo),
+  ${card({t:[['R1','1.2'],['R1','1.3']],name:'Conhecimento e conscientização, antes x depois',title:'Os dois subiram no 1º semestre e ficaram estáveis no 2º',sub:'Em %: 0% = nada, 100% = máximo · cinza = antes da trilha, ciano = depois · passe o mouse para ver quantos responderam',body:chart('r1Bars','h320'),
     insight:`No 1º semestre, a nota de conhecimento foi de ${pc(R12.s1.pre)} para ${pc(R12.s1.pos)}. No 2º, os alunos já começaram num nível mais alto (${pc(R12B.pre)}) e se mantiveram perto dele.`})}
 </div>`;
 /* ---- R2 a R6 em gráficos ---- */
 const IND=c=>M['R'+c.split('.')[0]].indicadores[c];
 const wafCard=(code,{name,title,sub,lbl,insight})=>{const I=IND(code),on=Math.round(I.s2.valor/10);
   return card({t:[['R'+code.split('.')[0],code]],name,title:title.replace('{on}',on),sub,chart:false,
-    body:`<div class="wafbig">${on} de cada 10</div><div class="wafl">${lbl}</div>${wafHTML(on)}`+(I.aproximado?selo('aprox',I.motivo):''),insight});};
+    body:`<div class="wafbig">${on} de cada 10</div><div class="wafl">${lbl}</div>${wafHTML(on)}`,insight});};
 const pendBox=(codes,{name,title,sub})=>card({t:[['R'+codes[0].split('.')[0]]],name,title,sub,chart:false,
   body:`<div class="pendl">${codes.map(c=>{const I=IND(c);return `<div class="pi"><div class="pc">${c}</div><div><div class="pn">${esc(I.nome)}</div>${selo('pend')}<div class="pm">${esc(I.motivo||'')}</div></div></div>`;}).join('')}</div>`});
 const prow=(l,o,paired)=>({l,pre:o.pre,pos:o.pos,n:paired?`mesmos ${o.n_pos} estudantes`:`N ${o.n_pre} / ${o.n_pos}`});
@@ -876,15 +875,15 @@ $('#p-tdm').innerHTML=wrap(`
     <aside class="snav" aria-label="Resultados">${['R1','R2','R3','R4','R5','R6'].map(r=>`<a href="#sec-${r}" data-r="${r}" style="--ic:${['#00B4AA','#EC8322','#FC027D','#2C4A87','#7B8CB0','#00756F'][+r.slice(1)-1]}"><i data-lucide="${RICON[r]}"></i>${r.slice(1)} · ${RSHORT[r]}</a>`).join('')}
       <a href="#sec-R7" data-r="R7" style="--ic:#C4005F"><i data-lucide="sparkles"></i>7 a 9 · próximos marcos</a><a href="#sec-matriz" data-r="matriz" style="--ic:#002364"><i data-lucide="table-2"></i>Matriz completa</a></aside>
     <div>
-      <section class="step" id="sec-R1" data-r="R1">${stepHead('R1','A conscientização sobre poupar e planejar subiu no 1º semestre e ficou estável no 2º. Ainda não há teste de conhecimento, por isso dois indicadores são aproximados.')}${r1Visual()}
+      <section class="step" id="sec-R1" data-r="R1">${stepHead('R1','A conscientização sobre poupar e planejar subiu no 1º semestre e ficou estável no 2º.')}${r1Visual()}
         <div class="grid wide">${card({t:[['R1','1.3']],name:'Percepção e transformação',title:'A maioria pretende continuar aplicando o que aprendeu',sub:'Concordância com três afirmações do formulário final · 1º e 2º semestre',body:chart('percepcao','h320'),
           insight:prep?`No 1º semestre, ${pc(top2(prep.s1.pct))} disseram se sentir mais preparados para lidar com dinheiro; no 2º, ${pc(top2(prep.s2.pct))}.`:''})}</div></section>
 
       <section class="step" id="sec-R2" data-r="R2">${stepHead('R2',`${pc(s2.engajamento_espontaneo.geral)} dos estudantes que iniciaram a trilha voltaram à plataforma por conta própria, fora do horário de aula.`)}
-        <div class="grid">${card({t:[['R2','2.1']],name:'Acerto em juros e risco',title:'Juros e investimentos também tiveram nota alta',sub:'Nota média no módulo "Dinheiro que cresce" comparada à média dos módulos de poupança e orçamento · linha tracejada = mínimo de 70% · 2º semestre',body:chart('r2Mods','h200')+selo('aprox',IND('2.1').motivo),
+        <div class="grid">${card({t:[['R2','2.1']],name:'Acerto em juros e risco',title:'Juros e investimentos também tiveram nota alta',sub:'Nota média no módulo "Dinheiro que cresce" comparada à média dos módulos de poupança e orçamento · linha tracejada = mínimo de 70% · 2º semestre',body:chart('r2Mods','h200'),
             insight:`A nota em juros e investimentos (${pc(IND('2.1').s2.nota_media)}) ficou perto da dos módulos de poupança e orçamento. Menos alunos chegaram a esse módulo, porque ele fica na segunda metade da trilha.`})}
           ${card({t:[['R2','2.3']],name:'Engajamento espontâneo',title:'Muitos alunos jogaram fora do horário de aula',sub:'% que jogou no fim de semana, antes das 7h ou depois das 19h · 2º semestre',body:chart('espontaneo','h280')})}</div>
-        <div class="grid wide">${card({t:[['R2','2.2']],name:'O que querem aprender',title:`${esc(QA[0].rotulo)} é o que eles mais querem aprender`,sub:'Respostas abertas do 2º semestre · sinal de interesse',body:chart('querAprender','h280')+selo('aprox','Pergunta aberta agrupada por tema; não substitui a escala de interesse da matriz.')+selo('pend',IND('2.2').motivo)})}</div></section>
+        <div class="grid wide">${card({t:[['R2','2.2']],name:'O que querem aprender',title:`${esc(QA[0].rotulo)} é o que eles mais querem aprender`,sub:'Respostas abertas do 2º semestre · sinal de interesse',body:chart('querAprender','h280')+selo('pend',IND('2.2').motivo)})}</div></section>
 
       <section class="step" id="sec-R3" data-r="R3">${stepHead('R3',`O comportamento financeiro melhorou nos dois semestres. No 2º, "${LKG[0].item.toLowerCase()}" e "${LKG[1].item.toLowerCase()}" foram os maiores avanços.`)}
         <div class="grid wide">${card({t:[['R3','3.1'],['R3','3.2']],name:'Controle de gastos e comparação de preços',title:'Mais alunos passaram a controlar os gastos; comparar preços caiu no 2º semestre',sub:'% que faz "frequentemente" ou "sempre" · cinza = antes da trilha, ciano = depois · passe o mouse para ver quantos responderam',body:chart('r3Bars','h320'),
@@ -918,7 +917,7 @@ $('#p-tdm').innerHTML=wrap(`
           ${card({t:[['R4']],name:'Intenção de uso do Pé-de-Meia',title:'Guardar é o plano mais comum para o Pé-de-Meia',sub:`Intenção de uso, entre quem conhece o programa · respondido no início da trilha · 2º sem: ${nf(P2BASE)} estudantes`,body:chart('pdm','h280'),
             insight:'É o ponto de partida, antes da trilha: mostra terreno fértil para reforçar o hábito de poupar.'+selo('pub',`1º semestre: relatório do 1º semestre (N ${PUB.pe_de_meia_conhecem.n}).`)})}
           ${card({t:[['R4']],name:'Pé-de-Meia x conclusão da trilha',title:`Quem quer usar o Pé-de-Meia para ${PDMX[0].rotulo.toLowerCase()} foi quem mais concluiu a trilha`,sub:`% que concluiu a trilha, conforme a intenção de uso do Pé-de-Meia declarada no início · ${nf(PDMN)} estudantes do 2º semestre · linha tracejada = média de todos`,body:chart('pdmConc','h280'),
-            insight:`Querer guardar o benefício não garante concluir a trilha: esse grupo ficou na média (${pc(PDMX.find(x=>/^Guardar/.test(x.rotulo)).taxa_conclusao)}). As diferenças entre os grupos são pequenas e os grupos têm de 31 a 130 alunos, então vale ler como um indício a acompanhar, não como conclusão.`+selo('aprox','Cruzamento do Formulário Inicial com o progresso na plataforma (API). Só no 2º semestre: os estudantes do 1º semestre não estão mais na API.')})}
+            insight:`Querer guardar o benefício não garante concluir a trilha: esse grupo ficou na média (${pc(PDMX.find(x=>/^Guardar/.test(x.rotulo)).taxa_conclusao)}). As diferenças entre os grupos são pequenas e os grupos têm de 31 a 130 alunos, então vale ler como um indício a acompanhar, não como conclusão.`})}
         </div>
         <sl-details summary="Ver mais: quanto guardavam no 1º semestre"><div class="grid">
           ${card({t:[['R4','4.1']],name:'Quanto guardavam no 1º semestre',title:'No 1º semestre, 9 em cada 10 guardavam algum valor depois da trilha',sub:`Quanto guarda por mês, depois da trilha (N ${sum(Object.values(F.s1.faixas_guarda_pos))})`,body:chart('guardaS1','h240')})}
@@ -972,7 +971,7 @@ function matrizTabela(){
   return `<div class="card" style="margin:0"><div class="tbl-wrap"><table class="cmp"><thead><tr><th>Indicador</th><th>Status</th><th>1º semestre</th><th>2º semestre</th></tr></thead><tbody>
     ${['R1','R2','R3','R4','R5','R6','R7','R8','R9'].map(r=>`<tr class="grp"><td colspan="4">${r.slice(1)} · ${esc(M[r].titulo)} <span class="ods">ODS ${M[r].ods}</span></td></tr>`+
       Object.entries(M[r].indicadores).map(([c,I])=>`<tr><td style="text-align:left"><b>${c}</b> ${esc(I.nome)} <span class="how" data-tippy-content="${attr('<b>Como a matriz mede</b><br>'+esc(I.como_medir))}"><i data-lucide="circle-help"></i></span></td>
-        <td>${stBadge(I.status)}${I.aproximado?' <sl-badge class="selo aprox" pill>aproximado</sl-badge>':''}</td><td>${val(c,'s1')}</td><td>${val(c,'s2')}</td></tr>`).join('')).join('')}</tbody></table></div></div>`;
+        <td>${stBadge(I.status)}</td><td>${val(c,'s1')}</td><td>${val(c,'s2')}</td></tr>`).join('')).join('')}</tbody></table></div></div>`;
 }
 
 /* ---------- 5. Vozes dos Estudantes ---------- */
