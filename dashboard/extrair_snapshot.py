@@ -513,6 +513,24 @@ S1_TURMAS = list(zip(
     [96.9, 93.9, 90.3, 90.3, 87.5, 79.5, 79.4, 78.8, 78.1, 77.8, 75.0, 73.3, 71.1, 66.7, 66.7, 66.7, 64.9, 54.5, 50.0, 32.4, 8.0, 5.6, 4.3, 3.8, 2.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
 ))
 S1_PODIO_PREMIACAO = ["CED 104 Recanto das Emas", "CED 01 Itapoã", "CED Jardins Mangueiral"]  # Mapa das Conquistas
+# Números do 1º semestre já publicados (dashboard publicado e relatório da cerimônia de encerramento)
+S1_PUBLICADO_EXTRA = {
+    "fonte": "Dashboard publicado do 1º semestre e relatório da cerimônia de encerramento do 1º semestre",
+    "regionais": 7,
+    "nota_media": 90,
+    "tempo_medio_conclusao_dias": 40.34,
+    "concluintes_por_escola": {"CED 104 Recanto das Emas": 109, "CED 01 Itapoã": 58, "CED Jardins Mangueiral": 1,
+                               "CEMI Taguatinga": 0, "CED Incra 08": 0, "CEMAB": 0,
+                               "CED Pompílio Marques de Souza": 0, "CEM 03 Ceilândia": 0},
+    "itf_dimensoes": {"n_pre": 142, "n_pos": 137, "escala": "1 a 5", "itens": [
+        {"dimensao": "Conhecimento", "pre": 3.88, "pos": 4.09},
+        {"dimensao": "Comportamento", "pre": 3.67, "pos": 3.87},
+        {"dimensao": "Planejamento", "pre": 3.57, "pos": 3.73}]},
+    "pe_de_meia_conhecem": {"n": 128, "itens": [
+        {"rotulo": "Guardar o dinheiro", "pct": 39.1}, {"rotulo": "Ainda não sei", "pct": 30.5},
+        {"rotulo": "Gastar no dia a dia", "pct": 12.5}, {"rotulo": "Ajudar a família", "pct": 9.4},
+        {"rotulo": "Investir em estudos", "pct": 8.6}]},
+}
 S1_PUBLICADO_FORM = {
     "itf_3_dimensoes_1a5": {"T0": 3.71, "T1": 3.90, "n_T0": 142, "n_T1": 137},
     "dimensoes": {"Conhecimento": [3.88, 4.09], "Comportamento": [3.67, 3.87], "Planejamento": [3.57, 3.73]},
@@ -525,7 +543,7 @@ CICLOS = {
     "s1": {"nome": "1º Semestre 2026", "meta": 500, "inscritos": 1096, "engajados": 504, "concluintes": 168,
            "escolas": 8, "turmas": 33, "professores": None, "nota_media": None,
            "fonte": "números validados pela equipe (fixos)"},
-    "s2": {"nome": "2º Semestre 2026", "meta": None, "inscritos": tot_s2["inscritos"], "engajados": tot_s2["engajados"],
+    "s2": {"nome": "2º Semestre 2026", "meta": 500, "inscritos": tot_s2["inscritos"], "engajados": tot_s2["engajados"],
            "concluintes": tot_s2["concluintes"], "escolas": len(por_escola), "turmas": len(por_turma),
            "professores": len(por_prof), "nota_media": tot_s2["nota_media"],
            "fonte": f"API Ludos Pro (extração de {DATA_EXTRACAO:%d/%m/%Y})"},
@@ -538,7 +556,9 @@ for c in CICLOS.values():
 CICLOS["piloto"]["motivo_nota"] = "nota da plataforma não registrada para o Piloto"
 CICLOS["s1"]["motivo_nota"] = "estudantes do 1º semestre não estão mais na API; nota não consta nos números validados"
 CICLOS["s1"]["motivo_professores"] = CICLOS["piloto"]["motivo_professores"] = "contagem de professores não consta nos números validados"
-CICLOS["s2"]["motivo_meta"] = "meta do 2º semestre não informada"
+CICLOS["s2"]["fonte_meta"] = "meta de 500 inscritos informada pela equipe em 09/12/2026"
+CICLOS["s2"]["regionais"] = 6
+CICLOS["s2"]["fonte_regionais"] = "6 regionais de ensino, informado pela equipe em 09/12/2026"
 
 esc_s1 = {e[0] for e in S1_ESCOLAS}
 esc_s2 = set(por_escola)
@@ -922,6 +942,19 @@ perfil = {
     "intencao_pe_de_meia": dist(P("Caso você conheça o Programa Pé-de-Meia")),
 }
 
+# cruzamento: intenção de uso do Pé-de-Meia (Formulário Inicial) x avanço real na trilha (API)
+_pdm = defaultdict(list)
+for pid, v in respostas(E41, "127", "Caso você conheça o Programa Pé-de-Meia").items():
+    if pid in estudantes and str(v).strip():
+        _pdm[str(v).strip().rstrip(".")].append(estudantes[pid])
+pdm_conclusao = {
+    "base": "estudantes que responderam o Formulário Inicial; conclusão = progresso 100% na trilha (API)",
+    "itens": sorted([{"rotulo": k, "n": len(L), "iniciaram": sum(1 for e in L if e["engajado"]),
+                      "concluiram": sum(1 for e in L if e["concluinte"]),
+                      "taxa_conclusao": pct(sum(1 for e in L if e["concluinte"]), len(L))} for k, L in _pdm.items()],
+                    key=lambda x: -x["taxa_conclusao"]),
+}
+
 # b) pareado por item (Inicial 127 x Final 175), incluindo "quanto guarda"
 ids_par = sorted(set(resp_s2["pre"]) & set(resp_s2["pos"]))
 ROT = {"planeja": "Planeja os gastos", "futuro": "Pensa no futuro antes de gastar", "controla": "Controla/registra gastos",
@@ -1070,6 +1103,7 @@ cvp = {
 enquetes = {
     "fonte": "Export de enquetes da Ludos Pro (ludospro_enquetes_2026-12-04T16-26-50.xlsx)",
     "perfil": perfil,
+    "pdm_conclusao": pdm_conclusao,
     "pareado": {"n": len(ids_par), "itens": pareado_itens, "quanto_guarda": guarda_par,
                 "aviso": "Necessidade x desejo mudou de escala (Likert no Inicial, Sim/Não no Final) e não é comparado."},
     "autodeclaracao": autodeclaracao,
@@ -1094,6 +1128,195 @@ matriz["R6"]["indicadores"]["6.3"]["s2"] = {"registros": len(mult_ids), "formato
 matriz["R5"]["indicadores"]["5.3"]["sinal"] = {
     "descricao": "Sinal de projeto de vida (não substitui o 5.3): % dos objetivos do Canvas de Vida que citam estudos.",
     "valor": canvas["estudos_inicial_pct"]}
+
+# ============================================================================= 6b. Likert completo, ITF individual e comentários
+# a) distribuição de cada item Likert (1 a 5), para as barras empilhadas.
+#    2º semestre: mesmos estudantes antes e depois (pareado); 1º semestre: grupos não pareados.
+ITENS_LIK = [("planeja", "Planeja os gastos"), ("futuro", "Pensa no futuro antes de gastar"),
+             ("controla", "Controla ou registra os gastos"), ("compara", "Compara preços"),
+             ("guarda", "Guarda dinheiro quando possível"), ("orcamento", "Sabe organizar um orçamento"),
+             ("poupar", "Entende a importância de poupar")]
+ITENS_PERC = [("preparado", "Sente-se mais preparado(a) para lidar com dinheiro"),
+              ("mudou_consumo", "Mudou a forma de pensar sobre consumo"),
+              ("continuar", "Pretende continuar aplicando o que aprendeu")]
+
+
+def rotulos_escala(listas, chaves):
+    """Texto de cada nível (1 a 5), como aparece nas respostas, sem o número inicial."""
+    rot = {}
+    for L in listas:
+        for d in L:
+            for k in chaves:
+                v = str(d.get(k) or "").strip().rstrip(".")
+                n = likert(v)
+                if n and n not in rot:
+                    rot[n] = re.sub(r"^\d\s*[–-]\s*", "", v).strip()
+    return [rot.get(i, str(i)) for i in range(1, 6)]
+
+
+def dist_lik(L, k):
+    c = Counter(likert(d.get(k)) for d in L)
+    n = sum(c[i] for i in range(1, 6))
+    return {"n": n, "pct": [pct(c[i], n) for i in range(1, 6)]}
+
+
+s1_pre, s1_pos = resp_s1["pre"], resp_s1["pos"]
+s2_pre_p = [resp_s2["pre"][i] for i in ids_par]
+s2_pos_p = [resp_s2["pos"][i] for i in ids_par]
+s2_pos_all = list(resp_s2["pos"].values())
+likert_dist = {
+    "frequencia": {
+        "escala_s1": rotulos_escala([s1_pre, s1_pos], [k for k, _ in ITENS_LIK]),
+        "escala_s2": rotulos_escala([s2_pre_p, s2_pos_p], [k for k, _ in ITENS_LIK]),
+        "itens": [{"chave": k, "item": rot,
+                   "s1": {"pre": dist_lik(s1_pre, k), "pos": dist_lik(s1_pos, k)},
+                   "s2": {"pre": dist_lik(s2_pre_p, k), "pos": dist_lik(s2_pos_p, k)}} for k, rot in ITENS_LIK],
+    },
+    "percepcao": {
+        "escala_s1": rotulos_escala([s1_pos], [k for k, _ in ITENS_PERC]),
+        "escala_s2": rotulos_escala([s2_pos_all], [k for k, _ in ITENS_PERC]),
+        "itens": [{"chave": k, "item": rot, "s1": dist_lik(s1_pos, k), "s2": dist_lik(s2_pos_all, k)} for k, rot in ITENS_PERC],
+    },
+    "obs": "2º semestre: frequência com os mesmos estudantes antes e depois; percepção só no Formulário Final.",
+}
+
+# b) ITF individual (2º semestre, pareado): quantos melhoraram
+itf_ind = []
+for i in ids_par:
+    a = [likert(resp_s2["pre"][i].get(k)) for k in ITF_ITENS]
+    b = [likert(resp_s2["pos"][i].get(k)) for k in ITF_ITENS]
+    a, b = [x for x in a if x], [x for x in b if x]
+    if a and b:
+        itf_ind.append(((statistics.mean(a) - 1) / 4 * 100, (statistics.mean(b) - 1) / 4 * 100))
+itf_melhorou = {
+    "n": len(itf_ind),
+    "melhorou": pct(sum(1 for x, y in itf_ind if y > x), len(itf_ind)),
+    "igual": pct(sum(1 for x, y in itf_ind if y == x), len(itf_ind)),
+    "piorou": pct(sum(1 for x, y in itf_ind if y < x), len(itf_ind)),
+}
+
+# c) comentários abertos do 2º semestre, por tema (só escola e semestre; nada de nome)
+PERG_COMENT = [
+    ("Qual foi a principal descoberta ou aprendizado", "Aprendizado"),
+    ("O(a) mentor(a) trouxe algum conteúdo", "Aprendizado"),
+    ("Depois dessa conversa, qual é um pequeno passo", "Mudança de hábito"),
+    ("Retomando a missão da 1ª Roda de Apoio", "Mudança de hábito"),
+    ("Teve alguma ideia ou sugestão compartilhada", "Mudança de hábito"),
+    ("Como foi participar dessa Roda de Apoio", "Rodas de Apoio e troca entre colegas"),
+    ("O que você mais gostou desse momento", "Rodas de Apoio e troca entre colegas"),
+    ("Você participaria de outra Roda de Apoio", "Rodas de Apoio e troca entre colegas"),
+    ("Como foi a dinâmica de circular", "Rodas de Apoio e troca entre colegas"),
+    ("O que poderia ser diferente na próxima Roda", "Sugestões"),
+    ("Relacionado ao tema de finanças pessoais, o que mais você gostaria de ver", "Sugestões"),
+    ("Existe alguma informação que poderia ter sido incluída", "Sugestões"),
+]
+KW_PLATAFORMA = ["plataforma", "jogo", "jogar", "game", "gamific", "pontuação", "ranking", "fase do",
+                 "site", "ludos", "medalha"]
+# Palavras com maiúscula que não são nomes de pessoas
+NAO_NOME = {"Saldo", "Pix", "Pé", "Meia", "Pé-de-Meia", "Deus", "Brasil", "Brasília", "Enem", "ENEM", "Roda", "Rodas",
+            "Apoio", "Canvas", "Vida", "Eu", "Ludos", "Nubank", "Itaú", "Caixa", "Tesouro", "Selic", "CDB", "Bitcoin",
+            "Instagram", "TikTok", "YouTube", "Google", "Excel", "Não", "Sim", "Que", "Foi", "Mais", "Muito", "Gostei",
+            "Achei", "Aprendi", "Seria", "Poderia", "Talvez", "Acho", "Hoje", "Agora", "Antes", "Depois", "Quando",
+            "Porque", "Pois", "Mas", "Também", "Sobre", "Como", "Isso", "Essa", "Esse", "Uma", "Um", "Os", "As", "O",
+            "A", "E", "De", "Na", "No", "Em", "Para", "Com", "Se", "Já", "Ter", "Sempre", "Nada", "Tudo", "Todos"}
+# Trechos recusados na revisão manual (dados pessoais ou fora de contexto)
+BLOQUEIO = ["Roda de comunica pensamentos", "You circular", "Foi bem facil para mim entender",
+            "Acho que a explicação foi satisfatória", "Algo como um jogo", "erespitra", "curso longo pra pouca aula"]
+
+
+def tema_coment(t, tema_base):
+    tl = t.lower()
+    return "Plataforma e gamificação" if any(k in tl for k in KW_PLATAFORMA) else tema_base
+
+
+def exibivel(t):
+    if not (45 <= len(t) <= 260) or re.search(r"\d{4,}|@|http|www\.", t):
+        return False
+    if any(b.lower() in t.lower() for b in BLOQUEIO):
+        return False
+    # palavra com maiúscula no meio da frase = possível nome de pessoa -> fica fora da seleção
+    for frase in re.split(r"[.!?]+\s*", t):
+        palavras = re.findall(r"[A-Za-zÀ-ú-]+", frase)[1:]
+        if any(p[:1].isupper() and p not in NAO_NOME for p in palavras):
+            return False
+    return True
+
+
+def limpa(t):
+    t = re.sub(r"\s+", " ", str(t).replace("\\!", "!").replace("\\?", "?")).strip().strip('"“”')
+    return t[:1].upper() + t[1:]
+
+
+coment, vistos = [], set()
+for perg, tema_base in PERG_COMENT:
+    for pid, v in respostas(E41, None, perg).items():
+        t = limpa(v)
+        if not texto_valido(t) or len(t) < 15 or t.lower() in vistos:
+            continue
+        vistos.add(t.lower())
+        coment.append({"texto": t, "tema": tema_coment(t, tema_base), "escola": estudantes[pid]["escola"],
+                       "semestre": "2º semestre 2026", "_ok": exibivel(t), "_pid": pid})
+for t in respostas(E41, "175", "Você percebeu mudança").items():
+    pid, v = t
+    tx = limpa(v)
+    if texto_valido(tx) and len(tx) >= 15 and tx.lower() not in vistos:
+        vistos.add(tx.lower())
+        coment.append({"texto": tx, "tema": tema_coment(tx, "Mudança de hábito"), "escola": estudantes[pid]["escola"],
+                       "semestre": "2º semestre 2026", "_ok": exibivel(tx), "_pid": pid})
+TEMAS_ORDEM = ["Aprendizado", "Mudança de hábito", "Rodas de Apoio e troca entre colegas", "Plataforma e gamificação", "Sugestões"]
+amostra = []
+for tema in TEMAS_ORDEM:
+    cand = sorted([c for c in coment if c["tema"] == tema and c["_ok"]], key=lambda c: (-len(c["texto"]), c["texto"]))
+    por_escola, sel = Counter(), []
+    for c in cand:  # no máximo 4 por escola em cada tema, para variar as escolas
+        if por_escola[c["escola"]] < 4:
+            por_escola[c["escola"]] += 1
+            sel.append(c)
+    amostra += [{k: c[k] for k in ("texto", "tema", "escola", "semestre")} for c in sel[:12]]
+    for c in sel[:12]:
+        c["_mostrado"] = True
+
+# perfil de quem comentou (Formulário Inicial), só em grupo: nenhum dado ligado a uma frase
+ids_coment = {c["_pid"] for c in coment if c["_pid"] in estudantes}
+PC = lambda ini: [v for pid, v in respostas(E41, "127", ini).items() if pid in ids_coment]  # noqa: E731
+perfil_coment = {
+    "estudantes": len(ids_coment),
+    "n_com_inicial": len([1 for pid in respostas(E41, "127", "Qual a sua idade") if pid in ids_coment]),
+    "idade": dist(PC("Qual a sua idade"), ["14", "15", "16", "17", "18", "19", "20", "21 ou mais"]),
+    "trabalha": dist(PC("Você trabalha")),
+    "renda_propria": dist(PC("Você possui renda própria")),
+    "conta_bancaria": dist(PC("Você possui conta bancária")),
+    "quanto_guarda": dist(PC("Em média, quanto você consegue guardar"),
+                          ["Não guardo nada", "Até R$ 50", "De R$ 51 a R$ 100", "De R$ 101 a R$ 300", "Acima de R$ 300"]),
+    "por_escola": dict(Counter(estudantes[i]["escola"] for i in ids_coment).most_common()),
+    "concluintes": sum(1 for i in ids_coment if estudantes[i]["concluinte"]),
+}
+
+# arquivo de conferência SÓ para a equipe (login de quem escreveu cada comentário).
+# Só é gravado se a variável SALDO_CONFERENCIA apontar um caminho FORA do repositório; nunca vai para o JSON.
+_conf = os.environ.get("SALDO_CONFERENCIA")
+if _conf and not os.path.abspath(_conf).startswith(os.path.abspath(os.path.join(AQUI, ".."))):
+    import csv
+    with open(_conf, "w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.writer(fh, delimiter=";")
+        w.writerow(["mostrado_no_painel", "tema", "escola", "turma", "login", "comentario"])
+        for c in sorted(coment, key=lambda c: (not c.get("_mostrado"), c["tema"], c["escola"])):
+            pl = por_id.get(c["_pid"], {})
+            w.writerow(["sim" if c.get("_mostrado") else "não", c["tema"], c["escola"],
+                        estudantes.get(c["_pid"], {}).get("turma", ""), pl.get("login", ""), c["texto"]])
+    print(f"  conferência (só equipe) gravada em {_conf}")
+comentarios = {
+    "total": len(coment),
+    "temas": [{"tema": t, "n": sum(1 for c in coment if c["tema"] == t)} for t in TEMAS_ORDEM],
+    "amostra": amostra,
+    "perfil": perfil_coment,
+    "s1": pendente("O formulário final do 1º semestre não tinha pergunta aberta; não há comentários registrados."),
+    "obs": "Respostas abertas do 2º semestre (Rodas de Apoio, Mentoria, módulos e Formulário Final). "
+           "Tema por palavra-chave. Exibimos uma seleção sem nomes; o contador inclui todos os comentários válidos.",
+}
+enquetes["likert"] = likert_dist
+enquetes["itf_individual_s2"] = itf_melhorou
+enquetes["comentarios"] = comentarios
 
 # ============================================================================= 7. JSON
 dados = {
@@ -1122,6 +1345,7 @@ dados = {
         "modulos": pendente("Estudantes do 1º semestre não estão mais na API; distribuição por módulo não foi registrada."),
         "engajamento_espontaneo": pendente("Jogadas do 1º semestre não estão mais na API."),
         "formulario_publicado": S1_PUBLICADO_FORM,
+        "publicado": S1_PUBLICADO_EXTRA,
     },
     "s2": {
         "totais": tot_s2,

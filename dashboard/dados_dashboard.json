@@ -1,7 +1,7 @@
 {
  "meta": {
   "data_referencia": "09/12/2026",
-  "gerado_em": "09/12/2026 15:48",
+  "gerado_em": "09/12/2026 18:48",
   "fonte": "Planilha de Checagem e Controle Operacional + API Ludos Pro (extração de 09/12/2026)",
   "curso": "Trilha Saldo+ (CourseId 41)",
   "regras": {
@@ -55,7 +55,7 @@
   },
   "s2": {
    "nome": "2º Semestre 2026",
-   "meta": null,
+   "meta": 500,
    "inscritos": 555,
    "engajados": 366,
    "concluintes": 140,
@@ -67,8 +67,10 @@
    "ativacao": 65.9,
    "retencao": 38.3,
    "concluintes_sobre_inscritos": 25.2,
-   "atingimento_meta": null,
-   "motivo_meta": "meta do 2º semestre não informada"
+   "atingimento_meta": 111.0,
+   "fonte_meta": "meta de 500 inscritos informada pela equipe em 09/12/2026",
+   "regionais": 6,
+   "fonte_regionais": "6 regionais de ensino, informado pela equipe em 09/12/2026"
   }
  },
  "acumulado": {
@@ -313,6 +315,69 @@
     "Planejamento": [
      3.57,
      3.73
+    ]
+   }
+  },
+  "publicado": {
+   "fonte": "Dashboard publicado do 1º semestre e relatório da cerimônia de encerramento do 1º semestre",
+   "regionais": 7,
+   "nota_media": 90,
+   "tempo_medio_conclusao_dias": 40.34,
+   "concluintes_por_escola": {
+    "CED 104 Recanto das Emas": 109,
+    "CED 01 Itapoã": 58,
+    "CED Jardins Mangueiral": 1,
+    "CEMI Taguatinga": 0,
+    "CED Incra 08": 0,
+    "CEMAB": 0,
+    "CED Pompílio Marques de Souza": 0,
+    "CEM 03 Ceilândia": 0
+   },
+   "itf_dimensoes": {
+    "n_pre": 142,
+    "n_pos": 137,
+    "escala": "1 a 5",
+    "itens": [
+     {
+      "dimensao": "Conhecimento",
+      "pre": 3.88,
+      "pos": 4.09
+     },
+     {
+      "dimensao": "Comportamento",
+      "pre": 3.67,
+      "pos": 3.87
+     },
+     {
+      "dimensao": "Planejamento",
+      "pre": 3.57,
+      "pos": 3.73
+     }
+    ]
+   },
+   "pe_de_meia_conhecem": {
+    "n": 128,
+    "itens": [
+     {
+      "rotulo": "Guardar o dinheiro",
+      "pct": 39.1
+     },
+     {
+      "rotulo": "Ainda não sei",
+      "pct": 30.5
+     },
+     {
+      "rotulo": "Gastar no dia a dia",
+      "pct": 12.5
+     },
+     {
+      "rotulo": "Ajudar a família",
+      "pct": 9.4
+     },
+     {
+      "rotulo": "Investir em estudos",
+      "pct": 8.6
+     }
     ]
    }
   }
@@ -2523,6 +2588,53 @@
     ]
    }
   },
+  "pdm_conclusao": {
+   "base": "estudantes que responderam o Formulário Inicial; conclusão = progresso 100% na trilha (API)",
+   "itens": [
+    {
+     "rotulo": "Ajudar a família",
+     "n": 41,
+     "iniciaram": 41,
+     "concluiram": 20,
+     "taxa_conclusao": 48.8
+    },
+    {
+     "rotulo": "Ainda não sei",
+     "n": 52,
+     "iniciaram": 52,
+     "concluiram": 23,
+     "taxa_conclusao": 44.2
+    },
+    {
+     "rotulo": "Guardar o dinheiro",
+     "n": 130,
+     "iniciaram": 130,
+     "concluiram": 51,
+     "taxa_conclusao": 39.2
+    },
+    {
+     "rotulo": "Gastar no dia a dia",
+     "n": 71,
+     "iniciaram": 71,
+     "concluiram": 24,
+     "taxa_conclusao": 33.8
+    },
+    {
+     "rotulo": "Investir em estudos",
+     "n": 37,
+     "iniciaram": 37,
+     "concluiram": 12,
+     "taxa_conclusao": 32.4
+    },
+    {
+     "rotulo": "Não conheço o Programa Pé-de-Meia",
+     "n": 31,
+     "iniciaram": 31,
+     "concluiram": 10,
+     "taxa_conclusao": 32.3
+    }
+   ]
+  },
   "pareado": {
    "n": 141,
    "itens": [
@@ -3757,6 +3869,936 @@
     }
    ],
    "obs": "Turma em andamento; regra: grupo 'CVP - 46', login no padrão cvp<data>.nome, sem contas da equipe."
+  },
+  "likert": {
+   "frequencia": {
+    "escala_s1": [
+     "Nunca",
+     "Raramente",
+     "Às vezes",
+     "Frequentemente",
+     "Sempre"
+    ],
+    "escala_s2": [
+     "Nunca",
+     "Raramente",
+     "Às vezes",
+     "Frequentemente",
+     "Sempre"
+    ],
+    "itens": [
+     {
+      "chave": "planeja",
+      "item": "Planeja os gastos",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         4.9,
+         8.3,
+         30.6,
+         29.2,
+         27.1
+        ]
+       },
+       "pos": {
+        "n": 136,
+        "pct": [
+         0.0,
+         3.7,
+         30.9,
+         33.1,
+         32.4
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         7.8,
+         13.5,
+         37.6,
+         21.3,
+         19.9
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         1.4,
+         12.1,
+         34.0,
+         23.4,
+         29.1
+        ]
+       }
+      }
+     },
+     {
+      "chave": "futuro",
+      "item": "Pensa no futuro antes de gastar",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         5.6,
+         12.5,
+         34.0,
+         23.6,
+         24.3
+        ]
+       },
+       "pos": {
+        "n": 136,
+        "pct": [
+         2.2,
+         10.3,
+         31.6,
+         20.6,
+         35.3
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         5.0,
+         12.1,
+         31.9,
+         23.4,
+         27.7
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         3.5,
+         4.3,
+         26.2,
+         24.8,
+         41.1
+        ]
+       }
+      }
+     },
+     {
+      "chave": "controla",
+      "item": "Controla ou registra os gastos",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         9.0,
+         18.1,
+         33.3,
+         22.9,
+         16.7
+        ]
+       },
+       "pos": {
+        "n": 135,
+        "pct": [
+         4.4,
+         15.6,
+         32.6,
+         28.1,
+         19.3
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         14.2,
+         17.0,
+         24.8,
+         22.0,
+         22.0
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         5.7,
+         14.9,
+         29.8,
+         19.9,
+         29.8
+        ]
+       }
+      }
+     },
+     {
+      "chave": "compara",
+      "item": "Compara preços",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         4.9,
+         5.6,
+         15.3,
+         19.4,
+         54.9
+        ]
+       },
+       "pos": {
+        "n": 131,
+        "pct": [
+         1.5,
+         1.5,
+         14.5,
+         25.2,
+         57.3
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         5.7,
+         6.4,
+         17.7,
+         20.6,
+         49.6
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         4.3,
+         8.5,
+         24.1,
+         25.5,
+         37.6
+        ]
+       }
+      }
+     },
+     {
+      "chave": "guarda",
+      "item": "Guarda dinheiro quando possível",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         4.2,
+         8.3,
+         29.9,
+         29.9,
+         27.8
+        ]
+       },
+       "pos": {
+        "n": 133,
+        "pct": [
+         5.3,
+         9.8,
+         21.8,
+         25.6,
+         37.6
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         2.1,
+         7.8,
+         23.4,
+         26.2,
+         40.4
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         5.0,
+         5.7,
+         29.8,
+         22.0,
+         37.6
+        ]
+       }
+      }
+     },
+     {
+      "chave": "orcamento",
+      "item": "Sabe organizar um orçamento",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         2.8,
+         13.2,
+         39.6,
+         32.6,
+         11.8
+        ]
+       },
+       "pos": {
+        "n": 134,
+        "pct": [
+         0.7,
+         6.7,
+         29.1,
+         53.0,
+         10.4
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         5.7,
+         14.2,
+         24.8,
+         39.0,
+         16.3
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         7.1,
+         9.2,
+         28.4,
+         36.2,
+         19.1
+        ]
+       }
+      }
+     },
+     {
+      "chave": "poupar",
+      "item": "Entende a importância de poupar",
+      "s1": {
+       "pre": {
+        "n": 144,
+        "pct": [
+         3.5,
+         0.7,
+         9.0,
+         47.9,
+         38.9
+        ]
+       },
+       "pos": {
+        "n": 132,
+        "pct": [
+         0.0,
+         0.8,
+         8.3,
+         49.2,
+         41.7
+        ]
+       }
+      },
+      "s2": {
+       "pre": {
+        "n": 141,
+        "pct": [
+         0.7,
+         2.1,
+         9.2,
+         48.9,
+         39.0
+        ]
+       },
+       "pos": {
+        "n": 141,
+        "pct": [
+         3.5,
+         4.3,
+         12.1,
+         36.9,
+         43.3
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "percepcao": {
+    "escala_s1": [
+     "Discordo totalmente",
+     "Discordo",
+     "Nem concordo nem discordo",
+     "Concordo",
+     "Concordo totalmente"
+    ],
+    "escala_s2": [
+     "Discordo totalmente",
+     "Discordo",
+     "Nem concordo nem discordo",
+     "Concordo",
+     "Concordo totalmente"
+    ],
+    "itens": [
+     {
+      "chave": "preparado",
+      "item": "Sente-se mais preparado(a) para lidar com dinheiro",
+      "s1": {
+       "n": 136,
+       "pct": [
+        0.7,
+        5.1,
+        15.4,
+        63.2,
+        15.4
+       ]
+      },
+      "s2": {
+       "n": 141,
+       "pct": [
+        9.2,
+        8.5,
+        23.4,
+        34.0,
+        24.8
+       ]
+      }
+     },
+     {
+      "chave": "mudou_consumo",
+      "item": "Mudou a forma de pensar sobre consumo",
+      "s1": {
+       "n": 136,
+       "pct": [
+        0.7,
+        5.9,
+        28.7,
+        45.6,
+        19.1
+       ]
+      },
+      "s2": {
+       "n": 141,
+       "pct": [
+        4.3,
+        5.0,
+        29.1,
+        32.6,
+        29.1
+       ]
+      }
+     },
+     {
+      "chave": "continuar",
+      "item": "Pretende continuar aplicando o que aprendeu",
+      "s1": {
+       "n": 134,
+       "pct": [
+        0.7,
+        0.7,
+        7.5,
+        62.7,
+        28.4
+       ]
+      },
+      "s2": {
+       "n": 141,
+       "pct": [
+        5.0,
+        4.3,
+        21.3,
+        37.6,
+        31.9
+       ]
+      }
+     }
+    ]
+   },
+   "obs": "2º semestre: frequência com os mesmos estudantes antes e depois; percepção só no Formulário Final."
+  },
+  "itf_individual_s2": {
+   "n": 141,
+   "melhorou": 51.8,
+   "igual": 10.6,
+   "piorou": 37.6
+  },
+  "comentarios": {
+   "total": 739,
+   "temas": [
+    {
+     "tema": "Aprendizado",
+     "n": 109
+    },
+    {
+     "tema": "Mudança de hábito",
+     "n": 186
+    },
+    {
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "n": 200
+    },
+    {
+     "tema": "Plataforma e gamificação",
+     "n": 11
+    },
+    {
+     "tema": "Sugestões",
+     "n": 233
+    }
+   ],
+   "amostra": [
+    {
+     "texto": "Sim. O que mais chamou minha atenção foi a reflexão sobre a importância de ouvir as pessoas e facilitar a conversa com calma, sem julgar. Aprendi que não preciso saber de tudo, mas sim criar um espaço seguro para que todos possam falar e aprender juntos.",
+     "tema": "Aprendizado",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim! A reflexão sobre a importância da consciência financeira chamou minha atenção. Percebi que pequenas escolhas do dia a dia, como economizar, planejar os gastos e evitar compras por impulso, podem fazer uma grande diferença no meu futuro financeiro.",
+     "tema": "Aprendizado",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Aprendi que, com planejamento, organização e disciplina, é possível alcançar objetivos financeiros. Também descobri a importância dos juros compostos, dos investimentos e de poupar mensalmente para realizar sonhos, como comprar meu primeiro imóvel.",
+     "tema": "Aprendizado",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "A principal coisa que aprendi foi que conversar e compartilhar nossas experiências com outras pessoas ajuda muito. Percebi que muitas pessoas passam por dificuldades parecidas e que ouvir, apoiar e entender o outro pode fazer toda a diferença.",
+     "tema": "Aprendizado",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "O aprendizado foi perceber que pequenas decisões financeiras no dia a dia fazem muita diferença no final dom mês",
+     "tema": "Aprendizado",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim, como as pessoas não conseguem pensar e refletir nas açoes, consequentemente se individam",
+     "tema": "Aprendizado",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim, novas economias é um assunto bem importante e é bem necessário falar dele.",
+     "tema": "Aprendizado",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Aprendi a importância de organizar meu dinheiro, economizar e investir",
+     "tema": "Aprendizado",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sobre novas economias e como se ajudar nas questões de economia",
+     "tema": "Aprendizado",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Em geral o conhecimento, abriu minha mente esse slides",
+     "tema": "Aprendizado",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Determinadas situações influenciam na hora de gastar.",
+     "tema": "Aprendizado",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Que o dinheiro e mais importante do que eu imaginava",
+     "tema": "Aprendizado",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Desde a 1ª Roda de Apoio, passei a ter mais consciência sobre a importância de organizar meu dinheiro, controlar meus gastos e economizar mensalmente. Também comecei a pensar mais no futuro e na importância de investir para alcançar meus objetivos financeiros.",
+     "tema": "Mudança de hábito",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim. Um colega falou sobre separar o dinheiro assim que recebe, guardando um pouquinho antes de gastar. Eu gostaria de experimentar isso na minha vida, porque assim eu consigo economizar sem nem sentir tanto e aprendo a ter mais controle.",
+     "tema": "Mudança de hábito",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim! Gostaria de experimentar a ideia de separar uma pequena quantia do dinheiro que recebo todos os meses para criar uma reserva de emergência. Assim, posso desenvolver o hábito de economizar e ter mais segurança financeira no futuro.",
+     "tema": "Mudança de hábito",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Hoje posso começar organizando minhas despesas, anotando tudo o que gasto e identificando onde posso economizar. Assim, darei o primeiro passo para ter mais controle sobre meu dinheiro e construir uma vida financeira mais equilibrada.",
+     "tema": "Mudança de hábito",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "A forma como lidava antes e como eu lido agora, porque hoje eu lido com o dinheiro de forma consciente e responsável e também fazendo ele trabalhar para mim.",
+     "tema": "Mudança de hábito",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Eu sempre analisei o preço das coisas antes de pegar então esse curso apenas serviu pra reforçar o que eu ja faço e me mostrar coisas novas",
+     "tema": "Mudança de hábito",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim a agora eu gasto com mais consciência, verifico se é realmente necessário ou se é só desejo e se eu realmente preciso.",
+     "tema": "Mudança de hábito",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Vou começar a anotar meus gastos e evitar compras desnecessárias, guardando um pouco de dinheiro sempre que possível.",
+     "tema": "Mudança de hábito",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Nao gaste com coisas futeis por mais que vcs queiram pq esse dinheiro vai ser importante depois e vai fazer falta",
+     "tema": "Mudança de hábito",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim percebi uma mudança clara. A descrição que melhor define essa mudança é o maior controle orçamentário.",
+     "tema": "Mudança de hábito",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Hoje mesmo, vou tirar alguns minutos para listar todas as minhas contas fixas e compromissos deste mês.",
+     "tema": "Mudança de hábito",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim, usando o método de pensar se eu realmente quero aquilo ou se e apenas impulso",
+     "tema": "Mudança de hábito",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Foi uma experiência interessante e enriquecedora, pois pude conhecer diferentes opiniões, trocar experiências e aprender com os colegas. Circular entre os grupos ajudou a ampliar meus conhecimentos e refletir sobre diferentes assuntos e situações do dia a dia.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Foi uma dinâmica muito legal e produtiva! Gostei de circular entre os grupos, conhecer diferentes opiniões, trocar experiências e aprender sobre vários assuntos. Cada grupo trouxe novos conhecimentos e tornou a atividade mais interessante e participativa.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Foi muito boa. Circular entre os grupos me fez conhecer opiniões diferentes e aprender coisas novas. Cada tema trouxe uma reflexão diferente e a troca com colegas que eu não conversava tanto deixou a atividade mais leve e interessante.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Foi uma experiência muito boa e interessante. Gostei de conversar em grupo, ouvir diferentes opiniões, compartilhar experiências e aprender com os colegas. Foi uma oportunidade de refletir sobre minhas escolhas e aprender coisas novas.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Foi muito legal, gosto bastante quanto falamos de assustos realmente importantes para nossa vida, nosso futuro.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Foi boa a experiência, tive um apoio dos meus colegas sobre não conseguir guardar dinheiro",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim, porque quero ouvir situações de outras pessoas para ver se acontece o mesmo comigo",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Achei legal pq da p compartilhar coisas uns dos outros q n sabiam e aprender coisas",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Muito bom Agora sei guarda o dinheiro que uso, e agora sei usa em coisas útil",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CED 17 CEI",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Muto intereante, vi que nao é so uma pessa em uma realidade dificil",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim, porque sei que pode me ajudar mais no meu futuro.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Conversar, escutar e entender esses momentos.",
+     "tema": "Rodas de Apoio e troca entre colegas",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Na próxima Roda de Apoio, poderia haver mais atividades práticas, jogos e exemplos do dia a dia para tornar as conversas ainda mais dinâmicas e facilitar o aprendizado de todos.",
+     "tema": "Plataforma e gamificação",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Quando você pergunta grupos diferentes, você fala sobre as temáticas diferentes desse site? Se for isso foi bem legal, gostei dos assuntos.",
+     "tema": "Plataforma e gamificação",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Sim a primeira vez que fiz as questões com jogo de palavras eu n sabia o que fazer poderia deixar mais explicado o que e pra fazer",
+     "tema": "Plataforma e gamificação",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Acredito que exemplos práticos e orientações mais detalhadas em cada etapa poderiam facilitar ainda mais o entendimento e o preenchimento do Canvas. Isso ajudaria a refletir melhor sobre minhas experiências, habilidades, dificuldades e objetivos para o futuro.",
+     "tema": "Sugestões",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Gostaria de aprender mais sobre como economizar dinheiro, organizar meu orçamento, controlar gastos, evitar dívidas e começar a investir. Também seria interessante conhecer formas de consumir conscientemente e economizar sem deixar de lado minhas necessidades.",
+     "tema": "Sugestões",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Gostaria de ver dicas práticas sobre como organizar meu dinheiro, economizar, montar uma reserva financeira, aprender a investir desde cedo e ter mais consciência na hora de gastar. Também gostaria de aprender a planejar minhas metas financeiras para o futuro.",
+     "tema": "Sugestões",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Gostaria de aprender mais sobre como organizar o orçamento mensal, controlar gastos, economizar dinheiro, sair das dívidas e começar a investir. Também seria interessante receber dicas práticas para melhorar a saúde financeira e alcançar objetivos pessoais.",
+     "tema": "Sugestões",
+     "escola": "CED 01 Itapoã",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Gostaria de aprender mais sobre como economizar dinheiro, organizar meus gastos, guardar dinheiro para realizar meus objetivos e como ganhar uma renda extra.",
+     "tema": "Sugestões",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Gostaria de ver conteúdos sobre como planejar a aposentadoria e metas de longo prazo com segurança.",
+     "tema": "Sugestões",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Um passo a passo e também atualiza a página que não está funcionando em alguns celulares",
+     "tema": "Sugestões",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Um banco especificamente para adolescentes onde explica e ajuda em qualquer duvida",
+     "tema": "Sugestões",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "A aprender sobre finanças pessoais e descobrir melhor como funciona",
+     "tema": "Sugestões",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Como ganhar mais dinheiro? Mas sobre os assuntos eu achei muito bom",
+     "tema": "Sugestões",
+     "escola": "CEDLAN",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Acho que não, as informações incluídas foram boas",
+     "tema": "Sugestões",
+     "escola": "CEMI 310",
+     "semestre": "2º semestre 2026"
+    },
+    {
+     "texto": "Planilhas e mais atividades voltadas para isso.",
+     "tema": "Sugestões",
+     "escola": "CEMAB",
+     "semestre": "2º semestre 2026"
+    }
+   ],
+   "perfil": {
+    "estudantes": 200,
+    "n_com_inicial": 200,
+    "idade": {
+     "n": 200,
+     "itens": [
+      {
+       "rotulo": "14",
+       "n": 2,
+       "pct": 1.0
+      },
+      {
+       "rotulo": "15",
+       "n": 70,
+       "pct": 35.0
+      },
+      {
+       "rotulo": "16",
+       "n": 99,
+       "pct": 49.5
+      },
+      {
+       "rotulo": "17",
+       "n": 26,
+       "pct": 13.0
+      },
+      {
+       "rotulo": "18",
+       "n": 3,
+       "pct": 1.5
+      },
+      {
+       "rotulo": "19",
+       "n": 0,
+       "pct": 0.0
+      },
+      {
+       "rotulo": "20",
+       "n": 0,
+       "pct": 0.0
+      },
+      {
+       "rotulo": "21 ou mais",
+       "n": 0,
+       "pct": 0.0
+      }
+     ]
+    },
+    "trabalha": {
+     "n": 200,
+     "itens": [
+      {
+       "rotulo": "Não",
+       "n": 145,
+       "pct": 72.5
+      },
+      {
+       "rotulo": "Sim",
+       "n": 55,
+       "pct": 27.5
+      }
+     ]
+    },
+    "renda_propria": {
+     "n": 200,
+     "itens": [
+      {
+       "rotulo": "Não possuo renda",
+       "n": 93,
+       "pct": 46.5
+      },
+      {
+       "rotulo": "Sim, renda ocasional",
+       "n": 55,
+       "pct": 27.5
+      },
+      {
+       "rotulo": "Sim, renda fixa mensal",
+       "n": 52,
+       "pct": 26.0
+      }
+     ]
+    },
+    "conta_bancaria": {
+     "n": 200,
+     "itens": [
+      {
+       "rotulo": "Sim",
+       "n": 187,
+       "pct": 93.5
+      },
+      {
+       "rotulo": "Não",
+       "n": 13,
+       "pct": 6.5
+      }
+     ]
+    },
+    "quanto_guarda": {
+     "n": 200,
+     "itens": [
+      {
+       "rotulo": "Não guardo nada",
+       "n": 40,
+       "pct": 20.0
+      },
+      {
+       "rotulo": "Até R$ 50",
+       "n": 49,
+       "pct": 24.5
+      },
+      {
+       "rotulo": "De R$ 51 a R$ 100",
+       "n": 52,
+       "pct": 26.0
+      },
+      {
+       "rotulo": "De R$ 101 a R$ 300",
+       "n": 37,
+       "pct": 18.5
+      },
+      {
+       "rotulo": "Acima de R$ 300",
+       "n": 22,
+       "pct": 11.0
+      }
+     ]
+    },
+    "por_escola": {
+     "CED 01 Itapoã": 104,
+     "CEMAB": 48,
+     "CEDLAN": 25,
+     "CEMI 310": 11,
+     "CED 17 CEI": 8,
+     "CED Incra 08": 4
+    },
+    "concluintes": 82
+   },
+   "s1": {
+    "valor": null,
+    "status": "pendente",
+    "motivo": "O formulário final do 1º semestre não tinha pergunta aberta; não há comentários registrados."
+   },
+   "obs": "Respostas abertas do 2º semestre (Rodas de Apoio, Mentoria, módulos e Formulário Final). Tema por palavra-chave. Exibimos uma seleção sem nomes; o contador inclui todos os comentários válidos."
   }
  }
 }
