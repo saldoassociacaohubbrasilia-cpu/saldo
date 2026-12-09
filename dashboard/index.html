@@ -74,7 +74,7 @@ h2.sec svg{width:18px;height:18px;color:var(--cyan-d)}
 .echart{width:100%;height:280px}
 .h160{height:160px!important}.h220{height:220px!important}.h240{height:240px!important}.h280{height:280px!important}.h320{height:320px!important}.h360{height:360px!important}.h520{height:520px!important}.h620{height:620px!important}.h760{height:760px!important}
 
-.rtag{--rc:var(--navy);display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:999px;color:var(--rc);background:color-mix(in srgb,var(--rc) 9%,white);border:1px solid color-mix(in srgb,var(--rc) 28%,white);cursor:help}
+.rtag{--rc:var(--navy);display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:999px;color:var(--rc);background:#F4F6FB;border:1px solid #D5DCEB;cursor:help}
 .rtag.entrega{--rc:#3A4766}
 sl-badge.selo{font-size:11px;font-weight:600;border-radius:999px;padding:1px 9px;line-height:1.5}
 sl-badge.selo::part(base){background:transparent;border:none;color:inherit;padding:0;font:inherit}
@@ -456,6 +456,14 @@ CH.ciclosVolume=()=>({grid:{left:6,right:10,top:48,bottom:6,containLabel:true},l
     {name:'Meta de inscritos',type:'scatter',symbol:'rect',symbolSize:[110,4],itemStyle:{color:C.mag},z:1,tooltip:{show:false},data:KS.map((k,i)=>cic[k].meta!=null?[i,cic[k].meta]:null).filter(Boolean)}]});
 CH.ciclosTaxas=()=>grouped(['Ativação','Conclusão','Retenção'],KS.map(k=>({name:cic[k].nome,color:CIC[k],data:[cic[k].ativacao,cic[k].concluintes_sobre_inscritos,cic[k].retencao]})),{max:80,fmt:v=>pc(v,1),
   tip:ps=>`<b>${ps[0].name}</b><br>`+ps.map(p=>`${p.marker}${p.seriesName}: ${pc(p.value,1)}`).join('<br>')});
+CH.cicloLinha=()=>{const X=KS.map(k=>cic[k].nome.replace(' 2026',''));
+  const S=[['Ativação',k=>cic[k].ativacao,C.navy,'top'],['Retenção',k=>cic[k].retencao,C.cyan,'bottom']];
+  return {grid:{left:30,right:50,top:44,bottom:6,containLabel:true},legend:{top:0,left:0,icon:'circle',itemWidth:12,itemHeight:12,itemGap:18},
+    tooltip:{trigger:'axis',formatter:ps=>`<b>${esc(ps[0].name)}</b><br>`+ps.map(p=>`${p.marker}${p.seriesName}: ${pc(p.value,1)}`).join('<br>')},
+    xAxis:{type:'category',data:X,boundaryGap:false,axisLabel:{interval:0}},
+    yAxis:{type:'value',min:0,max:100,interval:10,axisLabel:{formatter:v=>v+'%'}},
+    series:S.map(([n,f,col,pos])=>({name:n,type:'line',data:KS.map((k,i)=>{const v=f(k),o=f===S[0][1]?S[1][1](k):S[0][1](k);return {value:v,label:{position:i===0?(v>=o?[10,-22]:[10,10]):(v>=o?'top':'bottom')}};}),symbol:'circle',symbolSize:12,lineStyle:{color:col,width:3},itemStyle:{color:col,borderColor:'#fff',borderWidth:2},
+      label:{show:true,position:pos,distance:10,color:col===C.cyan?C.cyanD:C.navy,fontWeight:700,fontSize:12,formatter:p=>pc(p.value,1)}}))};};
 CH.metaDonut=()=>({tooltip:{trigger:'item',formatter:p=>p.data.tip||''},
   series:KS.map((k,i)=>{const c=cic[k],a=c.atingimento_meta,ok=a!=null,col=CIC[k];
     const nm=c.nome.replace(' Semestre 2026',' semestre');
@@ -643,6 +651,10 @@ $('#p-visao').innerHTML=wrap(`
       insight:`O 1º semestre reuniu o maior volume (${nf(c1.inscritos)} inscritos). O 2º semestre, com menos escolas, teve ${nf(c2.concluintes)} concluintes, perto dos ${nf(c1.concluintes)} do 1º.`})}
     ${card({name:'Ativação, conclusão e retenção',title:'As três taxas melhoraram a cada ciclo',sub:'Ativação, conclusão e retenção lado a lado, por ciclo',body:chart('ciclosTaxas','h320'),
       insight:`A ativação foi de ${pc(cic.piloto.ativacao)} no Piloto para ${pc(c2.ativacao)} no 2º semestre: hoje, 2 em cada 3 inscritos começam a trilha. A conclusão sobre os inscritos quase triplicou.`})}
+  </div>
+  <div class="grid wide">
+    ${card({name:'Ciclo a ciclo',title:`A ativação subiu a cada ciclo, de ${pc(cic.piloto.ativacao)} para ${pc(c2.ativacao)}; a retenção chegou a ${pc(c2.retencao)}`,sub:'Ativação e retenção do Piloto até hoje',body:chart('cicloLinha','h360'),
+      insight:`A ativação (quem começou a trilha entre os inscritos) cresceu ${nf(c2.ativacao-cic.piloto.ativacao)} pontos do Piloto ao 2º semestre. A retenção (quem concluiu entre os que começaram) ficou estável no 1º semestre e subiu no 2º.`})}
   </div>
   <div class="grid wide">
     ${card({name:'Comparativo entre os ciclos',title:'O 2º semestre tem as maiores taxas; o 1º, o maior volume',sub:'Cada linha compara os três ciclos num indicador · a barra mais longa é o maior valor daquela linha',body:cmpChart(),
