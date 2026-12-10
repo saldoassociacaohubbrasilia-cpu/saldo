@@ -597,14 +597,6 @@ const DIMB=[...DIM1.itens.map(x=>({l:x.dimensao,a:x.pre,b:x.pos})),{l:'ITF geral
 const n15=v=>nf(v,2);
 const crescRows=fb=>[['Inscritos','inscritos'],['Iniciaram a trilha','engajados'],['Concluíram','concluintes']].map(([l,k])=>({l,a:cic.piloto[k],b:fb(k)})).map(x=>Object.assign(x,{g:Math.round((x.b-x.a)/x.a*100)}));
 const CRESC=crescRows(k=>c1[k]), CRESC26=crescRows(k=>c1[k]+c2[k]);
-/* escolas que participaram do 1º e do 2º semestre: conclusão sobre inscritos (concluintes do 1º sem = relatório publicado) */
-const ESC3=s1.escolas.filter(e=>s2.escolas.some(x=>x.escola===e.escola)).map(e=>{const b=s2.escolas.find(x=>x.escola===e.escola);
-  return {l:e.escola,i1:e.inscritos,c1:PUB.concluintes_por_escola[e.escola]||0,i2:b.inscritos,c2:b.concluintes};});
-const ESC3T={l:`As ${ESC3.length} escolas juntas`,i1:sum(ESC3.map(x=>x.i1)),c1:sum(ESC3.map(x=>x.c1)),i2:sum(ESC3.map(x=>x.i2)),c2:sum(ESC3.map(x=>x.c2))};
-const ESC3R=[ESC3T,...ESC3.slice().sort((a,b)=>b.i1-a.i1)], tx=(c,i)=>c/i*100;
-CH.esc3=()=>{const o=grouped(ESC3R.map(x=>x.l),[{name:'1º semestre',color:C.antes,lblColor:C.muted,data:ESC3R.map(x=>tx(x.c1,x.i1))},{name:'2º semestre',color:C.ora,lblColor:C.oraD,data:ESC3R.map(x=>tx(x.c2,x.i2))}],
-  {horizontal:true,max:115,labelW:150,fmt:v=>pc(v),tip:ps=>{const x=ESC3R[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>1º semestre: ${nf(x.c1)} de ${nf(x.i1)} inscritos concluíram (${pc(tx(x.c1,x.i1),1)})<br>2º semestre: ${nf(x.c2)} de ${nf(x.i2)} (${pc(tx(x.c2,x.i2),1)})`;}});
-  o.series.forEach((se,k)=>{se.label.formatter=p=>{const x=ESC3R[p.dataIndex];return `${pc(p.value)} · ${nf(k?x.c2:x.c1)} de ${nf(k?x.i2:x.i1)}`;};});o.grid.right=110;o.xAxis.max=100;return o;};
 function crescOpt(R,nomeB,ch,pctNaBarra=true){const mx=Math.max(...R.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
   return {grid:{left:nar?118:170,right:nar?44:64,top:34,bottom:24},legend:{top:0,left:0,data:['Piloto',nomeB]},
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=R[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Piloto: ${nf(x.a)}<br>${nomeB}: ${nf(x.b)}<br>Crescimento: +${nf(x.b-x.a)} (+${nf(x.g)}%)`;}},
@@ -729,8 +721,6 @@ $('#p-visao').innerHTML=wrap(`
     ${card({name:'Meta x realizado',title:'Os três ciclos superaram a meta de inscritos',sub:'Inscritos em relação à meta de cada ciclo',body:chart('metaDonut','h240'),
       insight:`O Piloto chegou a ${pc(cic.piloto.atingimento_meta)} da meta, o 1º semestre a ${pc(c1.atingimento_meta)} e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}).`})}
   </div>
-  <div class="grid wide">${card({name:'Escolas presentes nos dois semestres',title:`Nas ${ESC3.length} escolas que participaram dos dois semestres, a conclusão passou de ${pc(tx(ESC3T.c1,ESC3T.i1))} para ${pc(tx(ESC3T.c2,ESC3T.i2))}`,sub:`Concluintes ÷ inscritos em ${ESC3.map(x=>x.l).join(', ').replace(/, ([^,]*)$/,' e $1')} · ao lado, quantos concluíram de quantos inscritos`,body:chart('esc3','h280'),
-    insight:`Juntas, as ${ESC3.length} escolas tiveram ${nf(ESC3T.c1)} concluintes em ${nf(ESC3T.i1)} inscritos no 1º semestre e ${nf(ESC3T.c2)} em ${nf(ESC3T.i2)} no 2º. <b>Atenção:</b> são estudantes diferentes em cada semestre, e outras coisas mudaram de um semestre para o outro. A comparação mostra uma tendência dessas escolas, mas não prova que a melhora foi causada pelo programa.`+selo('pub','Concluintes por escola no 1º semestre: relatório do 1º semestre.')})}</div>
   <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`De ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)} inscritos e de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)} concluintes`,sub:'Cada barra vai do número do Piloto (azul) à soma do 1º e do 2º semestre de 2026 (laranja)',body:chart('cresc26','h240'),
     insight:`Somando os dois semestres de 2026, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. O Piloto foi pequeno (${nf(CRESC26[2].a)} concluintes), e 2026 soma dois semestres: por isso o crescimento em % fica muito alto e não deve ser lido como ganho de eficiência. Para comparar eficiência, veja as taxas de ativação, conclusão e retenção.`})}</div>
   <div class="grid wide">
