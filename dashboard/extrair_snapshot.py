@@ -1200,7 +1200,7 @@ juntos = {
     "guarda_algum_valor": PP_J(lambda L: pct_resp(L, "quanto_guarda", guarda_algo)),
     "conta_bancaria_t0": pct_resp(T0_J, "conta", sim),
     "quanto_guarda": {"t0": faixas_j(T0_J), "t1": faixas_j(T1_J)},
-    "frequencia": [{"chave": k, "item": ROT_J[k], "itf": k in ITF_ITENS, "t0": dist_lik(T0_J, k), "t1": dist_lik(T1_J, k)} for k in LIK_COMUNS],
+    "frequencia": [{"chave": k, "item": ROT_J[k], "itf": k in ITF_ITENS, "t0": dist_lik(T0_J, k), "t1": dist_lik(T1_J, k), "media_t0": media_lik(T0_J, [k])["media"], "media_t1": media_lik(T1_J, [k])["media"]} for k in LIK_COMUNS],
     "so_t1": {k: pct_resp(T1_J, k, sim) for k in ["passou_planejar", "passou_pensar", "passou_guardar", "passou_controlar", "familia", "compartilhou"]},
     "percepcao_t1": {k: dist_lik(T1_J, k) for k in ["preparado", "mudou_consumo", "continuar"]},
 }
