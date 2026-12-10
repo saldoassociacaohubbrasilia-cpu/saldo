@@ -262,6 +262,7 @@ main{max-width:1320px;margin:0 auto;padding:0 32px 32px}
 .tile.imp .src{font-size:11.5px;color:var(--muted);line-height:1.35}
 .tiles.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tiles.t2 .tile.imp .n{font-size:28px}
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
 footer.foot{max-width:1320px;margin:0 auto;padding:16px 32px 32px;font-size:11.5px;color:var(--muted);border-top:1px solid #DCE2EE;line-height:1.6}
 footer.foot b{color:var(--navy)}
 footer.foot ul{margin:6px 0 10px;padding-left:18px}
@@ -278,7 +279,7 @@ footer.foot ul{margin:6px 0 10px;padding-left:18px}
 }
 @media (max-width:768px){
   .grid,.grid.g3{grid-template-columns:1fr}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles,.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scrolly{grid-template-columns:1fr}.snav{position:static}
   .quotes,.ichips,.cadeia{grid-template-columns:1fr}
   .hfun .r{grid-template-columns:90px minmax(0,1fr)}.hfun .n{grid-column:2}
@@ -676,21 +677,23 @@ $('#p-visao').innerHTML=wrap(`
     ${kpi({label:'Concluíram',val:sum(CONC),color:C.ora,sub:'nos 3 ciclos',tip:`Piloto ${nf(CONC[0])} + 1º sem ${nf(CONC[1])} + 2º sem ${nf(CONC[2])}`})}
     ${kpi({label:'Escolas em 2026',val:ac.escolas_distintas_1s_2s,color:C.mag,sub:`${nf(ac.turmas_soma)} turmas em 2026`,tip:`Escolas diferentes no 1º e no 2º semestre. Piloto: ${ac.escolas_por_ciclo.piloto} escolas.`})}
   </div>
+  <div class="grid wide">
+    ${card({t:[['R3'],['R4'],['R6']],name:'Destaques do impacto',title:'8 em cada 10 alunos dizem ter mudado hábitos financeiros depois da trilha',sub:'Principais resultados dos formulários de avaliação · passe o mouse para ver a explicação e clique para ver os detalhes',chart:false,
+      body:`<div class="tiles t2 t3">${DESTAQUES.map(d=>`<button class="tile imp" data-ir="tdm" data-tippy-content="${attr(d.tip+'<br><br>Clique para ver na aba Impacto Social.')}"><span class="n" style="color:${d.t}">${d.n}</span><span class="l">${d.f}</span><span class="src">${d.s}</span></button>`).join('')}</div>`,
+      insight:'A trilha mudou a forma como os alunos lidam com o dinheiro: mais alunos planejam, guardam e levam o assunto para casa.'})}
+  </div>
   <div class="grid">
     ${card({name:'Estrutura do programa',title:`${nf(INSC)} inscrições e ${nf(sum(CONC))} concluintes somando os três ciclos`,sub:'Piloto + 1º semestre + 2º semestre de 2026',chart:false,
       body:`<div class="tiles">${tile(nf(INSC),'Inscrições',C.navy)}${tile(nf(sum(ENG)),'Iniciaram a trilha',C.cyanD)}${tile(nf(sum(CONC)),'Concluíram',C.oraD)}
       ${tile(nf(META_SOMA),`Meta somada · ${pc(INSC/META_SOMA*100)} atingida`,C.magD)}${tile(nf(PART_ESC),'Participações de escolas',C.navy)}${tile(nf(ac.turmas_soma),'Turmas em 2026',C.navyL)}</div>
       <p class="motivo" style="margin-top:10px">Meta somada: ${KS.map(k=>nf(cic[k].meta)).join(' + ')}. Participações de escolas: ${KS.map(k=>nf(cic[k].escolas)).join(' + ')} (uma escola que participou de mais de um ciclo conta mais de uma vez; em 2026 foram ${nf(ac.escolas_distintas_1s_2s)} escolas diferentes). Turmas: ${nf(c1.turmas)} + ${nf(c2.turmas)} (o Piloto não tem contagem de turmas).</p>`,
       insight:`Somando os três ciclos, o Saldo+ teve ${nf(INSC)} inscrições para uma meta somada de ${nf(META_SOMA)}: ${pc(INSC/META_SOMA*100)} da meta.`})}
-    ${card({t:[['R3'],['R4'],['R6']],name:'Destaques do impacto',title:'8 em cada 10 alunos dizem ter mudado hábitos financeiros depois da trilha',sub:'Principais resultados dos formulários de avaliação · passe o mouse para ver a explicação e clique para ver os detalhes',chart:false,
-      body:`<div class="tiles t2">${DESTAQUES.map(d=>`<button class="tile imp" data-ir="tdm" data-tippy-content="${attr(d.tip+'<br><br>Clique para ver na aba Impacto Social.')}"><span class="n" style="color:${d.t}">${d.n}</span><span class="l">${d.f}</span><span class="src">${d.s}</span></button>`).join('')}</div>`,
-      insight:'A trilha mudou a forma como os alunos lidam com o dinheiro: mais alunos planejam, guardam e levam o assunto para casa.'})}
-  </div>
-  <div class="grid">
-    ${card({t:[['R3','3.2']],name:'Mudanças de comportamento',title:'Planejar, pensar antes de comprar, guardar e controlar: todos acima de 75%',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280'),
-      insight:'A grande maioria diz ter mudado os quatro hábitos depois da trilha.'})}
     ${card({name:'Meta x realizado',title:'Os três ciclos superaram a meta de inscritos',sub:'Inscritos em relação à meta de cada ciclo',body:chart('metaDonut','h240'),
       insight:`O Piloto chegou a ${pc(cic.piloto.atingimento_meta)} da meta, o 1º semestre a ${pc(c1.atingimento_meta)} e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}).`})}
+  </div>
+  <div class="grid wide">
+    ${card({t:[['R3','3.2']],name:'Mudanças de comportamento',title:'Planejar, pensar antes de comprar, guardar e controlar: todos acima de 75%',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280'),
+      insight:'A grande maioria diz ter mudado os quatro hábitos depois da trilha.'})}
   </div>
   <div class="grid">
     ${card({name:'Inscritos, iniciaram e concluíram por ciclo',title:'O 2º semestre teve menos inscritos e uma taxa de conclusão maior',sub:'Inscritos, estudantes que iniciaram e concluintes por ciclo · traço magenta = meta de inscritos',body:chart('ciclosVolume','h320'),
