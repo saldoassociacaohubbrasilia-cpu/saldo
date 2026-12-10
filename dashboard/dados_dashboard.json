@@ -1752,6 +1752,351 @@
      "variacao": 9.9
     }
    }
+  },
+  "juntos": {
+   "descricao": "T0 = todos que responderam o Formulário Inicial (1º e 2º semestre); T1 = todos que responderam o Formulário Final (1º e 2º semestre). Grupos não pareados.",
+   "n_t0": 506,
+   "n_t1": 277,
+   "n_t0_s1": 144,
+   "n_t0_s2": 362,
+   "n_t1_s1": 136,
+   "n_t1_s2": 141,
+   "itf": {
+    "pre": 65.8,
+    "pos": 70.2,
+    "n_pre": 506,
+    "n_pos": 277,
+    "variacao": 4.4
+   },
+   "conscientizacao": {
+    "pre": 3.86,
+    "pos": 3.9,
+    "n_pre": 506,
+    "n_pos": 277,
+    "variacao": 0.04
+   },
+   "controla": {
+    "pre": 40.1,
+    "pos": 48.6,
+    "n_pre": 506,
+    "n_pos": 276,
+    "variacao": 8.5
+   },
+   "compara": {
+    "pre": 70.9,
+    "pos": 72.4,
+    "n_pre": 506,
+    "n_pos": 272,
+    "variacao": 1.5
+   },
+   "guarda_algum_valor": {
+    "pre": 80.6,
+    "pos": 91.7,
+    "n_pre": 402,
+    "n_pos": 276,
+    "variacao": 11.1
+   },
+   "conta_bancaria_t0": {
+    "pct": 90.7,
+    "n": 506
+   },
+   "quanto_guarda": {
+    "t0": {
+     "n": 402,
+     "itens": [
+      {
+       "rotulo": "Não guardo",
+       "n": 78,
+       "pct": 19.4
+      },
+      {
+       "rotulo": "Até R$ 50",
+       "n": 101,
+       "pct": 25.1
+      },
+      {
+       "rotulo": "De R$ 51 a R$ 100",
+       "n": 103,
+       "pct": 25.6
+      },
+      {
+       "rotulo": "De R$ 101 a R$ 300",
+       "n": 74,
+       "pct": 18.4
+      },
+      {
+       "rotulo": "Acima de R$ 300",
+       "n": 46,
+       "pct": 11.4
+      }
+     ]
+    },
+    "t1": {
+     "n": 276,
+     "itens": [
+      {
+       "rotulo": "Não guardo",
+       "n": 23,
+       "pct": 8.3
+      },
+      {
+       "rotulo": "Até R$ 50",
+       "n": 59,
+       "pct": 21.4
+      },
+      {
+       "rotulo": "De R$ 51 a R$ 100",
+       "n": 79,
+       "pct": 28.6
+      },
+      {
+       "rotulo": "De R$ 101 a R$ 300",
+       "n": 56,
+       "pct": 20.3
+      },
+      {
+       "rotulo": "Acima de R$ 300",
+       "n": 59,
+       "pct": 21.4
+      }
+     ]
+    }
+   },
+   "frequencia": [
+    {
+     "chave": "planeja",
+     "item": "Planeja os gastos",
+     "itf": true,
+     "t0": {
+      "n": 506,
+      "pct": [
+       4.2,
+       10.9,
+       36.4,
+       25.5,
+       23.1
+      ]
+     },
+     "t1": {
+      "n": 277,
+      "pct": [
+       0.7,
+       7.9,
+       32.5,
+       28.2,
+       30.7
+      ]
+     }
+    },
+    {
+     "chave": "futuro",
+     "item": "Pensa no futuro antes de gastar",
+     "itf": true,
+     "t0": {
+      "n": 506,
+      "pct": [
+       4.3,
+       11.1,
+       30.0,
+       27.1,
+       27.5
+      ]
+     },
+     "t1": {
+      "n": 277,
+      "pct": [
+       2.9,
+       7.2,
+       28.9,
+       22.7,
+       38.3
+      ]
+     }
+    },
+    {
+     "chave": "controla",
+     "item": "Controla ou registra os gastos",
+     "itf": true,
+     "t0": {
+      "n": 506,
+      "pct": [
+       12.8,
+       16.6,
+       30.4,
+       21.7,
+       18.4
+      ]
+     },
+     "t1": {
+      "n": 276,
+      "pct": [
+       5.1,
+       15.2,
+       31.2,
+       23.9,
+       24.6
+      ]
+     }
+    },
+    {
+     "chave": "compara",
+     "item": "Compara preços",
+     "itf": true,
+     "t0": {
+      "n": 506,
+      "pct": [
+       5.5,
+       6.7,
+       16.8,
+       22.3,
+       48.6
+      ]
+     },
+     "t1": {
+      "n": 272,
+      "pct": [
+       2.9,
+       5.1,
+       19.5,
+       25.4,
+       47.1
+      ]
+     }
+    },
+    {
+     "chave": "guarda",
+     "item": "Guarda dinheiro quando possível",
+     "itf": true,
+     "t0": {
+      "n": 506,
+      "pct": [
+       4.2,
+       7.5,
+       26.5,
+       27.1,
+       34.8
+      ]
+     },
+     "t1": {
+      "n": 274,
+      "pct": [
+       5.1,
+       7.7,
+       25.9,
+       23.7,
+       37.6
+      ]
+     }
+    },
+    {
+     "chave": "orcamento",
+     "item": "Sabe organizar um orçamento",
+     "itf": false,
+     "t0": {
+      "n": 506,
+      "pct": [
+       3.0,
+       11.3,
+       31.4,
+       40.7,
+       13.6
+      ]
+     },
+     "t1": {
+      "n": 275,
+      "pct": [
+       4.0,
+       8.0,
+       28.7,
+       44.4,
+       14.9
+      ]
+     }
+    },
+    {
+     "chave": "poupar",
+     "item": "Entende a importância de poupar",
+     "itf": false,
+     "t0": {
+      "n": 506,
+      "pct": [
+       1.4,
+       2.0,
+       8.1,
+       50.6,
+       37.9
+      ]
+     },
+     "t1": {
+      "n": 273,
+      "pct": [
+       1.8,
+       2.6,
+       10.3,
+       42.9,
+       42.5
+      ]
+     }
+    }
+   ],
+   "so_t1": {
+    "passou_planejar": {
+     "pct": 82.2,
+     "n": 275
+    },
+    "passou_pensar": {
+     "pct": 81.1,
+     "n": 275
+    },
+    "passou_guardar": {
+     "pct": 82.5,
+     "n": 274
+    },
+    "passou_controlar": {
+     "pct": 78.5,
+     "n": 275
+    },
+    "familia": {
+     "pct": 52.7,
+     "n": 277
+    },
+    "compartilhou": {
+     "pct": 55.4,
+     "n": 276
+    }
+   },
+   "percepcao_t1": {
+    "preparado": {
+     "n": 277,
+     "pct": [
+      5.1,
+      6.9,
+      19.5,
+      48.4,
+      20.2
+     ]
+    },
+    "mudou_consumo": {
+     "n": 277,
+     "pct": [
+      2.5,
+      5.4,
+      28.9,
+      39.0,
+      24.2
+     ]
+    },
+    "continuar": {
+     "n": 275,
+     "pct": [
+      2.9,
+      2.5,
+      14.5,
+      49.8,
+      30.2
+     ]
+    }
+   }
   }
  },
  "matriz": {
