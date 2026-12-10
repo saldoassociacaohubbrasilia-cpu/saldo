@@ -424,8 +424,8 @@ function ichip(code){
   let v='—',d='',extra='',tipx='';
   const how='<b>Como a matriz mede</b><br>'+esc(I.como_medir)+(I.como_medimos?'<br><br><b>Como medimos aqui</b><br>'+esc(I.como_medimos):'');
   if(code==='6.1'){v=`<span class="pos">${pc(J.so_t1.compartilhou.pct)}</span>`;d=`compartilharam · depois da trilha (T1), ${nf(J.so_t1.compartilhou.n)} respostas`;}
-  else if(code==='6.2'){v=nf(I.s2.valor);d=`multiplicadores (${nf(I.s2.registraram_atividade)} registraram a atividade)`;extra=selo('pend','Meta ainda não definida.');}
-  else if(code==='6.3'){v=nf(I.s2.registros);d='ações registradas';extra=selo('pend','Pessoas alcançadas não são contadas em número.');}
+  else if(code==='6.2'){v=nf(I.s2.valor);d=`multiplicadores: concluíram a trilha e registraram a Atividade Multiplicadora (${nf(I.s2.registraram_atividade)} registros no total)`;extra=selo('pend','Meta ainda não definida.');}
+  else if(code==='6.3'){v=nf(I.s2.registros);d='registros da Atividade Multiplicadora (um por estudante)';extra=selo('pend','Pessoas alcançadas não são contadas em número.');}
   else if(I.status==='pendente'){extra=selo('pend',I.motivo);}
   else if(I.tipo==='pre_pos'){const b=s2of(code),a=J[PAIRKEY[code]]||null,m=a||b;
     v=`<span class="pre">${fu(m.pre,u)}</span><span class="ar">→</span><span class="pos">${fu(m.pos,u)}</span>`;
@@ -597,20 +597,28 @@ const DIMB=[...DIM1.itens.map(x=>({l:x.dimensao,a:x.pre,b:x.pos})),{l:'ITF geral
 const n15=v=>nf(v,2);
 const crescRows=fb=>[['Inscritos','inscritos'],['Iniciaram a trilha','engajados'],['Concluíram','concluintes']].map(([l,k])=>({l,a:cic.piloto[k],b:fb(k)})).map(x=>Object.assign(x,{g:Math.round((x.b-x.a)/x.a*100)}));
 const CRESC=crescRows(k=>c1[k]), CRESC26=crescRows(k=>c1[k]+c2[k]);
-function crescOpt(R,nomeB,ch){const mx=Math.max(...R.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
+/* escolas que participaram do 1º e do 2º semestre: conclusão sobre inscritos (concluintes do 1º sem = relatório publicado) */
+const ESC3=s1.escolas.filter(e=>s2.escolas.some(x=>x.escola===e.escola)).map(e=>{const b=s2.escolas.find(x=>x.escola===e.escola);
+  return {l:e.escola,i1:e.inscritos,c1:PUB.concluintes_por_escola[e.escola]||0,i2:b.inscritos,c2:b.concluintes};});
+const ESC3T={l:`As ${ESC3.length} escolas juntas`,i1:sum(ESC3.map(x=>x.i1)),c1:sum(ESC3.map(x=>x.c1)),i2:sum(ESC3.map(x=>x.i2)),c2:sum(ESC3.map(x=>x.c2))};
+const ESC3R=[ESC3T,...ESC3.slice().sort((a,b)=>b.i1-a.i1)], tx=(c,i)=>c/i*100;
+CH.esc3=()=>{const o=grouped(ESC3R.map(x=>x.l),[{name:'1º semestre',color:C.antes,lblColor:C.muted,data:ESC3R.map(x=>tx(x.c1,x.i1))},{name:'2º semestre',color:C.ora,lblColor:C.oraD,data:ESC3R.map(x=>tx(x.c2,x.i2))}],
+  {horizontal:true,max:115,labelW:150,fmt:v=>pc(v),tip:ps=>{const x=ESC3R[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>1º semestre: ${nf(x.c1)} de ${nf(x.i1)} inscritos concluíram (${pc(tx(x.c1,x.i1),1)})<br>2º semestre: ${nf(x.c2)} de ${nf(x.i2)} (${pc(tx(x.c2,x.i2),1)})`;}});
+  o.series.forEach((se,k)=>{se.label.formatter=p=>{const x=ESC3R[p.dataIndex];return `${pc(p.value)} · ${nf(k?x.c2:x.c1)} de ${nf(k?x.i2:x.i1)}`;};});o.grid.right=110;o.xAxis.max=100;return o;};
+function crescOpt(R,nomeB,ch,pctNaBarra=true){const mx=Math.max(...R.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
   return {grid:{left:nar?118:170,right:nar?44:64,top:34,bottom:24},legend:{top:0,left:0,data:['Piloto',nomeB]},
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=R[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Piloto: ${nf(x.a)}<br>${nomeB}: ${nf(x.b)}<br>Crescimento: +${nf(x.b-x.a)} (+${nf(x.g)}%)`;}},
     xAxis:{type:'value',max:Math.ceil(mx/200)*200,splitNumber:nar?2:5,axisLabel:{formatter:v=>nf(v),color:C.muted,fontSize:10.5}},
     yAxis:{type:'category',data:R.map(x=>x.l),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.navy,fontSize:nar?10.5:11.5,margin:nar?36:48,width:nar?72:undefined,overflow:nar?'break':undefined}},
     series:[{type:'bar',stack:'c',data:R.map(x=>x.a),itemStyle:{color:'transparent'},barWidth:20,silent:true},
       {type:'bar',stack:'c',data:R.map(x=>x.b-x.a),itemStyle:{color:C.ora},barWidth:20,
-        label:{show:!nar,position:'inside',color:'#fff',fontWeight:700,fontSize:11.5,formatter:p=>`+${nf(R[p.dataIndex].g)}%`}},
+        label:{show:!nar&&pctNaBarra,position:'inside',color:'#fff',fontWeight:700,fontSize:11.5,formatter:p=>`+${nf(R[p.dataIndex].g)}%`}},
       {name:'Piloto',type:'scatter',symbolSize:14,itemStyle:{color:C.navy},data:R.map((x,i)=>[x.a,i]),z:5,
         label:{show:true,position:'left',distance:8,color:C.navy,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}},
       {name:nomeB,type:'scatter',symbolSize:14,itemStyle:{color:C.oraD},data:R.map((x,i)=>[x.b,i]),z:5,
         label:{show:true,position:'right',distance:8,color:C.oraD,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}}]};}
 CH.crescS1=ch=>crescOpt(CRESC,'1º semestre 2026',ch);
-CH.cresc26=ch=>crescOpt(CRESC26,'2026 (1º + 2º semestre)',ch);
+CH.cresc26=ch=>crescOpt(CRESC26,'2026 (1º + 2º semestre)',ch,false);
 CH.itfDimS1=ch=>grouped(DIMB.map(x=>ch&&ch.getWidth()<560?({Conhecimento:'Conhec.',Comportamento:'Comport.',Planejamento:'Planej.'}[x.l]||x.l):x.l),[{name:'Antes da trilha',color:C.antes,lblColor:C.muted,data:DIMB.map(x=>L2P(x.a))},
   {name:'Depois da trilha',color:C.cyan,data:DIMB.map(x=>({value:L2P(x.b),itemStyle:{color:x.g?C.navy:C.cyan}}))}],
   {min:50,max:80,fmt:v=>pc(v,1),tip:ps=>{const x=DIMB[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Antes: ${pc(L2P(x.a),1)} (${n15(x.a)} na escala de 1 a 5)<br>Depois: ${pc(L2P(x.b),1)} (${n15(x.b)} na escala de 1 a 5)<br>N ${DIM1.n_pre} antes e ${DIM1.n_pos} depois`;}});
@@ -698,7 +706,7 @@ const DESTAQUES=[
   {n:`${pc(J.itf.pre)} → ${pc(J.itf.pos)}`,f:'subiu a prática dos bons hábitos financeiros (ITF, Índice de Transformação Financeira)',s:TT,c:C.navy,t:C.navy,
    tip:`ITF: 0% = nunca praticam os bons hábitos, 100% = sempre. ${nf(J.itf.n_pre)} respostas antes e ${nf(J.itf.n_pos)} depois. No 2º semestre, entre os mesmos ${nf(ITFI.n)} estudantes, ${pc(ITFI.melhorou)} melhoraram o próprio índice.`},
   {n:pc(J.so_t1.familia.pct),f:'conversaram sobre dinheiro com a família',s:`depois da trilha (T1) · ${nf(J.so_t1.familia.n)} estudantes dos dois semestres`,c:C.mag,t:C.magD,
-   tip:'O aprendizado chega em casa: sinal de que os estudantes atuam como multiplicadores (resultado 6).'}];
+   tip:'O aprendizado chega em casa: sinal de que o aprendizado se espalha (resultado 6).'}];
 const META_SOMA=sum(KS.map(k=>cic[k].meta||0)), PART_ESC=sum(KS.map(k=>cic[k].escolas||0)), INSC=sum(KS.map(k=>cic[k].inscritos));
 $('#p-visao').innerHTML=wrap(`
   <div class="kpis">
@@ -721,16 +729,18 @@ $('#p-visao').innerHTML=wrap(`
     ${card({name:'Meta x realizado',title:'Os três ciclos superaram a meta de inscritos',sub:'Inscritos em relação à meta de cada ciclo',body:chart('metaDonut','h240'),
       insight:`O Piloto chegou a ${pc(cic.piloto.atingimento_meta)} da meta, o 1º semestre a ${pc(c1.atingimento_meta)} e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}).`})}
   </div>
-  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`Os concluintes cresceram ${nf(CRESC26[2].g)}%, mais que os inscritos (+${nf(CRESC26[0].g)}%)`,sub:'Cada barra vai do número do Piloto (azul) à soma do 1º e do 2º semestre de 2026 (laranja) · dentro da barra, o crescimento em %',body:chart('cresc26','h240'),
-    insight:`Somando os dois semestres de 2026, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. A base cresceu e a conclusão cresceu ainda mais.`})}</div>
+  <div class="grid wide">${card({name:'Escolas presentes nos dois semestres',title:`Nas ${ESC3.length} escolas que participaram dos dois semestres, a conclusão passou de ${pc(tx(ESC3T.c1,ESC3T.i1))} para ${pc(tx(ESC3T.c2,ESC3T.i2))}`,sub:`Concluintes ÷ inscritos em ${ESC3.map(x=>x.l).join(', ').replace(/, ([^,]*)$/,' e $1')} · ao lado, quantos concluíram de quantos inscritos`,body:chart('esc3','h280'),
+    insight:`Juntas, as ${ESC3.length} escolas tiveram ${nf(ESC3T.c1)} concluintes em ${nf(ESC3T.i1)} inscritos no 1º semestre e ${nf(ESC3T.c2)} em ${nf(ESC3T.i2)} no 2º. <b>Atenção:</b> são estudantes diferentes em cada semestre, e outras coisas mudaram de um semestre para o outro. A comparação mostra uma tendência dessas escolas, mas não prova que a melhora foi causada pelo programa.`+selo('pub','Concluintes por escola no 1º semestre: relatório do 1º semestre.')})}</div>
+  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`De ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)} inscritos e de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)} concluintes`,sub:'Cada barra vai do número do Piloto (azul) à soma do 1º e do 2º semestre de 2026 (laranja)',body:chart('cresc26','h240'),
+    insight:`Somando os dois semestres de 2026, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. O Piloto foi pequeno (${nf(CRESC26[2].a)} concluintes), e 2026 soma dois semestres: por isso o crescimento em % fica muito alto e não deve ser lido como ganho de eficiência. Para comparar eficiência, veja as taxas de ativação, conclusão e retenção.`})}</div>
   <div class="grid wide">
-    ${card({t:[['R3','3.2'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:'Cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'multiplicadores: levaram o aprendizado para casa']]),
+    ${card({t:[['R3','3.2'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:'Cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'levaram o aprendizado para casa (resultado 6)']]),
       insight:`De ${pc(Math.min(...HABV))} a ${pc(Math.max(...HABV))} dizem ter mudado cada um dos quatro hábitos. ${pc(J.so_t1.compartilhou.pct)} compartilharam o que aprenderam e ${pc(J.so_t1.familia.pct)} conversaram sobre dinheiro com a família.`})}
   </div>
   <div class="grid">
     ${card({name:'Inscritos, iniciaram e concluíram por ciclo',title:'O 2º semestre teve menos inscritos e uma taxa de conclusão maior',sub:'Inscritos, estudantes que iniciaram e concluintes por ciclo · traço magenta = meta de inscritos',body:chart('ciclosVolume','h320'),
       insight:`O 1º semestre reuniu o maior volume (${nf(c1.inscritos)} inscritos). O 2º semestre, com menos escolas, teve ${nf(c2.concluintes)} concluintes, contra ${nf(c1.concluintes)} no 1º.`})}
-    ${card({name:'Ativação, conclusão e retenção',title:'As três taxas melhoraram a cada ciclo',sub:'Ativação, conclusão e retenção lado a lado, por ciclo',body:chart('ciclosTaxas','h320'),
+    ${card({name:'Ativação, conclusão e retenção',title:'A ativação e a conclusão subiram a cada ciclo; a retenção ficou estável até o 1º semestre e subiu no 2º',sub:'Ativação, conclusão e retenção lado a lado, por ciclo',body:chart('ciclosTaxas','h320'),
       insight:`A ativação foi de ${pc(cic.piloto.ativacao)} no Piloto para ${pc(c2.ativacao)} no 2º semestre: hoje, 2 em cada 3 inscritos começam a trilha. A conclusão sobre os inscritos quase triplicou.`})}
   </div>
   <div class="grid wide">
@@ -770,8 +780,8 @@ $('#p-s1').innerHTML=wrap(`
     ${card({t:[['R1'],['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por dimensão',title:`As três dimensões subiram; ${DIM1.itens[0].dimensao.toLowerCase()} chegou a ${pc(L2P(DIM1.itens[0].pos))}`,sub:`Conhecimento, comportamento e planejamento em % (0% = mínimo, 100% = máximo) · cinza = antes da trilha (N ${DIM1.n_pre}), ciano = depois (N ${DIM1.n_pos}) · azul-marinho = ITF geral depois da trilha`,body:chart('itfDimS1','h320')+selo('pub','Médias por dimensão publicadas no dashboard e no relatório do 1º semestre (escala de 1 a 5, convertida em %).'),
       insight:`Todas as dimensões avançaram. Planejamento (${pc(L2P(DIM1.itens[2].pos))}) segue como a que tem mais espaço para crescer.`})}
   </div>
-  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 1º semestre',title:`Os concluintes cresceram ${nf(CRESC[2].g)}%, mais que os inscritos (+${nf(CRESC[0].g)}%)`,sub:'Cada barra vai do número do Piloto (azul) ao do 1º semestre de 2026 (laranja) · dentro da barra, o crescimento em %',body:chart('crescS1','h240'),
-    insight:`A base cresceu e a eficiência cresceu ainda mais: os inscritos foram de ${nf(CRESC[0].a)} para ${nf(CRESC[0].b)}, e os concluintes de ${nf(CRESC[2].a)} para ${nf(CRESC[2].b)}.`})}</div>
+  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 1º semestre',title:`De ${nf(CRESC[0].a)} para ${nf(CRESC[0].b)} inscritos e de ${nf(CRESC[2].a)} para ${nf(CRESC[2].b)} concluintes`,sub:'Cada barra vai do número do Piloto (azul) ao do 1º semestre de 2026 (laranja) · dentro da barra, o crescimento em %',body:chart('crescS1','h240'),
+    insight:`Os inscritos foram de ${nf(CRESC[0].a)} para ${nf(CRESC[0].b)}, e os concluintes de ${nf(CRESC[2].a)} para ${nf(CRESC[2].b)}. Como o Piloto teve só ${nf(CRESC[2].a)} concluintes, o crescimento em % fica alto por causa da base pequena.`})}</div>
   <div class="grid wide">${duasCard(c1,'duasS1')}</div>
   <div class="grid">
     ${card({name:'Ranking de escolas',title:`${s1Rank[0].escola} teve a maior ativação`,sub:'% de inscritos que iniciaram a trilha · magenta = pódio da premiação',body:chart('rankS1','h320'),
@@ -1038,18 +1048,18 @@ $('#p-tdm').innerHTML=wrap(`
       <section class="step" id="sec-R5" data-r="R5">${stepHead('R5','Os indicadores de permanência na escola dependem de dados da SEEDF e da nova versão do formulário.')}
         <div class="grid wide">${pendBox(['5.1','5.2','5.3'],{name:'Permanência na escola',title:'Os três indicadores ainda aguardam dados',sub:'Abandono e frequência dependem da SEEDF; a motivação para estudar entra na próxima versão do formulário'})}</div></section>
 
-      <section class="step" id="sec-R6" data-r="R6">${stepHead('R6',`${nf(ind('6.2').s2.valor)} estudantes concluíram a trilha e registraram uma ação de multiplicação. Metade dos estudantes levou o assunto para casa.`)}
+      <section class="step" id="sec-R6" data-r="R6">${stepHead('R6',`${nf(ind('6.2').s2.valor)} multiplicadores: estudantes que concluíram a trilha e registraram a Atividade Multiplicadora. Metade dos estudantes levou o assunto para casa.`)}
         <div class="grid">
           ${card({t:[['R6','6.1']],name:'Impacto social em casa',title:'Metade dos estudantes levou o que aprendeu para casa',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('multiplica','h160'),
             insight:`${pc(J.so_t1.familia.pct)} conversaram sobre dinheiro com a família e ${pc(J.so_t1.compartilhou.pct)} compartilharam o que aprenderam.`})}
-          ${card({t:[['R6','6.2'],['R6','6.3']],name:'Ações de multiplicação',title:`${nf(I63.s2.registros)} ações registradas, a maioria on-line`,sub:'Atividade Multiplicadora da plataforma · 2º semestre',chart:false,
-            body:`<div class="mtiles">${tile(nf(I62.s2.valor),'jovens multiplicadores',C.magD)}${tile(nf(I63.s2.registros),'ações registradas',C.navy)}</div>${chart('r6Formato','h160')}`+selo('pend','Meta de multiplicadores ainda não definida; pessoas alcançadas não são contadas em número.'),
-            insight:`${pc(FMT63[0].pct)} das ações foram on-line, ${pc(FMT63[1].pct)} presenciais e ${pc(FMT63[2].pct)} híbridas.`})}
+          ${card({t:[['R6','6.2'],['R6','6.3']],name:'Multiplicadores e registros',title:`${nf(I62.s2.valor)} multiplicadores e ${nf(I63.s2.registros)} registros da Atividade Multiplicadora, a maioria on-line`,sub:'Atividade Multiplicadora da plataforma · 2º semestre',chart:false,
+            body:`<div class="mtiles">${tile(nf(I62.s2.valor),'multiplicadores',C.magD)}${tile(nf(I63.s2.registros),'registros da Atividade Multiplicadora',C.navy)}</div><p class="motivo" style="margin:8px 0 4px">Cada estudante faz um registro da Atividade Multiplicadora. Dos ${nf(I63.s2.registros)} registros, ${nf(I62.s2.valor)} são de estudantes que concluíram a trilha: esses são os multiplicadores. Os outros ${nf(I63.s2.registros-I62.s2.valor)} registraram a atividade sem concluir a trilha.</p>${chart('r6Formato','h160')}`+selo('pend','Meta de multiplicadores ainda não definida; pessoas alcançadas não são contadas em número.'),
+            insight:`${pc(FMT63[0].pct)} dos registros descrevem ações on-line, ${pc(FMT63[1].pct)} presenciais e ${pc(FMT63[2].pct)} híbridas.`})}
         </div>
         <div class="grid wide">${card({t:[['R6','6.3']],name:'Como foram as ações',title:`${muTop(MU.tipo_acao).rotulo} foi o tipo de ação mais comum, na maioria com ${muTop(MU.quem_participou).rotulo.toLowerCase()}`,sub:'Respostas abertas da Atividade Multiplicadora, agrupadas por tema · 2º semestre · "outros" não aparece no gráfico; em "quem participou" cada estudante pode citar mais de um grupo',chart:false,
           body:`<div class="grid g3" style="margin:0">${miniBox('Tipo de ação',MU.tipo_acao,'r6Tipo','h220')}${miniBox('Quem participou',MU.quem_participou,'r6Quem','h220')}${miniBox('Duração',MU.duracao,'r6Dur','h220')}</div>`,
-          insight:`A maioria das ações foi on-line e com colegas de turma: ${pc(muTop(MU.formato).pct)} foram on-line e ${pc(muTop(MU.quem_participou).pct)} envolveram colegas de turma. Quanto ao tipo, ${pc(muTop(MU.tipo_acao).pct)} foram rodas de conversa. Entre quem informou a duração, o mais comum foi até 1 hora. Muitos estudantes deixaram essas perguntas em branco ou responderam de forma genérica, por isso a base é menor que os ${nf(MU.estudantes_com_registro)} registros.`})}</div>
-        <div class="grid wide">${card({t:[['R6','6.2']],name:'Multiplicadores por escola',title:`${esc(Object.entries(E.multiplicacao.por_escola).sort((a,b)=>b[1]-a[1])[0][0])} teve mais multiplicadores`,sub:`${nf(E.multiplicacao.estudantes_com_registro)} estudantes registraram a Atividade Multiplicadora (2º semestre)`,body:chart('multEscola','h240')})}</div></section>
+          insight:`A maioria dos registros descreve ações on-line e com colegas de turma: ${pc(muTop(MU.formato).pct)} foram on-line e ${pc(muTop(MU.quem_participou).pct)} envolveram colegas de turma. Quanto ao tipo, ${pc(muTop(MU.tipo_acao).pct)} foram rodas de conversa. Entre quem informou a duração, o mais comum foi até 1 hora. Muitos estudantes deixaram essas perguntas em branco ou responderam de forma genérica, por isso a base é menor que os ${nf(MU.estudantes_com_registro)} registros.`})}</div>
+        <div class="grid wide">${card({t:[['R6','6.2']],name:'Registros da Atividade Multiplicadora por escola',title:`${esc(Object.entries(E.multiplicacao.por_escola).sort((a,b)=>b[1]-a[1])[0][0])} teve mais registros da Atividade Multiplicadora`,sub:`${nf(E.multiplicacao.estudantes_com_registro)} registros, um por estudante, incluindo quem não concluiu a trilha (2º semestre)`,body:chart('multEscola','h240')})}</div></section>
 
       <section class="step" id="sec-R7" data-r="R7">
         <div class="step-h" style="--sc:${C.magD}"><span class="ri"><i data-lucide="sparkles"></i></span><h3>7 a 9 · resultados de impacto</h3>${stBadge('proximo_marco')}</div>
@@ -1154,7 +1164,7 @@ $('#rodape').innerHTML=`<p><b>Saldo+ · Dashboard Integrado 2026.</b> Indicadore
   <p><b>Glossário</b></p>
   <dl class="gloss">
     <div><dt>Ativação</dt><dd>estudantes que iniciaram a trilha ÷ inscritos.</dd></div>
-    <div><dt>Atividade Multiplicadora</dt><dd>atividade da plataforma em que o estudante registra uma ação para levar o que aprendeu a outras pessoas.</dd></div>
+    <div><dt>Atividade Multiplicadora</dt><dd>atividade da plataforma em que o estudante registra uma ação para levar o que aprendeu a outras pessoas. Cada estudante faz um registro. No 2º semestre foram ${nf(I63.s2.registros)} registros.</dd></div>
     <div><dt>Conclusão</dt><dd>concluintes ÷ inscritos.</dd></div>
     <div><dt>Concluintes</dt><dd>estudantes que chegaram ao fim da trilha.</dd></div>
     <div><dt>Engajamento espontâneo</dt><dd>% dos estudantes que iniciaram a trilha e jogaram fora do horário de aula (fim de semana, antes das 7h ou a partir das 19h).</dd></div>
@@ -1162,7 +1172,7 @@ $('#rodape').innerHTML=`<p><b>Saldo+ · Dashboard Integrado 2026.</b> Indicadore
     <div><dt>Inscritos</dt><dd>estudantes cadastrados nas turmas da Trilha Saldo+ na plataforma Ludos Pro.</dd></div>
     <div><dt>ITF · Índice de Transformação Financeira</dt><dd>de 0% a 100%, mostra o quanto os estudantes praticam os bons hábitos financeiros (0% = nunca, 100% = sempre): planejar os gastos, pensar no futuro antes de gastar, controlar os gastos, comparar preços e guardar dinheiro. Cálculo: (média dos hábitos, de 1 a 5, − 1) ÷ 4 × 100. Na aba 1º Semestre aparece o número publicado no relatório do semestre.</dd></div>
     <div><dt>Matriz de Indicadores</dt><dd>lista dos indicadores que medem cada resultado da Teoria da Mudança.</dd></div>
-    <div><dt>Multiplicador</dt><dd>estudante que concluiu a trilha e registrou a Atividade Multiplicadora.</dd></div>
+    <div><dt>Multiplicador</dt><dd>estudante que concluiu a trilha e registrou a Atividade Multiplicadora. No 2º semestre foram ${nf(I62.s2.valor)}; os outros ${nf(I63.s2.registros-I62.s2.valor)} registros são de quem não concluiu a trilha.</dd></div>
     <div><dt>Nota na plataforma</dt><dd>nota de 0% a 100% nas atividades da trilha, pela melhor tentativa. No 1º semestre é a nota de quem concluiu; no 2º, de todos que fizeram atividades, por isso não devem ser comparadas.</dd></div>
     <div><dt>ODS</dt><dd>Objetivos de Desenvolvimento Sustentável da ONU. Cada resultado mostra o ODS para o qual contribui.</dd></div>
     <div><dt>Pé-de-Meia</dt><dd>programa do governo federal de incentivo financeiro para estudantes do ensino médio público.</dd></div>
