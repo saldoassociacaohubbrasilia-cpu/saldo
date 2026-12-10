@@ -266,6 +266,11 @@ main{max-width:1320px;margin:0 auto;padding:0 32px 32px}
 footer.foot{max-width:1320px;margin:0 auto;padding:16px 32px 32px;font-size:11.5px;color:var(--muted);border-top:1px solid #DCE2EE;line-height:1.6}
 footer.foot b{color:var(--navy)}
 footer.foot ul{margin:6px 0 10px;padding-left:18px}
+footer.foot .gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 22px;margin:6px 0 14px}
+footer.foot .gloss dt{font-weight:700;color:var(--navy)}
+footer.foot .gloss dd{margin:0}
+@media (max-width:1100px){footer.foot .gloss{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:768px){footer.foot .gloss{grid-template-columns:1fr}}
 
 .tippy-box[data-theme~='saldo']{background:#fff;color:var(--navy);border:1px solid #DCE2EE;box-shadow:0 10px 26px rgba(0,35,100,.16);border-radius:10px;font-family:'Poppins',sans-serif;font-size:12px;line-height:1.5}
 .tippy-box[data-theme~='saldo'] .tippy-content{padding:9px 11px}
@@ -1146,16 +1151,29 @@ $('#p-vozes').addEventListener('click',ev=>{
 
 /* ---------- rodapé ---------- */
 $('#rodape').innerHTML=`<p><b>Saldo+ · Dashboard Integrado 2026.</b> Indicadores conforme a Matriz de Indicadores do Saldo+, alinhada à Teoria da Mudança.</p>
-  <p><b>Metodologia:</b></p><ul>
-  <li><b>Ativação</b> = estudantes que iniciaram a trilha (progresso maior que zero) ÷ inscritos.</li>
-  <li><b>Retenção</b> = concluintes ÷ estudantes que iniciaram a trilha. <b>Conclusão</b> = concluintes ÷ inscritos.</li>
-  <li><b>ITF = Índice de Transformação Financeira</b> (de 0% a 100%): mostra o quanto os estudantes praticam os bons hábitos financeiros (0% = nunca, 100% = sempre). Cálculo: (média dos itens de frequência comuns ao antes e ao depois − 1) ÷ 4 × 100, com as respostas do 1º e do 2º semestre juntas. Na aba 1º Semestre aparece o número publicado no relatório do semestre (média das dimensões conhecimento, comportamento e planejamento, de 1 a 5, convertida em %). Itens: planeja os gastos, pensa no futuro antes de gastar, controla os gastos, compara preços e guarda dinheiro. "Sabe organizar um orçamento" e "entende a importância de poupar" não entram no ITF, porque são perguntas de concordância.</li>
-  <li><b>Como comparamos antes e depois (T0 x T1):</b> T0 é o Formulário Inicial, respondido antes da trilha, e T1 é o Formulário Final, respondido depois. Juntamos as respostas do 1º e do 2º semestre: ${nf(J.n_t0)} estudantes responderam o T0 (${nf(J.n_t0_s1)} no 1º e ${nf(J.n_t0_s2)} no 2º semestre) e ${nf(J.n_t1)} responderam o T1 (${nf(J.n_t1_s1)} e ${nf(J.n_t1_s2)}). São todos que responderam cada formulário, não só quem respondeu os dois. Quando o card diz "mesmos estudantes", são os ${nf(PAR.n)} estudantes do 2º semestre que responderam o T0 e o T1.</li>
-  <li><b>Nota média:</b> no 1º semestre, é a nota dos estudantes que concluíram a trilha; no 2º, a de todos que fizeram atividades. As bases são diferentes e não devem ser comparadas diretamente.</li>
-  <li><b>Vozes dos Estudantes · ouvir para reformular:</b> Ao longo do 2º semestre, os estudantes deixaram mais de ${nf(Math.floor(CM.total/100)*100)} comentários nas Rodas de Apoio, na Mentoria, nos módulos da trilha e no Formulário Final. Contaram o que aprenderam, o que mudou na relação com o dinheiro, como foi a troca com os colegas e o que poderia ser diferente. Dessas respostas, selecionamos ${nf(CM.amostra.length)} comentários que mostram, nas palavras dos próprios estudantes, como o Saldo+ foi vivido na prática. A ideia é escutar a versão de quem participou e usar o que eles trouxeram para reformular o programa: o que manter, o que ajustar e o que incluir nos próximos ciclos. Os comentários aparecem sem nome e organizados por tema: aprendizado, mudança de hábito, Rodas de Apoio, plataforma e sugestões.</li>
-  <li><b>Cores:</b> cinza = antes da trilha e inscritos · ciano = depois da trilha e quem iniciou · laranja = quem concluiu · azul-marinho = Saldo+ · magenta = destaque.</li></ul>
-  <p><b>Fonte dos dados:</b> API Ludos Pro (extração de ${esc(meta.data_referencia)}) e formulários de avaliação do Saldo+ (export de enquetes da Ludos Pro). Piloto e 1º semestre: números validados pela equipe e publicados no relatório do 1º semestre. A Trilha Pocket não entra; a turma CVP aparece em bloco separado.</p>
-  <p><b>Atualizado em:</b> ${esc(meta.data_referencia)}.</p>`;
+  <p><b>Glossário</b></p>
+  <dl class="gloss">
+    <div><dt>Ativação</dt><dd>estudantes que iniciaram a trilha ÷ inscritos.</dd></div>
+    <div><dt>Atividade Multiplicadora</dt><dd>atividade da plataforma em que o estudante registra uma ação para levar o que aprendeu a outras pessoas.</dd></div>
+    <div><dt>Conclusão</dt><dd>concluintes ÷ inscritos.</dd></div>
+    <div><dt>Concluintes</dt><dd>estudantes que chegaram ao fim da trilha.</dd></div>
+    <div><dt>Engajamento espontâneo</dt><dd>% dos estudantes que iniciaram a trilha e jogaram fora do horário de aula (fim de semana, antes das 7h ou a partir das 19h).</dd></div>
+    <div><dt>Iniciaram a trilha</dt><dd>estudantes com algum progresso na trilha (maior que zero). Também chamados de engajados.</dd></div>
+    <div><dt>Inscritos</dt><dd>estudantes cadastrados nas turmas da Trilha Saldo+ na plataforma Ludos Pro.</dd></div>
+    <div><dt>ITF · Índice de Transformação Financeira</dt><dd>de 0% a 100%, mostra o quanto os estudantes praticam os bons hábitos financeiros (0% = nunca, 100% = sempre): planejar os gastos, pensar no futuro antes de gastar, controlar os gastos, comparar preços e guardar dinheiro. Cálculo: (média dos hábitos, de 1 a 5, − 1) ÷ 4 × 100. Na aba 1º Semestre aparece o número publicado no relatório do semestre.</dd></div>
+    <div><dt>Matriz de Indicadores</dt><dd>lista dos indicadores que medem cada resultado da Teoria da Mudança.</dd></div>
+    <div><dt>Multiplicador</dt><dd>estudante que concluiu a trilha e registrou a Atividade Multiplicadora.</dd></div>
+    <div><dt>Nota na plataforma</dt><dd>nota de 0% a 100% nas atividades da trilha, pela melhor tentativa. No 1º semestre é a nota de quem concluiu; no 2º, de todos que fizeram atividades, por isso não devem ser comparadas.</dd></div>
+    <div><dt>ODS</dt><dd>Objetivos de Desenvolvimento Sustentável da ONU. Cada resultado mostra o ODS para o qual contribui.</dd></div>
+    <div><dt>Pé-de-Meia</dt><dd>programa do governo federal de incentivo financeiro para estudantes do ensino médio público.</dd></div>
+    <div><dt>Retenção</dt><dd>concluintes ÷ estudantes que iniciaram a trilha.</dd></div>
+    <div><dt>Selos</dt><dd>"dado pendente" = o dado ainda não existe, e o motivo aparece no card; "número publicado" = número do relatório do 1º semestre; "próximo marco" = resultado de longo prazo, ainda sem medição.</dd></div>
+    <div><dt>T0 e T1</dt><dd>T0 = Formulário Inicial, respondido antes da trilha; T1 = Formulário Final, respondido depois.</dd></div>
+    <div><dt>Teoria da Mudança</dt><dd>caminho que liga o que o programa faz (escolas, turmas, trilha) aos resultados de curto e médio prazo (1 a 6) e ao impacto de longo prazo (7 a 9).</dd></div>
+  </dl>
+  <p><b>Como comparamos antes e depois (T0 x T1):</b> T0 é o Formulário Inicial, respondido antes da trilha, e T1 é o Formulário Final, respondido depois. Juntamos as respostas do 1º e do 2º semestre: ${nf(J.n_t0)} estudantes responderam o T0 (${nf(J.n_t0_s1)} no 1º e ${nf(J.n_t0_s2)} no 2º semestre) e ${nf(J.n_t1)} responderam o T1 (${nf(J.n_t1_s1)} e ${nf(J.n_t1_s2)}). São todos que responderam cada formulário, não só quem respondeu os dois. Quando o card diz "mesmos estudantes", são os ${nf(PAR.n)} estudantes do 2º semestre que responderam o T0 e o T1.</p>
+  <p><b>Vozes dos Estudantes · ouvir para reformular:</b> Ao longo do 2º semestre, os estudantes deixaram mais de ${nf(Math.floor(CM.total/100)*100)} comentários nas Rodas de Apoio, na Mentoria, nos módulos da trilha e no Formulário Final. Contaram o que aprenderam, o que mudou na relação com o dinheiro, como foi a troca com os colegas e o que poderia ser diferente. Dessas respostas, selecionamos ${nf(CM.amostra.length)} comentários que mostram, nas palavras dos próprios estudantes, como o Saldo+ foi vivido na prática. A ideia é escutar a versão de quem participou e usar o que eles trouxeram para reformular o programa: o que manter, o que ajustar e o que incluir nos próximos ciclos. Os comentários aparecem sem nome e organizados por tema: aprendizado, mudança de hábito, Rodas de Apoio, plataforma e sugestões.</p>
+  <p><b>Fonte dos dados:</b> API Ludos Pro (extração de ${esc(meta.data_referencia)}) e formulários de avaliação do Saldo+. Piloto e 1º semestre: números validados pela equipe e publicados no relatório do 1º semestre. <b>Atualizado em:</b> ${esc(meta.data_referencia)}.</p>`;
 
 /* ================= interações ================= */
 const rendered=new WeakSet();
