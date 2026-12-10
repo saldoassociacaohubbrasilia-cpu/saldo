@@ -590,19 +590,22 @@ const DIM1=PUB.itf_dimensoes;
 /* ITF por dimensão em barras, como no relatório da cerimônia: ITF geral em azul-marinho (número publicado 3,71 → 3,90) */
 const DIMB=[...DIM1.itens.map(x=>({l:x.dimensao,a:x.pre,b:x.pos})),{l:'ITF geral',a:Math.round((F.s1.itf.pre/25+1)*100)/100,b:Math.round((F.s1.itf.pos/25+1)*100)/100,g:true}];
 const n15=v=>nf(v,2);
-const CRESC=[['Inscritos','inscritos'],['Iniciaram a trilha','engajados'],['Concluíram','concluintes']].map(([l,k])=>({l,a:cic.piloto[k],b:c1[k]})).map(x=>Object.assign(x,{g:Math.round((x.b-x.a)/x.a*100)}));
-CH.crescS1=ch=>{const mx=Math.max(...CRESC.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
-  return {grid:{left:nar?118:170,right:nar?44:64,top:34,bottom:24},legend:{top:0,left:0,data:['Piloto','1º semestre 2026']},
-    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=CRESC[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Piloto: ${nf(x.a)}<br>1º semestre: ${nf(x.b)}<br>Crescimento: +${nf(x.b-x.a)} (+${nf(x.g)}%)`;}},
+const crescRows=fb=>[['Inscritos','inscritos'],['Iniciaram a trilha','engajados'],['Concluíram','concluintes']].map(([l,k])=>({l,a:cic.piloto[k],b:fb(k)})).map(x=>Object.assign(x,{g:Math.round((x.b-x.a)/x.a*100)}));
+const CRESC=crescRows(k=>c1[k]), CRESC26=crescRows(k=>c1[k]+c2[k]);
+function crescOpt(R,nomeB,ch){const mx=Math.max(...R.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
+  return {grid:{left:nar?118:170,right:nar?44:64,top:34,bottom:24},legend:{top:0,left:0,data:['Piloto',nomeB]},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=R[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Piloto: ${nf(x.a)}<br>${nomeB}: ${nf(x.b)}<br>Crescimento: +${nf(x.b-x.a)} (+${nf(x.g)}%)`;}},
     xAxis:{type:'value',max:Math.ceil(mx/200)*200,splitNumber:nar?2:5,axisLabel:{formatter:v=>nf(v),color:C.muted,fontSize:10.5}},
-    yAxis:{type:'category',data:CRESC.map(x=>x.l),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.navy,fontSize:nar?10.5:11.5,margin:nar?36:48,width:nar?72:undefined,overflow:nar?'break':undefined}},
-    series:[{type:'bar',stack:'c',data:CRESC.map(x=>x.a),itemStyle:{color:'transparent'},barWidth:20,silent:true},
-      {type:'bar',stack:'c',data:CRESC.map(x=>x.b-x.a),itemStyle:{color:C.ora},barWidth:20,
-        label:{show:!nar,position:'inside',color:'#fff',fontWeight:700,fontSize:11.5,formatter:p=>`+${nf(CRESC[p.dataIndex].g)}%`}},
-      {name:'Piloto',type:'scatter',symbolSize:14,itemStyle:{color:C.navy},data:CRESC.map((x,i)=>[x.a,i]),z:5,
+    yAxis:{type:'category',data:R.map(x=>x.l),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.navy,fontSize:nar?10.5:11.5,margin:nar?36:48,width:nar?72:undefined,overflow:nar?'break':undefined}},
+    series:[{type:'bar',stack:'c',data:R.map(x=>x.a),itemStyle:{color:'transparent'},barWidth:20,silent:true},
+      {type:'bar',stack:'c',data:R.map(x=>x.b-x.a),itemStyle:{color:C.ora},barWidth:20,
+        label:{show:!nar,position:'inside',color:'#fff',fontWeight:700,fontSize:11.5,formatter:p=>`+${nf(R[p.dataIndex].g)}%`}},
+      {name:'Piloto',type:'scatter',symbolSize:14,itemStyle:{color:C.navy},data:R.map((x,i)=>[x.a,i]),z:5,
         label:{show:true,position:'left',distance:8,color:C.navy,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}},
-      {name:'1º semestre 2026',type:'scatter',symbolSize:14,itemStyle:{color:C.oraD},data:CRESC.map((x,i)=>[x.b,i]),z:5,
-        label:{show:true,position:'right',distance:8,color:C.oraD,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}}]};};
+      {name:nomeB,type:'scatter',symbolSize:14,itemStyle:{color:C.oraD},data:R.map((x,i)=>[x.b,i]),z:5,
+        label:{show:true,position:'right',distance:8,color:C.oraD,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}}]};}
+CH.crescS1=ch=>crescOpt(CRESC,'1º semestre 2026',ch);
+CH.cresc26=ch=>crescOpt(CRESC26,'2026 (1º + 2º semestre)',ch);
 CH.itfDimS1=ch=>grouped(DIMB.map(x=>ch&&ch.getWidth()<560?({Conhecimento:'Conhec.',Comportamento:'Comport.',Planejamento:'Planej.'}[x.l]||x.l):x.l),[{name:'Antes da trilha',color:C.antes,lblColor:C.muted,data:DIMB.map(x=>L2P(x.a))},
   {name:'Depois da trilha',color:C.cyan,data:DIMB.map(x=>({value:L2P(x.b),itemStyle:{color:x.g?C.navy:C.cyan}}))}],
   {min:50,max:80,fmt:v=>pc(v,1),tip:ps=>{const x=DIMB[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Antes: ${pc(L2P(x.a),1)} (${n15(x.a)} na escala de 1 a 5)<br>Depois: ${pc(L2P(x.b),1)} (${n15(x.b)} na escala de 1 a 5)<br>N ${DIM1.n_pre} antes e ${DIM1.n_pos} depois`;}});
@@ -713,6 +716,8 @@ $('#p-visao').innerHTML=wrap(`
     ${card({name:'Meta x realizado',title:'Os três ciclos superaram a meta de inscritos',sub:'Inscritos em relação à meta de cada ciclo',body:chart('metaDonut','h240'),
       insight:`O Piloto chegou a ${pc(cic.piloto.atingimento_meta)} da meta, o 1º semestre a ${pc(c1.atingimento_meta)} e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}).`})}
   </div>
+  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`Os concluintes cresceram ${nf(CRESC26[2].g)}%, mais que os inscritos (+${nf(CRESC26[0].g)}%)`,sub:'Cada barra vai do número do Piloto (azul) à soma do 1º e do 2º semestre de 2026 (laranja) · dentro da barra, o crescimento em %',body:chart('cresc26','h240'),
+    insight:`Somando os dois semestres de 2026, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. A base cresceu e a conclusão cresceu ainda mais.`})}</div>
   <div class="grid wide">
     ${card({t:[['R3','3.2'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:'Cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'multiplicadores: levaram o aprendizado para casa']]),
       insight:`De ${pc(Math.min(...HABV))} a ${pc(Math.max(...HABV))} dizem ter mudado cada um dos quatro hábitos. ${pc(J.so_t1.compartilhou.pct)} compartilharam o que aprenderam e ${pc(J.so_t1.familia.pct)} conversaram sobre dinheiro com a família.`})}
