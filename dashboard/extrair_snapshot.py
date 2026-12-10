@@ -480,7 +480,13 @@ def indicadores_form(R):
 form_s2 = indicadores_form(resp_s2)
 form_s1 = indicadores_form(resp_s1)
 
-# indicadores aproximados pela plataforma (1.1 e 2.1)
+# ITF do 1º semestre: usa o número publicado no relatório do semestre (média das 3 dimensões, 1 a 5)
+_itf1 = S1_PUBLICADO_FORM["itf_3_dimensoes_1a5"]
+_pre1, _pos1 = round((_itf1["T0"] - 1) / 4 * 100, 1), round((_itf1["T1"] - 1) / 4 * 100, 1)
+form_s1["itf"] = {"pre": _pre1, "pos": _pos1, "n_pre": _itf1["n_T0"], "n_pos": _itf1["n_T1"],
+                  "variacao": round(_pos1 - _pre1, 1), "fonte": "relatório publicado do 1º semestre"}
+
+# notas da plataforma nos módulos ligados a 1.1 e 2.1 (o indicador fica pendente até o teste de conhecimento)
 MODS_BASICOS = ["Dinheiro, e agora?", "Grana com propósito: decisões inteligentes", "Grana na mão: controle e organização"]
 MODS_INVEST = ["Dinheiro que cresce"]
 
@@ -578,6 +584,14 @@ acumulado = {
 APROX = "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários."
 
 
+MOTIVO_TESTE = "O teste de conhecimento (C1 a C8) ainda não foi aplicado. O gráfico mostra a nota nos módulos da plataforma, que não substitui o teste."
+
+
+def sem_valor(d):
+    """Guarda a nota média dos módulos, sem o % de alunos com nota ≥ 70 (não é o teste de conhecimento)."""
+    return {k: v for k, v in d.items() if k != "valor"}
+
+
 def ind(nome, s1=None, s2=None, status="medido", aproximado=False, motivo=None, unidade="%", tipo="pre_pos", nota=None):
     return {"nome": nome, "s1": s1, "s2": s2, "status": status, "aproximado": aproximado,
             "motivo": motivo, "unidade": unidade, "tipo": tipo, "nota": nota}
@@ -586,9 +600,8 @@ def ind(nome, s1=None, s2=None, status="medido", aproximado=False, motivo=None, 
 matriz = {
     "R1": {"titulo": "Aumento na conscientização sobre poupança, planejamento financeiro e finanças pessoais básicas",
            "ods": "4.4", "nivel": "estrategico", "aba": "impacto", "indicadores": {
-        "1.1": ind("% de alunos com nível adequado de conhecimento", None, pct_nota_70(MODS_BASICOS), "parcial", True,
-                   APROX + " Usada a nota (≥70) nos módulos de poupança, orçamento e planejamento da plataforma, só no pós.",
-                   tipo="pos"),
+        "1.1": ind("% de alunos com nível adequado de conhecimento", None, sem_valor(pct_nota_70(MODS_BASICOS)), "pendente",
+                   motivo=MOTIVO_TESTE, tipo="pos"),
         # 1.2: a autoavaliação em orçamento e poupar já é o 1.3; sem teste de conhecimento, o 1.2 fica pendente
         "1.2": ind("Variação na nota média de conhecimento financeiro", status="pendente",
                    motivo="O teste de conhecimento (C1 a C8) ainda não foi aplicado.", unidade="pts"),
@@ -597,8 +610,8 @@ matriz = {
     }},
     "R2": {"titulo": "Maior interesse e compreensão sobre temas como juros compostos e diversificação de risco",
            "ods": "4.4", "nivel": "estrategico", "aba": "impacto", "indicadores": {
-        "2.1": ind("% de acerto em juros compostos, inflação, risco x retorno e diversificação", None, pct_nota_70(MODS_INVEST),
-                   "parcial", True, APROX + " Usada a nota (≥70) no módulo \"Dinheiro que cresce\", só no pós.", tipo="pos"),
+        "2.1": ind("% de acerto em juros compostos, inflação, risco x retorno e diversificação", None, sem_valor(pct_nota_70(MODS_INVEST)),
+                   "pendente", motivo=MOTIVO_TESTE, tipo="pos"),
         "2.2": ind("Nível de interesse declarado por temas financeiros", status="pendente",
                    motivo="Pergunta A7 ainda não aplicada (entra no T1 v3)."),
         "2.3": ind("Engajamento espontâneo na plataforma", None, espontaneo_s2, "medido",
@@ -612,7 +625,7 @@ matriz = {
         "3.2": ind("% de alunos que planejam antes de comprar", form_s1["compara"], form_s2["compara"],
                    nota="% que compara preços 'frequentemente' ou 'sempre'"),
         "3.3": ind("Índice de comportamento financeiro (ITF, 0 a 100)", form_s1["itf"], form_s2["itf"], unidade="0–100",
-                   nota="(média dos 5 itens de frequência comuns − 1) ÷ 4 × 100: planeja, pensa no futuro, controla, compara preços, guarda"),
+                   nota="1º semestre: ITF publicado no relatório do semestre (média das dimensões conhecimento, comportamento e planejamento, de 1 a 5, convertida em %). 2º semestre: (média dos 5 itens de frequência comuns − 1) ÷ 4 × 100: planeja, pensa no futuro, controla, compara preços, guarda"),
     }},
     "R4": {"titulo": "Aplicação dos conceitos na vida diária e uso de ferramentas financeiras próprias",
            "ods": "8.1", "nivel": "estrategico", "aba": "impacto", "indicadores": {
@@ -1357,7 +1370,7 @@ dados = {
     "meta": {
         "data_referencia": DATA_EXTRACAO.strftime("%d/%m/%Y"),
         "gerado_em": dt.datetime.now().strftime("%d/%m/%Y %H:%M"),
-        "fonte": f"Planilha de Checagem e Controle Operacional + API Ludos Pro (extração de {DATA_EXTRACAO:%d/%m/%Y})",
+        "fonte": f"API Ludos Pro (extração de {DATA_EXTRACAO:%d/%m/%Y}) + formulários de avaliação do Saldo+",
         "curso": "Trilha Saldo+ (CourseId 41)",
         "regras": {
             "estudante_2s": "turma vinculada ao curso 41, com professor responsável (managerId), fora da conta de teste e dos grupos excluídos; sem filtro de status (todos bloqueados no encerramento em 30/11/2026)",
@@ -1365,7 +1378,7 @@ dados = {
             "ativacao": "engajados ÷ inscritos", "retencao": "concluintes ÷ engajados",
             "nota": "média da melhor tentativa concluída de cada atividade, por módulo; nota do estudante = média dos módulos",
             "ranking_2s": "(ativação + concluintes÷inscritos + nota média) ÷ 3",
-            "itf": "(média dos 5 itens de frequência comuns ao pré e ao pós − 1) ÷ 4 × 100",
+            "itf": "1º semestre: ITF publicado no relatório (média das 3 dimensões, de 1 a 5, convertida em %); 2º semestre: (média dos 5 itens de frequência comuns ao pré e ao pós − 1) ÷ 4 × 100",
             "formularios": "pré = Formulário Inicial/T0; pós = Formulário Final/T1 em base única (digital + impresso)",
         },
     },

@@ -2,7 +2,7 @@
  "meta": {
   "data_referencia": "09/12/2026",
   "gerado_em": "09/12/2026 18:48",
-  "fonte": "Planilha de Checagem e Controle Operacional + API Ludos Pro (extração de 09/12/2026)",
+  "fonte": "API Ludos Pro (extração de 09/12/2026) + formulários de avaliação do Saldo+",
   "curso": "Trilha Saldo+ (CourseId 41)",
   "regras": {
    "estudante_2s": "turma vinculada ao curso 41, com professor responsável (managerId), fora da conta de teste e dos grupos excluídos; sem filtro de status (todos bloqueados no encerramento em 30/11/2026)",
@@ -12,7 +12,7 @@
    "retencao": "concluintes ÷ engajados",
    "nota": "média da melhor tentativa concluída de cada atividade, por módulo; nota do estudante = média dos módulos",
    "ranking_2s": "(ativação + concluintes÷inscritos + nota média) ÷ 3",
-   "itf": "(média dos 5 itens de frequência comuns ao pré e ao pós − 1) ÷ 4 × 100",
+   "itf": "1º semestre: ITF publicado no relatório (média das 3 dimensões, de 1 a 5, convertida em %); 2º semestre: (média dos 5 itens de frequência comuns ao pré e ao pós − 1) ÷ 4 × 100",
    "formularios": "pré = Formulário Inicial/T0; pós = Formulário Final/T1 em base única (digital + impresso)"
   }
  },
@@ -1477,11 +1477,12 @@
    "n_pre": 144,
    "n_pos": 136,
    "itf": {
-    "pre": 65.8,
-    "pos": 71.2,
-    "n_pre": 144,
-    "n_pos": 136,
-    "variacao": 5.4
+    "pre": 67.8,
+    "pos": 72.5,
+    "n_pre": 142,
+    "n_pos": 137,
+    "variacao": 4.7,
+    "fonte": "relatório publicado do 1º semestre"
    },
    "conscientizacao": {
     "pre": 3.78,
@@ -1764,7 +1765,6 @@
      "nome": "% de alunos com nível adequado de conhecimento em finanças pessoais básicas",
      "s1": null,
      "s2": {
-      "valor": 100.0,
       "n": 314,
       "modulos": [
        "Dinheiro, e agora?",
@@ -1773,9 +1773,9 @@
       ],
       "nota_media": 96.4
      },
-     "status": "parcial",
-     "aproximado": true,
-     "motivo": "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários. Usada a nota (≥70) nos módulos de poupança, orçamento e planejamento da plataforma, só no pós.",
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "O teste de conhecimento (C1 a C8) ainda não foi aplicado. O gráfico mostra a nota nos módulos da plataforma, que não substitui o teste.",
      "unidade": "%",
      "tipo": "pos",
      "nota": null,
@@ -1834,16 +1834,15 @@
      "nome": "% de acerto em questões sobre juros compostos, inflação e diversificação de risco",
      "s1": null,
      "s2": {
-      "valor": 100.0,
       "n": 160,
       "modulos": [
        "Dinheiro que cresce"
       ],
       "nota_media": 93.8
      },
-     "status": "parcial",
-     "aproximado": true,
-     "motivo": "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários. Usada a nota (≥70) no módulo \"Dinheiro que cresce\", só no pós.",
+     "status": "pendente",
+     "aproximado": false,
+     "motivo": "O teste de conhecimento (C1 a C8) ainda não foi aplicado. O gráfico mostra a nota nos módulos da plataforma, que não substitui o teste.",
      "unidade": "%",
      "tipo": "pos",
      "nota": null,
@@ -1943,11 +1942,12 @@
     "3.3": {
      "nome": "Índice de comportamento financeiro",
      "s1": {
-      "pre": 65.8,
-      "pos": 71.2,
-      "n_pre": 144,
-      "n_pos": 136,
-      "variacao": 5.4
+      "pre": 67.8,
+      "pos": 72.5,
+      "n_pre": 142,
+      "n_pos": 137,
+      "variacao": 4.7,
+      "fonte": "relatório publicado do 1º semestre"
      },
      "s2": {
       "pre": 65.5,
@@ -1961,7 +1961,7 @@
      "motivo": null,
      "unidade": "0–100",
      "tipo": "pre_pos",
-     "nota": "(média dos 5 itens de frequência comuns − 1) ÷ 4 × 100: planeja, pensa no futuro, controla, compara preços, guarda",
+     "nota": "1º semestre: ITF publicado no relatório do semestre (média das dimensões conhecimento, comportamento e planejamento, de 1 a 5, convertida em %). 2º semestre: (média dos 5 itens de frequência comuns − 1) ÷ 4 × 100: planeja, pensa no futuro, controla, compara preços, guarda",
      "como_medir": "Índice composto (0 a 100) com perguntas de comportamento baseadas na metodologia da OCDE/INFE de letramento financeiro (controle de gastos, poupança, consumo consciente).",
      "como_medimos": "ITF: (média dos 5 itens de frequência comuns aos dois formulários − 1) ÷ 4 × 100. Inspirado na OCDE/INFE, ainda não é o índice completo."
     }
