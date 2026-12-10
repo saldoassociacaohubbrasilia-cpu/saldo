@@ -285,6 +285,7 @@ footer.foot ul{margin:6px 0 10px;padding-left:18px}
   main,.topo-inner,footer.foot{padding-left:16px;padding-right:16px}
   .cabecalho h1{font-size:30px}
 }
+abbr[title]{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
 </style>
 </head>
 <body>
@@ -629,7 +630,7 @@ const DESTAQUES=[
    tip:'Faixa "acima de R$ 300", antes e depois da trilha.'},
   {n:pc(USA_SIM),f:'dizem usar melhor o dinheiro que recebem',s:`Formulário Final · ${nf(AD.n)} estudantes · 2º semestre`,c:C.cyan,t:C.cyanD,
    tip:'"Sim, muito melhor" ou "sim, um pouco melhor".'},
-  {n:`${pc(PAR.itf.pre)} → ${pc(PAR.itf.pos)}`,f:'subiu a prática dos bons hábitos financeiros (ITF)',s:`${pc(ITFI.melhorou)} dos alunos melhoraram o índice · 2º semestre`,c:C.navy,t:C.navy,
+  {n:`${pc(PAR.itf.pre)} → ${pc(PAR.itf.pos)}`,f:'subiu a prática dos bons hábitos financeiros (ITF, Índice de Transformação Financeira)',s:`${pc(ITFI.melhorou)} dos alunos melhoraram o índice · 2º semestre`,c:C.navy,t:C.navy,
    tip:`ITF: 0% = nunca praticam os bons hábitos, 100% = sempre. 1º semestre: ${pc(F.s1.itf.pre)} → ${pc(F.s1.itf.pos)}.`},
   {n:pc(F.s2.familia.pct),f:'conversaram sobre dinheiro com a família',s:`2º semestre · no 1º semestre eram ${pc(F.s1.familia.pct)}`,c:C.mag,t:C.magD,
    tip:'O aprendizado chega em casa: sinal de que os alunos atuam como multiplicadores (resultado 6).'}];
@@ -697,7 +698,7 @@ $('#p-s1').innerHTML=wrap(`
   <div class="grid">
     ${card({name:'Funil de engajamento',title:`${nf(c1.inscritos)} inscritos, ${nf(c1.engajados)} iniciaram e ${nf(c1.concluintes)} concluíram`,sub:'Inscritos, estudantes que iniciaram a trilha e concluintes · entre parênteses, a % sobre os inscritos',body:chart('funilS1','h360'),
       insight:`De cada 100 inscritos, cerca de ${nf(c1.ativacao)} começaram a trilha e ${nf(c1.concluintes_sobre_inscritos)} chegaram ao fim.`})}
-    ${card({t:[['R1'],['R3','3.3']],name:'ITF por dimensão',title:`As três dimensões subiram; ${DIM1.itens[0].dimensao.toLowerCase()} chegou a ${pc(L2P(DIM1.itens[0].pos))}`,sub:`Conhecimento, comportamento e planejamento em % (0% = mínimo, 100% = máximo) · antes (N ${DIM1.n_pre}) e depois (N ${DIM1.n_pos}) da trilha`,body:chart('radarS1','h360')+selo('pub','Médias por dimensão publicadas no dashboard e no relatório do 1º semestre (escala de 1 a 5, convertida em %).'),
+    ${card({t:[['R1'],['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por dimensão',title:`As três dimensões subiram; ${DIM1.itens[0].dimensao.toLowerCase()} chegou a ${pc(L2P(DIM1.itens[0].pos))}`,sub:`Conhecimento, comportamento e planejamento em % (0% = mínimo, 100% = máximo) · antes (N ${DIM1.n_pre}) e depois (N ${DIM1.n_pos}) da trilha`,body:chart('radarS1','h360')+selo('pub','Médias por dimensão publicadas no dashboard e no relatório do 1º semestre (escala de 1 a 5, convertida em %).'),
       insight:`Todas as dimensões avançaram. Planejamento (${pc(L2P(DIM1.itens[2].pos))}) segue como a que tem mais espaço para crescer.`})}
   </div>
   <div class="grid wide">${duasCard(c1,'duasS1')}</div>
@@ -752,7 +753,7 @@ $('#p-s2').innerHTML=wrap(`
   <div class="grid">
     ${card({name:'Funil de engajamento',title:`${nf(t2.inscritos)} inscritos, ${nf(t2.engajados)} iniciaram e ${nf(t2.concluintes)} concluíram`,sub:'Inscritos, estudantes que iniciaram a trilha e concluintes · entre parênteses, a % sobre os inscritos',body:chart('funilS2','h360'),
       insight:`De cada 100 inscritos, cerca de ${nf(t2.ativacao)} começaram a trilha e ${nf(t2.concluintes_sobre_inscritos)} chegaram ao fim.`})}
-    ${card({t:[['R3','3.3']],name:'ITF por hábito',title:`${RAD_UP[0].item} foi o hábito que mais cresceu`,sub:`Os 5 hábitos do ITF em % (0% = nunca, 100% = sempre) · mesmos ${nf(PAR.n)} estudantes antes e depois da trilha`,body:chart('radarS2','h360'),
+    ${card({t:[['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por hábito',title:`${RAD_UP[0].item} foi o hábito que mais cresceu`,sub:`Os 5 hábitos do ITF em % (0% = nunca, 100% = sempre) · mesmos ${nf(PAR.n)} estudantes antes e depois da trilha`,body:chart('radarS2','h360'),
       insight:`No 2º semestre o formulário não separa as dimensões conhecimento, comportamento e planejamento, por isso o gráfico mostra cada hábito do ITF. ${RAD_UP.length} dos ${PI_ITF.length} hábitos avançaram.`})}
   </div>
   <div class="grid wide">${duasCard(Object.assign({},c2,t2),'duasS2')}</div>
@@ -778,7 +779,7 @@ $('#p-s2').innerHTML=wrap(`
       insight:'Mais de 3 em cada 4 dizem ter mudado hábitos depois da trilha. A concordância com "se sentir mais preparado" é menor: o aluno percebe que mudou, mas ainda não se sente seguro.'})}
   </div>
   <div class="grid">
-    ${card({t:[['R3','3.3']],name:'Antes x depois: os mesmos alunos',title:`${F2UP[0].item} e ${F2UP[1].item.toLowerCase()} foram os hábitos que mais avançaram`,sub:`Hábitos do ITF: % que faz "frequentemente" ou "sempre" · Conhecimento e atitude: % que concorda ou concorda totalmente · mesmos ${nf(PAR.n)} estudantes no Inicial e no Final`,body:`<div class="mini"><h4>Hábitos do ITF</h4>${chart('f2ParItf','h280')}</div><div class="mini" style="margin-top:14px"><h4>Conhecimento e atitude (fora do ITF)</h4>${chart('f2ParFora','h160')}</div>`,insight:`<b>Hábitos do ITF:</b> ${F2UP.length} dos ${PI_ITF.length} ficaram mais frequentes. ${F2DOWN.length?'Recuaram: '+F2DOWN.map(x=>x.item.toLowerCase()).join(' e ')+'.':''}<br><b>Conhecimento e atitude (fora do ITF):</b> ${PI_FORA.map(x=>mudouTxt(x.item,x.pct_alto_pre,x.pct_alto_pos)).join('; ')}.`})}
+    ${card({t:[['R3','3.3']],name:'Antes x depois: os mesmos alunos',title:`${F2UP[0].item} e ${F2UP[1].item.toLowerCase()} foram os hábitos que mais avançaram`,sub:`Hábitos do ITF (Índice de Transformação Financeira): % que faz "frequentemente" ou "sempre" · Conhecimento e atitude: % que concorda ou concorda totalmente · mesmos ${nf(PAR.n)} estudantes no Inicial e no Final`,body:`<div class="mini"><h4>Hábitos do ITF</h4>${chart('f2ParItf','h280')}</div><div class="mini" style="margin-top:14px"><h4>Conhecimento e atitude (fora do ITF)</h4>${chart('f2ParFora','h160')}</div>`,insight:`<b>Hábitos do ITF:</b> ${F2UP.length} dos ${PI_ITF.length} ficaram mais frequentes. ${F2DOWN.length?'Recuaram: '+F2DOWN.map(x=>x.item.toLowerCase()).join(' e ')+'.':''}<br><b>Conhecimento e atitude (fora do ITF):</b> ${PI_FORA.map(x=>mudouTxt(x.item,x.pct_alto_pre,x.pct_alto_pos)).join('; ')}.`})}
     ${card({t:[['R4']],name:'O que mudou, nas palavras deles',title:`"${esc(DM[0].rotulo)}" é a mudança mais citada`,sub:`Resposta aberta do Formulário Final agrupada por tema · % das ${nf(AD.descreve_mudanca.n_validas)} respostas com conteúdo (sem "outros")`,body:chart('f2Desc','h360')})}
   </div>
   <sl-details summary="Ver mais: semanas de uso, módulos por turma e a turma CVP">
@@ -890,8 +891,8 @@ NUM=0;
 $('#p-tdm').innerHTML=wrap(`
   
   <div class="kpis">
-    ${kpi({label:'ITF · 1º semestre',html:`${cu(F.s1.itf.pre)}%<span class="ar">→</span>${cu(F.s1.itf.pos)}%`,color:C.navy2,sub:'prática dos bons hábitos, antes e depois',tip:`O ITF mostra o quanto os alunos praticam os bons hábitos financeiros: 0% = nunca praticam, 100% = sempre praticam.<br>${pc(F.s1.itf.pre,1)} → ${pc(F.s1.itf.pos,1)} (N ${F.s1.itf.n_pre} / ${F.s1.itf.n_pos}, grupos não pareados).<br>No relatório do 1º semestre, o mesmo resultado aparece na escala de 1 a 5.`})}
-    ${kpi({label:'ITF · 2º semestre',html:`${cu(PAR.itf.pre)}%<span class="ar">→</span>${cu(PAR.itf.pos)}%`,color:C.cyan,sub:`mesmos ${PAR.n} estudantes`,tip:`O ITF mostra o quanto os alunos praticam os bons hábitos financeiros: 0% = nunca praticam, 100% = sempre praticam.<br>${pc(PAR.itf.pre,1)} → ${pc(PAR.itf.pos,1)}`})}
+    ${kpi({label:'ITF · 1º semestre',html:`${cu(F.s1.itf.pre)}%<span class="ar">→</span>${cu(F.s1.itf.pos)}%`,color:C.navy2,sub:'Índice de Transformação Financeira: prática dos bons hábitos, antes e depois',tip:`O ITF mostra o quanto os alunos praticam os bons hábitos financeiros: 0% = nunca praticam, 100% = sempre praticam.<br>${pc(F.s1.itf.pre,1)} → ${pc(F.s1.itf.pos,1)} (N ${F.s1.itf.n_pre} / ${F.s1.itf.n_pos}, grupos não pareados).<br>No relatório do 1º semestre, o mesmo resultado aparece na escala de 1 a 5.`})}
+    ${kpi({label:'ITF · 2º semestre',html:`${cu(PAR.itf.pre)}%<span class="ar">→</span>${cu(PAR.itf.pos)}%`,color:C.cyan,sub:`Índice de Transformação Financeira · mesmos ${PAR.n} estudantes`,tip:`O ITF mostra o quanto os alunos praticam os bons hábitos financeiros: 0% = nunca praticam, 100% = sempre praticam.<br>${pc(PAR.itf.pre,1)} → ${pc(PAR.itf.pos,1)}`})}
     ${kpi({label:'Melhoraram o ITF',val:IM.melhorou,suf:'%',color:C.mag,sub:`dos ${IM.n} estudantes do 2º semestre`,tip:`Melhorou: ${pc(IM.melhorou,1)} · ficou igual: ${pc(IM.igual,1)} · piorou: ${pc(IM.piorou,1)}`})}
     ${kpi({label:'Guardam dinheiro todo mês',html:`${cu(g41.pre)}%<span class="ar">→</span>${cu(g41.pos)}%`,color:C.ora,sub:`mesmos ${g41.n_pos} estudantes (2º sem)`,tip:`1º semestre: ${pc(F.s1.guarda_algum_valor.pre,1)} → ${pc(F.s1.guarda_algum_valor.pos,1)} (não pareado)`})}
   </div>
@@ -918,7 +919,7 @@ $('#p-tdm').innerHTML=wrap(`
             body:sbar('Evolução do ITF de cada estudante',[{rot:'Melhorou',pct:IM.melhorou,cor:'#007F79',txt:'#fff'},{rot:'Ficou igual',pct:IM.igual,cor:C.antes},{rot:'Piorou',pct:IM.piorou,cor:'#5F6A86',txt:'#fff'}],IM.n)+leg([['#007F79','melhorou'],[C.antes,'ficou igual'],['#5F6A86','piorou']]),
             insight:`${pc(IM.melhorou)} melhoraram o índice depois da trilha. Para parte dos estudantes, responder de novo trouxe um olhar mais crítico sobre os próprios hábitos.`})}
         </div>
-        <div class="grid wide">${card({t:[['R3','3.3']],name:'Hábitos financeiros antes e depois',title:`"${LKG[0].item}" foi o hábito que mais avançou`,sub:`Hábitos do ITF: frequência (nunca a sempre) · conhecimento e atitude: concordância (discordo totalmente a concordo totalmente) · antes e depois da trilha · mesmos ${PAR.n} estudantes do 2º semestre`,
+        <div class="grid wide">${card({t:[['R3','3.3']],name:'Hábitos financeiros antes e depois',title:`"${LKG[0].item}" foi o hábito que mais avançou`,sub:`Hábitos do ITF (Índice de Transformação Financeira): frequência (nunca a sempre) · conhecimento e atitude: concordância (discordo totalmente a concordo totalmente) · antes e depois da trilha · mesmos ${PAR.n} estudantes do 2º semestre`,
           body:`<div class="mini"><h4>Hábitos do ITF</h4>${chart('likS2','h460')}</div><div class="mini" style="margin-top:14px"><h4>Conhecimento e atitude (fora do ITF)</h4>${chart('likS2f','h240')}</div>`,
           insight:`<b>Hábitos do ITF:</b> as respostas "frequentemente" e "sempre" cresceram em ${LKG.filter(x=>x.g>0.5).length} dos ${LKG.length} hábitos. ${LKG.filter(x=>x.g<-0.5).length?'Recuaram: '+LKG.filter(x=>x.g<-0.5).map(x=>x.item.toLowerCase()).join(' e ')+'.':''}<br><b>Conhecimento e atitude (fora do ITF),</b> em "concordo" e "concordo totalmente": ${LKF.map(x=>mudouTxt(x.item,x.a,x.b)).join('; ')}.`})}</div>
         <div class="grid wide">${card({t:[['R3','3.2']],name:'Mudanças de comportamento',title:'Cerca de 8 em cada 10 dizem ter mudado hábitos depois da trilha',sub:'% que respondeu "sim" no formulário final · 1º e 2º semestre',body:chart('habitos','h280')})}</div>
@@ -1067,7 +1068,7 @@ $('#rodape').innerHTML=`<p><b>Saldo+ · Dashboard Integrado 2026.</b> Indicadore
   <p><b>Metodologia:</b></p><ul>
   <li><b>Ativação</b> = estudantes que iniciaram a trilha (progresso maior que zero) ÷ inscritos.</li>
   <li><b>Retenção</b> = concluintes ÷ estudantes que iniciaram a trilha. <b>Conclusão</b> = concluintes ÷ inscritos.</li>
-  <li><b>ITF (Índice de Transformação Financeira, de 0% a 100%)</b>: mostra o quanto os alunos praticam os bons hábitos financeiros (0% = nunca, 100% = sempre). Cálculo: (média dos itens de frequência comuns ao antes e ao depois − 1) ÷ 4 × 100. Itens: planeja os gastos, pensa no futuro antes de gastar, controla os gastos, compara preços e guarda dinheiro. "Sabe organizar um orçamento" e "entende a importância de poupar" não entram no ITF, porque são perguntas de concordância.</li>
+  <li><b>ITF = Índice de Transformação Financeira</b> (de 0% a 100%): mostra o quanto os alunos praticam os bons hábitos financeiros (0% = nunca, 100% = sempre). Cálculo: (média dos itens de frequência comuns ao antes e ao depois − 1) ÷ 4 × 100. Itens: planeja os gastos, pensa no futuro antes de gastar, controla os gastos, compara preços e guarda dinheiro. "Sabe organizar um orçamento" e "entende a importância de poupar" não entram no ITF, porque são perguntas de concordância.</li>
   <li><b>Antes x depois:</b> no 2º semestre, os mesmos estudantes nos dois formulários (pareados). No 1º semestre, grupos não pareados.</li>
   <li><b>Nota média:</b> no 1º semestre, é a nota dos estudantes que concluíram a trilha; no 2º, a de todos que fizeram atividades. As bases são diferentes e não devem ser comparadas diretamente.</li>
   <li><b>Cores:</b> cinza = antes da trilha e inscritos · ciano = depois da trilha e quem iniciou · laranja = quem concluiu · azul-marinho = Saldo+ · magenta = destaque.</li></ul>
@@ -1119,6 +1120,10 @@ function addNav(id){
 }
 ['visao','s1','s2','vozes'].forEach(addNav);
 
+/* ITF: mostra o significado da sigla ao passar o mouse em qualquer texto */
+(function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/\bITF\b/.test(n.nodeValue)&&!n.parentElement.closest('script,style,abbr,.echart,title')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const L=[];while(w.nextNode())L.push(w.currentNode);
+  L.forEach(n=>{const f=document.createDocumentFragment();n.nodeValue.split(/(\bITF\b)/).forEach(t=>{if(t==='ITF'){const a=document.createElement('abbr');a.title='Índice de Transformação Financeira';a.textContent='ITF';f.appendChild(a);}else if(t)f.appendChild(document.createTextNode(t));});n.parentNode.replaceChild(f,n);});})();
 if(window.lucide) lucide.createIcons();
 if(window.tippy) tippy('[data-tippy-content]',{allowHTML:true,theme:'saldo',maxWidth:340,appendTo:()=>document.body});
 function onShow(name){const p=$('#p-'+name);if(!p)return;sweep(p);setTimeout(()=>countIn(p),60);if(name==='tdm')setTimeout(()=>{initScrolly();scroller&&scroller.resize();},120);}
