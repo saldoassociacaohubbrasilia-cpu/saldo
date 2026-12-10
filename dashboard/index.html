@@ -921,9 +921,9 @@ const top2=a=>sum(a.slice(3));
 /* hábitos do ITF, T0 x T1 (1º e 2º semestre juntos): índice de cada hábito, ganho em "frequentemente/sempre" e "nunca/raramente" */
 const HCURTO={planeja:'Planeja os gastos',futuro:'Pensa no futuro antes de gastar',controla:'Controla os gastos',compara:'Compara preços',guarda:'Guarda dinheiro'};
 const HJ=J.frequencia.filter(x=>x.itf).map(x=>({k:x.chave,l:HCURTO[x.chave]||x.item,a:L2P(x.media_t0),b:L2P(x.media_t1),ta:top2(x.t0.pct),tb:top2(x.t1.pct),
-  ra:sum(x.t0.pct.slice(0,2)),rb:sum(x.t1.pct.slice(0,2)),n0:x.t0.n,n1:x.t1.n}));
+  n0:x.t0.n,n1:x.t1.n}));
 const HJN=h=>`${nf(h.n0)} respostas antes (T0) e ${nf(h.n1)} depois (T1)`;
-const HJM=HJ.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a)), HJG=HJ.slice().sort((x,y)=>(y.tb-y.ta)-(x.tb-x.ta)), HJR=HJ.slice().sort((x,y)=>(y.ra-y.rb)-(x.ra-x.rb));
+const HJM=HJ.slice().sort((x,y)=>(y.b-y.a)-(x.b-x.a)), HJG=HJ.slice().sort((x,y)=>(y.tb-y.ta)-(x.tb-x.ta));
 const HSUB=HJ.filter(h=>h.b-h.a>=1), HEST=HJ.filter(h=>Math.abs(h.b-h.a)<1);
 const pts=v=>`${v>=0?'+':'−'}${nf(Math.abs(v),1)}`;
 CH.itfHab=()=>ppBars(HJM.map(h=>({l:h.l,pre:h.a,pos:h.b,n:HJN(h)})),{labelW:170});
@@ -932,7 +932,6 @@ CH.ganhoHab=()=>{const v=HJG.map(h=>Math.round((h.tb-h.ta)*10)/10);
     tip:ps=>{const h=HJG[ps[0].dataIndex];return `<b>${esc(h.l)}</b><br>"Frequentemente" ou "sempre": ${pc(h.ta,1)} antes → ${pc(h.tb,1)} depois<br>${pts(h.tb-h.ta)} pontos percentuais<br>${HJN(h)}`;}});
   o.xAxis.min=Math.min(-4,Math.floor(Math.min(...v))-2); o.xAxis.max=Math.ceil(Math.max(...v))+3;
   return o;};
-CH.raroHab=()=>ppBars(HJR.map(h=>({l:h.l,pre:h.ra,pos:h.rb,n:HJN(h)})),{max:40,labelW:170});
 const rlink=r=>`<a href="#sec-${['R7','R8','R9'].includes(r)?'R7':r}"><b>${r.slice(1)}</b>${RSHORT[r]}</a>`;
 NUM=0;
 $('#p-tdm').innerHTML=wrap(`
@@ -973,11 +972,9 @@ $('#p-tdm').innerHTML=wrap(`
           insight:`<b>Hábitos do ITF:</b> as respostas "frequentemente" e "sempre" cresceram em ${LKG.filter(x=>x.g>=1).length} dos ${LKG.length} hábitos. ${LKG.filter(x=>x.g<=-1).length?'Recuaram: '+LKG.filter(x=>x.g<=-1).map(x=>x.item.toLowerCase()).join(' e ')+'. ':''}${LKG.filter(x=>Math.abs(x.g)<1).length?'Ficou estável: '+LKG.filter(x=>Math.abs(x.g)<1).map(x=>x.item.toLowerCase()).join(' e ')+'.':''}<br><b>Conhecimento e atitude (fora do ITF),</b> em "concordo" e "concordo totalmente": ${LKF.map(x=>mudouTxt(x.item,x.a,x.b)).join('; ')}.`})}</div>
         <div class="grid wide">${card({t:[['R3','3.3']],name:'ITF por hábito',title:`${HSUB.length} dos ${HJ.length} hábitos subiram; "${HJM[0].l.toLowerCase()}" teve o maior salto`,sub:'Índice de cada hábito em %: 0% = nunca pratica, 100% = sempre pratica · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos · passe o mouse para ver quantos responderam',body:chart('itfHab','h360'),
           insight:`"${HJM[0].l}" passou de ${pc(HJM[0].a)} para ${pc(HJM[0].b)}, o maior avanço.${HEST.length?` ${HEST.map(h=>`"${h.l}"`).join(' e ')} ficou igual (${HEST.map(h=>pc(h.a)).join(' e ')}): é o hábito a reforçar na trilha.`:''}`})}</div>
-        <div class="grid">
+        <div class="grid wide">
           ${card({t:[['R3','3.3']],name:'Ganho por hábito',title:`"${HJG[0].l}" foi o hábito que mais ganhou alunos praticando com frequência`,sub:'Variação, em pontos percentuais, de quem faz "frequentemente" ou "sempre", do antes (T0) para o depois (T1) da trilha · 1º e 2º semestre juntos',body:chart('ganhoHab','h240'),
             insight:`"${HJG[0].l}" ganhou ${nf(HJG[0].tb-HJG[0].ta,0)} pontos: de ${pc(HJG[0].ta)} para ${pc(HJG[0].tb)} dos alunos.`})}
-          ${card({t:[['R3','3.3']],name:'Quem nunca ou raramente pratica',title:'Menos alunos dizem que nunca ou raramente praticam os bons hábitos',sub:'% que responde "nunca" ou "raramente" · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos',body:chart('raroHab','h320'),
-            insight:`A maior queda foi em "${HJR[0].l.toLowerCase()}": de ${pc(HJR[0].ra)} para ${pc(HJR[0].rb)} dos alunos.`})}
         </div>
         <div class="grid wide">${card({t:[['R3','3.2']],name:'Mudanças de comportamento',title:'Cerca de 8 em cada 10 dizem ter mudado hábitos depois da trilha',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280')})}</div></section>
 
