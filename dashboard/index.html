@@ -587,6 +587,25 @@ const radarOpt=(dims,pre,pos,rad='70%')=>{const lo=Math.max(0,Math.floor((Math.m
     {name:'Antes da trilha',value:pre,lineStyle:{color:'#8C95AB',width:2},itemStyle:{color:'#8C95AB'},areaStyle:{color:'rgba(140,149,171,.15)'}},
     {name:'Depois da trilha',value:pos,lineStyle:{color:C.cyan,width:3},itemStyle:{color:C.cyan},areaStyle:{color:'rgba(0,180,170,.18)'},label:{show:true,formatter:p=>pc(p.value),color:C.cyanD,fontWeight:700,fontSize:11.5}}]}]};};
 const DIM1=PUB.itf_dimensoes;
+/* ITF por dimensão em barras, como no relatório da cerimônia: ITF geral em azul-marinho (número publicado 3,71 → 3,90) */
+const DIMB=[...DIM1.itens.map(x=>({l:x.dimensao,a:x.pre,b:x.pos})),{l:'ITF geral',a:Math.round((F.s1.itf.pre/25+1)*100)/100,b:Math.round((F.s1.itf.pos/25+1)*100)/100,g:true}];
+const n15=v=>nf(v,2);
+const CRESC=[['Inscritos','inscritos'],['Iniciaram a trilha','engajados'],['Concluíram','concluintes']].map(([l,k])=>({l,a:cic.piloto[k],b:c1[k]})).map(x=>Object.assign(x,{g:Math.round((x.b-x.a)/x.a*100)}));
+CH.crescS1=ch=>{const mx=Math.max(...CRESC.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
+  return {grid:{left:nar?118:170,right:nar?44:64,top:34,bottom:24},legend:{top:0,left:0,data:['Piloto','1º semestre 2026']},
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=CRESC[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Piloto: ${nf(x.a)}<br>1º semestre: ${nf(x.b)}<br>Crescimento: +${nf(x.b-x.a)} (+${nf(x.g)}%)`;}},
+    xAxis:{type:'value',max:Math.ceil(mx/200)*200,splitNumber:nar?2:5,axisLabel:{formatter:v=>nf(v),color:C.muted,fontSize:10.5}},
+    yAxis:{type:'category',data:CRESC.map(x=>x.l),inverse:true,axisLine:{show:false},axisTick:{show:false},axisLabel:{color:C.navy,fontSize:nar?10.5:11.5,margin:nar?36:48,width:nar?72:undefined,overflow:nar?'break':undefined}},
+    series:[{type:'bar',stack:'c',data:CRESC.map(x=>x.a),itemStyle:{color:'transparent'},barWidth:20,silent:true},
+      {type:'bar',stack:'c',data:CRESC.map(x=>x.b-x.a),itemStyle:{color:C.ora},barWidth:20,
+        label:{show:!nar,position:'inside',color:'#fff',fontWeight:700,fontSize:11.5,formatter:p=>`+${nf(CRESC[p.dataIndex].g)}%`}},
+      {name:'Piloto',type:'scatter',symbolSize:14,itemStyle:{color:C.navy},data:CRESC.map((x,i)=>[x.a,i]),z:5,
+        label:{show:true,position:'left',distance:8,color:C.navy,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}},
+      {name:'1º semestre 2026',type:'scatter',symbolSize:14,itemStyle:{color:C.oraD},data:CRESC.map((x,i)=>[x.b,i]),z:5,
+        label:{show:true,position:'right',distance:8,color:C.oraD,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}}]};};
+CH.itfDimS1=ch=>grouped(DIMB.map(x=>ch&&ch.getWidth()<560?({Conhecimento:'Conhec.',Comportamento:'Comport.',Planejamento:'Planej.'}[x.l]||x.l):x.l),[{name:'Antes da trilha',color:C.antes,lblColor:C.muted,data:DIMB.map(x=>L2P(x.a))},
+  {name:'Depois da trilha',color:C.cyan,data:DIMB.map(x=>({value:L2P(x.b),itemStyle:{color:x.g?C.navy:C.cyan}}))}],
+  {min:50,max:80,fmt:v=>pc(v,1),tip:ps=>{const x=DIMB[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Antes: ${pc(L2P(x.a),1)} (${n15(x.a)} na escala de 1 a 5)<br>Depois: ${pc(L2P(x.b),1)} (${n15(x.b)} na escala de 1 a 5)<br>N ${DIM1.n_pre} antes e ${DIM1.n_pos} depois`;}});
 CH.radarS1=()=>radarOpt(DIM1.itens.map(x=>x.dimensao),DIM1.itens.map(x=>L2P(x.pre)),DIM1.itens.map(x=>L2P(x.pos)));
 const quebra=(t,n)=>{const w=t.split(' '),L=[''];w.forEach(p=>{if(L[L.length-1]&&(L[L.length-1]+' '+p).length>n)L.push(p);else L[L.length-1]=(L[L.length-1]?L[L.length-1]+' ':'')+p;});return L.join('\n');};
 CH.radarS2=ch=>{const w=ch?ch.getWidth():600,o=radarOpt(PI_ITF.map(x=>x.item),PI_ITF.map(x=>L2P(x.media_pre)),PI_ITF.map(x=>L2P(x.media_pos)),w<420?'46%':w<520?'52%':'60%');
@@ -608,11 +627,14 @@ CH.likJ=()=>likert(freqJ(),LK.frequencia.escala_s2);
 CH.likJf=()=>likert(freqJ(false),LK.frequencia.escala_concordancia_s2);
 CH.percepcao=()=>likert(LK.percepcao.itens.map(it=>{const x=J.percepcao_t1[it.chave];return {label:it.item,tip:it.item+' · depois da trilha (T1)',pct:x.pct,n:x.n};}),LK.percepcao.escala_s2);
 const HAB=[['passou_planejar','Passou a planejar melhor os gastos'],['passou_pensar','Passou a pensar mais antes de comprar'],['passou_guardar','Passou a guardar dinheiro'],['passou_controlar','Passou a controlar ou registrar gastos']];
+const FAZ=[...HAB.map(h=>({l:h[1],k:h[0],g:0})),{l:'Compartilhou o que aprendeu',k:'compartilhou',g:1},{l:'Conversou sobre dinheiro com a família',k:'familia',g:1}];
+CH.fazer=()=>hbar(FAZ.map(x=>x.l),FAZ.map(x=>J.so_t1[x.k].pct),{max:100,labelW:240,colors:FAZ.map(x=>x.g?C.ora:C.cyan),fmt:v=>pc(v,1),
+  tip:ps=>{const x=J.so_t1[FAZ[ps[0].dataIndex].k];return `<b>${esc(ps[0].name)}</b><br>${pc(x.pct,1)} de ${nf(x.n)} respostas no Formulário Final (T1)`;}});
 CH.habitos=()=>hbar(HAB.map(h=>h[1]),HAB.map(h=>J.so_t1[h[0]].pct),{max:100,labelW:190,colors:HAB.map(()=>C.cyan),fmt:v=>pc(v,1),
   tip:ps=>{const x=J.so_t1[HAB[ps[0].dataIndex][0]];return `<b>${esc(ps[0].name)}</b><br>${pc(x.pct,1)} de ${nf(x.n)} respostas no Formulário Final (T1)`;}});
 CH.multiplica=()=>{const k=[['compartilhou','Compartilhou o que aprendeu'],['familia','Conversou sobre dinheiro com a família']];return hbar(k.map(x=>x[1]),k.map(x=>J.so_t1[x[0]].pct),{max:100,labelW:150,colors:k.map(()=>C.mag),fmt:v=>pc(v,1),
   tip:ps=>{const x=J.so_t1[k[ps[0].dataIndex][0]];return `<b>${esc(ps[0].name)}</b><br>${pc(x.pct,1)} de ${nf(x.n)} respostas no Formulário Final (T1)`;}});};
-CH.multEscola=()=>{const o=E.multiplicacao.por_escola,k=Object.keys(o).sort((a,b)=>o[b]-o[a]);return hbar(k,k.map(x=>o[x]),{fmt:v=>nf(v),labelW:130,colors:k.map(()=>C.mag),tip:ps=>`<b>${esc(ps[0].name)}</b><br>${nf(ps[0].value)} estudantes registraram a Atividade Multiplicadora`});};
+CH.multEscola=()=>{const o=E.multiplicacao.por_escola,k=Object.keys(o).sort((a,b)=>o[b]-o[a]);return hbar(k,k.map(x=>o[x]),{fmt:v=>nf(v),labelW:130,colors:k.map((x,i)=>i===0?C.mag:C.ora),tip:ps=>`<b>${esc(ps[0].name)}</b><br>${nf(ps[0].value)} estudantes registraram a Atividade Multiplicadora`});};
 CH.guardaS2=()=>{const a=J.quanto_guarda.t0.itens,b=J.quanto_guarda.t1.itens;
   return grouped(a.map(x=>x.rotulo),[{name:'Antes da trilha',color:C.antes,lblColor:C.muted,data:a.map(x=>x.pct)},{name:'Depois da trilha',color:C.cyan,data:b.map(x=>x.pct)}],{horizontal:true,max:40,labelW:130,fmt:v=>pc(v)});};
 const FXK=['Não guardo dinheiro','Até R$ 50','De R$ 51 a R$ 100','De R$ 101 a R$ 300','Acima de R$ 300'];
@@ -622,7 +644,7 @@ const PDM=['Guardar o dinheiro','Ainda não sei','Gastar no dia a dia','Ajudar a
 const P2=E.perfil.intencao_pe_de_meia, P2BASE=P2.n-((P2.itens.find(x=>/^Não conheço/.test(x.rotulo))||{n:0}).n);
 /* Pé-de-Meia, os dois semestres juntos: no 1º semestre só há o % publicado (N 128); a contagem volta exata (% × N fecha 128) */
 const PDM1=PUB.pe_de_meia_conhecem, PDMJ=PDM.map(r=>{const a=PDM1.itens.find(x=>x.rotulo===r),b=P2.itens.find(x=>x.rotulo===r);return (a?Math.round(a.pct*PDM1.n/100):0)+(b?b.n:0);}), PDMJN=PDM1.n+P2BASE;
-CH.pdm=()=>hbar(PDM,PDMJ.map(n=>Math.round(n/PDMJN*1000)/10),{max:60,labelW:150,colors:PDM.map((r,i)=>i===0?C.mag:C.cyan),fmt:v=>pc(v,1),
+CH.pdm=()=>hbar(PDM,PDMJ.map(n=>Math.round(n/PDMJN*1000)/10),{max:60,labelW:150,colors:PDM.map((r,i)=>i===0?C.mag:C.ora),fmt:v=>pc(v,1),
   tip:ps=>`<b>${esc(ps[0].name)}</b><br>${nf(PDMJ[ps[0].dataIndex])} de ${nf(PDMJN)} estudantes (${pc(ps[0].value,1)})`});
 const markText=(ch,v,text)=>{let last=null;ch.on('finished',()=>{const x=Math.round(ch.convertToPixel({xAxisIndex:0},v));if(!isFinite(x)||x===last)return;last=x;
   const tw=text.length*6.8,dir=x+6+tw<=ch.getWidth()||!window.matchMedia('(max-width:768px)').matches;
@@ -631,7 +653,7 @@ CH.espontaneo=ch=>{if(ch)markText(ch,s2.engajamento_espontaneo.geral,'média ger
   return hbar(e.map(x=>x.escola),e.map(x=>x.engajamento_espontaneo),{max:100,colors:e.map((x,i)=>i===0?C.mag:C.cyan),mark:{value:s2.engajamento_espontaneo.geral,label:'geral '+pc(s2.engajamento_espontaneo.geral)},
     tip:ps=>{const x=e[ps[0].dataIndex];return `<b>${esc(x.escola)}</b><br>${pc(x.engajamento_espontaneo,1)} dos ${x.engajados} que iniciaram jogaram fora do horário de aula`;}});};
 const QA=E.qualitativo.o_que_querem_aprender.itens.filter(x=>!/^(Outros|Nenhum|Todos|Não sei)/i.test(x.rotulo)).sort((a,b)=>b.pct-a.pct).slice(0,8);
-CH.querAprender=()=>hbar(QA.map(x=>x.rotulo),QA.map(x=>x.pct),{max:Math.ceil(QA[0].pct/10)*10+10,colors:QA.map((x,i)=>i===0?C.mag:C.cyan),fmt:v=>pc(v,1),labelW:190});
+CH.querAprender=()=>hbar(QA.map(x=>x.rotulo),QA.map(x=>x.pct),{max:Math.ceil(QA[0].pct/10)*10+10,colors:QA.map((x,i)=>i===0?C.mag:C.ora),fmt:v=>pc(v,1),labelW:190});
 
 /* ================= ABAS ================= */
 $('#ref').innerHTML=`<i data-lucide="calendar-days"></i>Dados de referência: ${esc(meta.data_referencia)}`;
@@ -692,8 +714,8 @@ $('#p-visao').innerHTML=wrap(`
       insight:`O Piloto chegou a ${pc(cic.piloto.atingimento_meta)} da meta, o 1º semestre a ${pc(c1.atingimento_meta)} e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}).`})}
   </div>
   <div class="grid wide">
-    ${card({t:[['R3','3.2']],name:'Mudanças de comportamento',title:'Planejar, pensar antes de comprar, guardar e controlar: todos acima de 75%',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280'),
-      insight:'A grande maioria diz ter mudado os quatro hábitos depois da trilha.'})}
+    ${card({t:[['R3','3.2'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:'Cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'multiplicadores: levaram o aprendizado para casa']]),
+      insight:`De ${pc(Math.min(...HABV))} a ${pc(Math.max(...HABV))} dizem ter mudado cada um dos quatro hábitos. ${pc(J.so_t1.compartilhou.pct)} compartilharam o que aprenderam e ${pc(J.so_t1.familia.pct)} conversaram sobre dinheiro com a família.`})}
   </div>
   <div class="grid">
     ${card({name:'Inscritos, iniciaram e concluíram por ciclo',title:'O 2º semestre teve menos inscritos e uma taxa de conclusão maior',sub:'Inscritos, estudantes que iniciaram e concluintes por ciclo · traço magenta = meta de inscritos',body:chart('ciclosVolume','h320'),
@@ -735,9 +757,11 @@ $('#p-s1').innerHTML=wrap(`
   <div class="grid">
     ${card({name:'Funil de engajamento',title:`${nf(c1.inscritos)} inscritos, ${nf(c1.engajados)} iniciaram e ${nf(c1.concluintes)} concluíram`,sub:'Inscritos, estudantes que iniciaram a trilha e concluintes · entre parênteses, a % sobre os inscritos',body:chart('funilS1','h360'),
       insight:`De cada 100 inscritos, cerca de ${nf(c1.ativacao)} começaram a trilha e ${nf(c1.concluintes_sobre_inscritos)} chegaram ao fim.`})}
-    ${card({t:[['R1'],['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por dimensão',title:`As três dimensões subiram; ${DIM1.itens[0].dimensao.toLowerCase()} chegou a ${pc(L2P(DIM1.itens[0].pos))}`,sub:`Conhecimento, comportamento e planejamento em % (0% = mínimo, 100% = máximo) · antes (N ${DIM1.n_pre}) e depois (N ${DIM1.n_pos}) da trilha`,body:chart('radarS1','h360')+selo('pub','Médias por dimensão publicadas no dashboard e no relatório do 1º semestre (escala de 1 a 5, convertida em %).'),
+    ${card({t:[['R1'],['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por dimensão',title:`As três dimensões subiram; ${DIM1.itens[0].dimensao.toLowerCase()} chegou a ${pc(L2P(DIM1.itens[0].pos))}`,sub:`Conhecimento, comportamento e planejamento em % (0% = mínimo, 100% = máximo) · cinza = antes da trilha (N ${DIM1.n_pre}), ciano = depois (N ${DIM1.n_pos}) · azul-marinho = ITF geral depois da trilha`,body:chart('itfDimS1','h320')+selo('pub','Médias por dimensão publicadas no dashboard e no relatório do 1º semestre (escala de 1 a 5, convertida em %).'),
       insight:`Todas as dimensões avançaram. Planejamento (${pc(L2P(DIM1.itens[2].pos))}) segue como a que tem mais espaço para crescer.`})}
   </div>
+  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 1º semestre',title:`Os concluintes cresceram ${nf(CRESC[2].g)}%, mais que os inscritos (+${nf(CRESC[0].g)}%)`,sub:'Cada barra vai do número do Piloto (azul) ao do 1º semestre de 2026 (laranja) · dentro da barra, o crescimento em %',body:chart('crescS1','h240'),
+    insight:`A base cresceu e a eficiência cresceu ainda mais: os inscritos foram de ${nf(CRESC[0].a)} para ${nf(CRESC[0].b)}, e os concluintes de ${nf(CRESC[2].a)} para ${nf(CRESC[2].b)}.`})}</div>
   <div class="grid wide">${duasCard(c1,'duasS1')}</div>
   <div class="grid">
     ${card({name:'Ranking de escolas',title:`${s1Rank[0].escola} teve a maior ativação`,sub:'% de inscritos que iniciaram a trilha · magenta = pódio da premiação',body:chart('rankS1','h320'),
@@ -879,7 +903,7 @@ const R4ROWS=[{l:'Guarda dinheiro todo mês',pre:J.guarda_algum_valor.pre,pos:J.
   {l:'Tem conta no banco',pre:J.conta_bancaria_t0.pct,pos:null,n:`${nf(J.conta_bancaria_t0.n)} respostas · só antes da trilha (T0)`}];
 CH.r4Bars=()=>ppBars(R4ROWS);
 const I62=IND('6.2'),I63=IND('6.3'),FMT63=I63.s2.formato.itens;
-CH.r6Formato=()=>hbar(FMT63.map(x=>x.rotulo),FMT63.map(x=>x.pct),{max:100,labelW:90,colors:FMT63.map((x,i)=>i===0?C.mag:C.cyan),fmt:v=>pc(v),
+CH.r6Formato=()=>hbar(FMT63.map(x=>x.rotulo),FMT63.map(x=>x.pct),{max:100,labelW:90,colors:FMT63.map((x,i)=>i===0?C.mag:C.ora),fmt:v=>pc(v),
   tip:ps=>{const x=FMT63[ps[0].dataIndex];return `<b>${esc(x.rotulo)}</b><br>${nf(x.n)} ações (${pc(x.pct,1)})`;}});
 const ROAD=[
   {r:'R8',when:'3 a 6 meses depois',cor:C.cyanD,sig:{v:pc(J.so_t1.familia.pct),l:'conversaram sobre dinheiro com a família depois da trilha',c:C.cyanD}},
@@ -900,14 +924,14 @@ CH.r2Mods=ch=>modBars([{l:'Juros e investimentos',nota:I21.s2.nota_media,alc:`${
   {l:'Poupança e orçamento',nota:R11.s2.nota_media,alc:`média · ${nf(R11.s2.n)} alunos`,det:`${nf(R11.s2.n)} alunos com nota nesses módulos`}],ch);
 const MU=E.multiplicacao;
 const muRows=o=>o.itens.filter(x=>!/^Outros/.test(x.rotulo)).sort((a,b)=>b.pct-a.pct);
-const muBar=o=>{const r=muRows(o);return hbar(r.map(x=>x.rotulo),r.map(x=>x.pct),{max:100,labelW:120,colors:r.map((x,i)=>/^Não realizou/.test(x.rotulo)?C.antes:i===0?C.mag:C.cyan),fmt:v=>pc(v),
+const muBar=o=>{const r=muRows(o);return hbar(r.map(x=>x.rotulo),r.map(x=>x.pct),{max:100,labelW:120,colors:r.map((x,i)=>/^Não realizou/.test(x.rotulo)?C.antes:i===0?C.mag:C.ora),fmt:v=>pc(v),
   tip:ps=>{const x=r[ps[0].dataIndex];return `<b>${esc(x.rotulo)}</b><br>${nf(x.n)} de ${nf(o.n_validas)} respostas (${pc(x.pct,1)})`;}});};
 CH.r6Tipo=()=>muBar(MU.tipo_acao); CH.r6Quem=()=>muBar(MU.quem_participou); CH.r6Dur=()=>muBar(MU.duracao);
 const muTop=o=>muRows(o)[0];
 const miniBox=(t,o,id,h)=>`<div class="mini"><h4>${t}</h4><div class="mn">${nf(o.n_validas)} respostas com conteúdo</div>${chart(id,h)}</div>`;
 const PDMX=E.pdm_conclusao.itens, PDMN=sum(PDMX.map(x=>x.n)), PDMM=sum(PDMX.map(x=>x.concluiram))/PDMN*100;
 CH.pdmConc=ch=>{if(ch)markText(ch,PDMM,'média '+pc(PDMM));const o=hbar(PDMX.map(x=>x.rotulo.replace('Não conheço o Programa Pé-de-Meia','Não conhece o Pé-de-Meia')),PDMX.map(x=>x.taxa_conclusao),{max:60,labelW:150,mark:{value:PDMM,label:''},
-  colors:PDMX.map((x,i)=>/^Não conhe/.test(x.rotulo)?'#8C95AB':i===0?C.mag:C.cyan),
+  colors:PDMX.map((x,i)=>/^Não conhe/.test(x.rotulo)?'#8C95AB':i===0?C.mag:C.ora),
   tip:ps=>{const x=PDMX[ps[0].dataIndex];return `<b>${esc(x.rotulo)}</b><br>${nf(x.concluiram)} de ${nf(x.n)} concluíram a trilha (${pc(x.taxa_conclusao,1)})`;}});
   o.grid.right=96; o.series[0].label.formatter=p=>`${pc(p.value)} · ${PDMX[p.dataIndex].concluiram} de ${PDMX[p.dataIndex].n}`; return o;};
 const chips=r=>`<div class="ichips">${Object.keys(M[r].indicadores).map(ichip).join('')}</div>`;
@@ -931,7 +955,7 @@ const HSUB=HJ.filter(h=>h.b-h.a>=1), HEST=HJ.filter(h=>Math.abs(h.b-h.a)<1);
 const pts=v=>`${v>=0?'+':'−'}${nf(Math.abs(v),1)}`;
 CH.itfHab=()=>ppBars(HJM.map(h=>({l:h.l,pre:h.a,pos:h.b,n:HJN(h)})),{labelW:170});
 CH.ganhoHab=()=>{const v=HJG.map(h=>Math.round((h.tb-h.ta)*10)/10);
-  const o=hbar(HJG.map(h=>h.l),v,{labelW:170,colors:v.map((x,i)=>Math.abs(x)<1?C.antes:i===0?C.mag:C.cyan),fmt:pts,
+  const o=hbar(HJG.map(h=>h.l),v,{labelW:170,colors:v.map((x,i)=>Math.abs(x)<1?C.antes:i===0?C.mag:C.ora),fmt:pts,
     tip:ps=>{const h=HJG[ps[0].dataIndex];return `<b>${esc(h.l)}</b><br>"Frequentemente" ou "sempre": ${pc(h.ta,1)} antes → ${pc(h.tb,1)} depois<br>${pts(h.tb-h.ta)} pontos percentuais<br>${HJN(h)}`;}});
   o.xAxis.min=Math.min(-4,Math.floor(Math.min(...v))-2); o.xAxis.max=Math.ceil(Math.max(...v))+3;
   return o;};
