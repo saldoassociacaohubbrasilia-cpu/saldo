@@ -2121,7 +2121,7 @@
    "aba": "impacto",
    "indicadores": {
     "1.1": {
-     "nome": "% de alunos com nível adequado de conhecimento em finanças pessoais básicas",
+     "nome": "% de estudantes com nível adequado de conhecimento em finanças pessoais básicas",
      "s1": null,
      "s2": {
       "n": 314,
@@ -2138,7 +2138,7 @@
      "unidade": "%",
      "tipo": "pos",
      "nota": null,
-     "como_medir": "% de alunos que acertam pelo menos 70% das questões sobre poupança, orçamento e planejamento financeiro, comparando pré e pós.",
+     "como_medir": "% de estudantes que acertam pelo menos 70% das questões sobre poupança, orçamento e planejamento financeiro, comparando pré e pós.",
      "como_medimos": "Ainda sem teste de conhecimento: usamos a nota nos módulos de poupança, orçamento e planejamento da plataforma, só no fim."
     },
     "1.2": {
@@ -2205,7 +2205,7 @@
      "unidade": "%",
      "tipo": "pos",
      "nota": null,
-     "como_medir": "% de alunos que acertam as questões de conceitos intermediários (juros compostos, inflação, risco x retorno, diversificação), comparando pré e pós.",
+     "como_medir": "% de estudantes que acertam as questões de conceitos intermediários (juros compostos, inflação, risco x retorno, diversificação), comparando pré e pós.",
      "como_medimos": "Ainda sem teste de conhecimento: usamos a nota no módulo \"Dinheiro que cresce\" da plataforma, só no fim."
     },
     "2.2": {
@@ -2218,7 +2218,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "% de alunos que declaram interesse em continuar aprendendo sobre finanças e investimentos (escala de 1 a 5).",
+     "como_medir": "% de estudantes que declaram interesse em continuar aprendendo sobre finanças e investimentos (escala de 1 a 5).",
      "como_medimos": null
     },
     "2.3": {
@@ -2235,7 +2235,7 @@
      "unidade": "%",
      "tipo": "por_escola",
      "nota": "% de engajados com jogadas fora do horário de aula: sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)",
-     "como_medir": "% de alunos que fazem atividades opcionais/desafios extras ou acessam a plataforma além do que foi pedido em sala.",
+     "como_medir": "% de estudantes que fazem atividades opcionais/desafios extras ou acessam a plataforma além do que foi pedido em sala.",
      "como_medimos": "Estudantes engajados que jogaram fora do horário de aula (sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)), por escola."
     }
    },
@@ -2249,7 +2249,7 @@
    "aba": "impacto",
    "indicadores": {
     "3.1": {
-     "nome": "% de alunos que registram/controlam os próprios gastos",
+     "nome": "% de estudantes que registram/controlam os próprios gastos",
      "s1": {
       "pre": 39.6,
       "pos": 47.4,
@@ -2270,11 +2270,11 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": "% que respondeu 'frequentemente' ou 'sempre'",
-     "como_medir": "% de alunos que declaram anotar ou acompanhar o que gastam (caderno, planilha ou app), comparando pré e pós.",
+     "como_medir": "% de estudantes que declaram anotar ou acompanhar o que gastam (caderno, planilha ou app), comparando pré e pós.",
      "como_medimos": "% que controla ou registra os gastos \"frequentemente\" ou \"sempre\", pré e pós."
     },
     "3.2": {
-     "nome": "% de alunos que planejam antes de comprar",
+     "nome": "% de estudantes que planejam antes de comprar",
      "s1": {
       "pre": 74.3,
       "pos": 82.4,
@@ -2295,7 +2295,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": "% que compara preços 'frequentemente' ou 'sempre'",
-     "como_medir": "% de alunos que declaram pesquisar preço, comparar opções ou esperar antes de uma compra não planejada (redução de compra por impulso).",
+     "como_medir": "% de estudantes que declaram pesquisar preço, comparar opções ou esperar antes de uma compra não planejada (redução de compra por impulso).",
      "como_medimos": "% que compara preços antes de comprar \"frequentemente\" ou \"sempre\", pré e pós."
     },
     "3.3": {
@@ -2335,7 +2335,7 @@
    "aba": "impacto",
    "indicadores": {
     "4.1": {
-     "nome": "% de alunos que passaram a poupar regularmente",
+     "nome": "% de estudantes que passaram a poupar regularmente",
      "s1": {
       "pre": 75.0,
       "pos": 90.4,
@@ -2356,11 +2356,11 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": "% que guarda algum valor por mês",
-     "como_medir": "% de alunos que declaram guardar algum valor todo mês (independente do valor)",
+     "como_medir": "% de estudantes que declaram guardar algum valor todo mês (independente do valor)",
      "como_medimos": "% que declara guardar algum valor por mês, pré e pós."
     },
     "4.2": {
-     "nome": "% de alunos que usam ferramentas financeiras próprias",
+     "nome": "% de estudantes que usam ferramentas financeiras próprias",
      "s1": {
       "pct": 89.6,
       "n": 144
@@ -2375,11 +2375,11 @@
      "unidade": "%",
      "tipo": "pre",
      "nota": null,
-     "como_medir": "% de alunos que possuem e usam conta poupança, conta digital, investimento ou app de controle financeiro.",
+     "como_medir": "% de estudantes que possuem e usam conta poupança, conta digital, investimento ou app de controle financeiro.",
      "como_medimos": "Só há a linha de base: % com conta bancária ou digital no formulário inicial."
     },
     "4.3": {
-     "nome": "% de alunos que fizeram um orçamento pessoal ou familiar",
+     "nome": "% de estudantes que fizeram um orçamento pessoal ou familiar",
      "s1": null,
      "s2": null,
      "status": "pendente",
@@ -2388,7 +2388,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "% de alunos que declaram ter montado um orçamento (pessoal ou com a família) depois do programa.",
+     "como_medir": "% de estudantes que declaram ter montado um orçamento (pessoal ou com a família) depois do programa.",
      "como_medimos": null
     }
    },
@@ -2411,7 +2411,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "% de alunos participantes que abandonaram a escola no ano, comparada com a média da escola/rede (SEEDF). Indicador de contribuição, não de atribuição direta.",
+     "como_medir": "% de estudantes participantes que abandonaram a escola no ano, comparada com a média da escola/rede (SEEDF). Indicador de contribuição, não de atribuição direta.",
      "como_medimos": null
     },
     "5.2": {
@@ -2424,11 +2424,11 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "Frequência média dos alunos participantes ao longo do semestre, comparada com a média da escola.",
+     "como_medir": "Frequência média dos estudantes participantes ao longo do semestre, comparada com a média da escola.",
      "como_medimos": null
     },
     "5.3": {
-     "nome": "% de alunos que relatam mais motivação para continuar estudando",
+     "nome": "% de estudantes que relatam mais motivação para continuar estudando",
      "s1": null,
      "s2": null,
      "status": "pendente",
@@ -2437,7 +2437,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "% de alunos que concordam que o programa aumentou sua motivação com a escola e com o projeto de vida.",
+     "como_medir": "% de estudantes que concordam que o programa aumentou sua motivação com a escola e com o projeto de vida.",
      "como_medimos": null,
      "sinal": {
       "descricao": "Sinal de projeto de vida (não substitui o 5.3): % dos objetivos do Canvas de Vida que citam estudos.",
@@ -2455,7 +2455,7 @@
    "aba": "impacto",
    "indicadores": {
     "6.1": {
-     "nome": "% de alunos que compartilham o que aprenderam com família e amigos",
+     "nome": "% de estudantes que compartilham o que aprenderam com família e amigos",
      "s1": {
       "compartilhou": {
        "pct": 46.7,
@@ -2482,7 +2482,7 @@
      "unidade": "%",
      "tipo": "pos",
      "nota": null,
-     "como_medir": "% de alunos que declaram ter conversado ou ensinado algum conteúdo do programa a familiares ou amigos.",
+     "como_medir": "% de estudantes que declaram ter conversado ou ensinado algum conteúdo do programa a familiares ou amigos.",
      "como_medimos": "% que conversou sobre dinheiro com a família e % que compartilhou o que aprendeu (formulário final)."
     },
     "6.2": {
@@ -2587,7 +2587,7 @@
    "proximo_marco": "Follow-up (T2) de 3 a 6 meses após o fim do semestre, aplicado em sala às 1ª e 2ª séries.",
    "indicadores": {
     "8.1": {
-     "nome": "% de famílias que mudaram hábitos financeiros a partir do aluno",
+     "nome": "% de famílias que mudaram hábitos financeiros a partir do estudante",
      "s1": null,
      "s2": null,
      "status": "proximo_marco",
@@ -2596,7 +2596,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "% de alunos que relatam que a família passou a organizar orçamento, poupar ou evitar dívidas depois das conversas sobre o programa.",
+     "como_medir": "% de estudantes que relatam que a família passou a organizar orçamento, poupar ou evitar dívidas depois das conversas sobre o programa.",
      "como_medimos": null
     },
     "8.2": {
@@ -2609,7 +2609,7 @@
      "unidade": "%",
      "tipo": "pre_pos",
      "nota": null,
-     "como_medir": "% de alunos que relatam diminuição de dívidas em atraso ou do uso de crédito caro (cartão rotativo, cheque especial) na família. Usar dados de endividamento do DF (Serasa / PEIC-CNC) só como contexto.",
+     "como_medir": "% de estudantes que relatam diminuição de dívidas em atraso ou do uso de crédito caro (cartão rotativo, cheque especial) na família. Usar dados de endividamento do DF (Serasa / PEIC-CNC) só como contexto.",
      "como_medimos": null
     }
    },
@@ -2696,7 +2696,7 @@
    {
     "categoria": "Sem nota",
     "escolas": 1,
-    "legenda": "A trilha não compõe a nota oficial, o que reduz a prioridade para os alunos."
+    "legenda": "A trilha não compõe a nota oficial, o que reduz a prioridade para os estudantes."
    }
   ],
   "matriz_escola_limitacao": {
