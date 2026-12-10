@@ -1266,6 +1266,36 @@ for t in respostas(E41, "175", "Você percebeu mudança").items():
         vistos.add(tx.lower())
         coment.append({"texto": tx, "tema": tema_coment(tx, "Mudança de hábito"), "escola": estudantes[pid]["escola"],
                        "semestre": "2º semestre 2026", "_ok": exibivel(tx), "_pid": pid})
+# avatar de quem escreveu cada comentário mostrado: só a imagem, reduzida; nome e login nunca vão para o JSON
+AVATARES_ZIP = os.path.join(DOWNLOADS, "avatares_saldo.zip")
+
+
+def carregar_avatares(caminho=AVATARES_ZIP):
+    """Devolve uma função login -> imagem (data URI WebP 88 px) ou None. Sem o zip, todos ficam sem avatar."""
+    if not os.path.exists(caminho):
+        return lambda login: None
+    import base64
+    import io
+    import zipfile
+    from PIL import Image
+    z = zipfile.ZipFile(caminho)
+    # nome do arquivo no zip: "NOME - LOGIN.png"; usamos só o login para achar a imagem
+    por_login = {n.rsplit(" - ", 1)[-1][:-4].strip().upper(): n for n in z.namelist()
+                 if n.lower().endswith(".png") and " - " in n}
+
+    def avatar(login):
+        n = por_login.get(str(login or "").strip().upper())
+        if not n:
+            return None
+        im = Image.open(io.BytesIO(z.read(n))).convert("RGBA")
+        im.thumbnail((88, 88))
+        buf = io.BytesIO()
+        im.save(buf, "WEBP", quality=82)
+        return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
+    return avatar
+
+
+avatar_de = carregar_avatares()
 TEMAS_ORDEM = ["Aprendizado", "Mudança de hábito", "Rodas de Apoio e troca entre colegas", "Plataforma e gamificação", "Sugestões"]
 amostra = []
 for tema in TEMAS_ORDEM:
@@ -1275,7 +1305,8 @@ for tema in TEMAS_ORDEM:
         if por_escola[c["escola"]] < 4:
             por_escola[c["escola"]] += 1
             sel.append(c)
-    amostra += [{k: c[k] for k in ("texto", "tema", "escola", "semestre")} for c in sel[:12]]
+    amostra += [dict({k: c[k] for k in ("texto", "tema", "escola", "semestre")},
+                     avatar=avatar_de(por_id.get(c["_pid"], {}).get("login"))) for c in sel[:12]]
     for c in sel[:12]:
         c["_mostrado"] = True
 
