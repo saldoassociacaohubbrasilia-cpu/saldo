@@ -1138,9 +1138,21 @@ const fontsOk=document.fonts?document.fonts.ready:Promise.resolve();
 fontsOk.then(()=>setTimeout(()=>mostrar(location.hash.slice(1)||'visao'),60));
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>{const r=b.dataset.goto,id=['R7','R8','R9'].includes(r)?'sec-R7':'sec-'+r;mostrar('tdm');setTimeout(()=>document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'}),250);}));
 $$('#p-tdm .snav a, #p-tdm .rlist a').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});}));
-document.addEventListener('click',ev=>{const b=ev.target.closest('.dl-btn');if(!b||!window.html2canvas)return;const el=b.closest('.card');
-  html2canvas(el,{scale:2,backgroundColor:'#ffffff',ignoreElements:x=>x.classList&&x.classList.contains('dl-btn')}).then(cv=>{const a=document.createElement('a'),t=(el.querySelector('h3')||{}).textContent||'grafico';
-    a.download='saldo-'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,60)+'.png';a.href=cv.toDataURL('image/png');a.click();});});
+/* Download de imagem: copia só a aba do card (sem as outras abas, o mapa e as fotos de fora do card), para ficar rápido */
+window.opcoesDownload=el=>{const disp=new WeakMap(),emFluxo=x=>{const p=x.parentElement;if(!p)return false;let d=disp.get(p);if(d===undefined){d=getComputedStyle(p).display;disp.set(p,d);}return !/grid|flex/.test(d);};
+  return {scale:2,backgroundColor:'#ffffff',imageTimeout:3000,logging:false,
+  ignoreElements:x=>{const c=x.classList;if(c&&c.contains('dl-btn'))return true;
+    if(x===el||el.contains(x)||x.contains(el))return false;
+    if(/^(STYLE|LINK|META|TITLE|HEAD)$/.test(x.tagName)||(x.closest&&x.closest('head')))return false;
+    if(c&&(c.contains('painel')||c.contains('foot')||c.contains('topo')||c.contains('plus-strip')||c.contains('leaflet-container')))return true;
+    if(emFluxo(x))return true; /* blocos acima/abaixo do card não mudam o desenho dele */
+    return /^(IMG|IFRAME|VIDEO|SCRIPT|NOSCRIPT)$/.test(x.tagName);}};};
+document.addEventListener('click',ev=>{const b=ev.target.closest('.dl-btn');if(!b||!window.html2canvas||b.dataset.busy)return;const el=b.closest('.card');
+  const rot=b.innerHTML;b.dataset.busy='1';b.disabled=true;b.innerHTML='Gerando imagem…';
+  requestAnimationFrame(()=>setTimeout(()=>html2canvas(el,opcoesDownload(el)).then(cv=>{const t=(el.querySelector('h3')||{}).textContent||'grafico';
+    cv.toBlob(bl=>{const a=document.createElement('a'),u=URL.createObjectURL(bl);a.download='saldo-'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,60)+'.png';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);},'image/png');})
+    .catch(e=>{console.error(e);alert('Não foi possível gerar a imagem. Tente de novo.');})
+    .finally(()=>{b.innerHTML=rot;b.disabled=false;delete b.dataset.busy;}),30));});
 })();
 </script>
 </body>
