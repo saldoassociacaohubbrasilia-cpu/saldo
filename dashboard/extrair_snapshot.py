@@ -1177,6 +1177,33 @@ s1_pre, s1_pos = resp_s1["pre"], resp_s1["pos"]
 s2_pre_p = [resp_s2["pre"][i] for i in ids_par]
 s2_pos_p = [resp_s2["pos"][i] for i in ids_par]
 s2_pos_all = list(resp_s2["pos"].values())
+
+# --- T0 x T1 com os dois semestres juntos (decisão de 10/12/2026) -------------------------
+# T0 = todos que responderam o Formulário Inicial (1º + 2º semestre); T1 = todos que responderam
+# o Formulário Final (1º + 2º semestre). Grupos não pareados. ITF com os 5 hábitos nos dois semestres.
+T0_J = list(resp_s1["pre"]) + list(resp_s2["pre"].values())
+T1_J = list(resp_s1["pos"]) + list(resp_s2["pos"].values())
+PP_J = lambda fn: pre_pos(T0_J, T1_J, fn)
+ROT_J = {"planeja": "Planeja os gastos", "futuro": "Pensa no futuro antes de gastar", "controla": "Controla ou registra os gastos",
+         "compara": "Compara preços", "guarda": "Guarda dinheiro quando possível", "orcamento": "Sabe organizar um orçamento",
+         "poupar": "Entende a importância de poupar"}
+faixas_j = lambda L: dist([faixa(d.get("quanto_guarda")) for d in L if faixa(d.get("quanto_guarda"))], FAIXAS)
+juntos = {
+    "descricao": "T0 = todos que responderam o Formulário Inicial (1º e 2º semestre); T1 = todos que responderam o Formulário Final (1º e 2º semestre). Grupos não pareados.",
+    "n_t0": len(T0_J), "n_t1": len(T1_J),
+    "n_t0_s1": len(resp_s1["pre"]), "n_t0_s2": len(resp_s2["pre"]),
+    "n_t1_s1": len(resp_s1["pos"]), "n_t1_s2": len(resp_s2["pos"]),
+    "itf": PP_J(itf),
+    "conscientizacao": PP_J(lambda L: media_lik(L, ["orcamento", "poupar"])),
+    "controla": PP_J(lambda L: pct_resp(L, "controla", alto)),
+    "compara": PP_J(lambda L: pct_resp(L, "compara", alto)),
+    "guarda_algum_valor": PP_J(lambda L: pct_resp(L, "quanto_guarda", guarda_algo)),
+    "conta_bancaria_t0": pct_resp(T0_J, "conta", sim),
+    "quanto_guarda": {"t0": faixas_j(T0_J), "t1": faixas_j(T1_J)},
+    "frequencia": [{"chave": k, "item": ROT_J[k], "itf": k in ITF_ITENS, "t0": dist_lik(T0_J, k), "t1": dist_lik(T1_J, k)} for k in LIK_COMUNS],
+    "so_t1": {k: pct_resp(T1_J, k, sim) for k in ["passou_planejar", "passou_pensar", "passou_guardar", "passou_controlar", "familia", "compartilhou"]},
+    "percepcao_t1": {k: dist_lik(T1_J, k) for k in ["preparado", "mudou_consumo", "continuar"]},
+}
 likert_dist = {
     "frequencia": {
         # escala de frequência (Nunca…Sempre) só nos hábitos do ITF; orçamento e poupar são de concordância
@@ -1404,7 +1431,7 @@ dados = {
         "engajamento_espontaneo": espontaneo_s2,
         "premiacao_top3_30_11": premiacao_s2[:3],
     },
-    "formularios": {"s1": form_s1, "s2": form_s2},
+    "formularios": {"s1": form_s1, "s2": form_s2, "juntos": juntos},
     "matriz": matriz,
     "mobilizacao": mobilizacao,
     "enquetes": enquetes,
