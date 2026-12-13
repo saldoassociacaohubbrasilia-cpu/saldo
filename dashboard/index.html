@@ -193,6 +193,7 @@ table.cmp.left td,table.cmp.left th{text-align:left!important}
 .snav a.on svg{color:#fff}
 .snav a .dt{box-shadow:0 0 0 2px #fff}
 .snav a.on{background:var(--navy);color:#fff;font-weight:600}
+.snav [hidden]{display:none!important}
 .snav .sg{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:10px 8px 4px}
 .snav .sg:first-child{padding-top:2px}
 .snav a .dt{width:6px;height:6px;border-radius:50%;background:#C3CBDC;flex:none}
@@ -804,9 +805,26 @@ $('#p-s1').innerHTML=wrap(`
 const nF2=s2.turmas.map(t=>faixa(t.ativacao)).reduce((a,f)=>(a[f]++,a),[0,0,0]);
 const top3=s2.premiacao_top3_30_11, cvp=E.cvp, s2ConcMax=s2.escolas.slice().sort((a,b)=>b.concluintes-a.concluintes)[0], prof1=s2.professores.find(p=>p.posicao===1);
 const esc2top=s2.escolas.find(e=>e.posicao===1);
+/* ITF por dimensão no 2º semestre: indicador aproximado (o formulário não separa as dimensões), mesmos estudantes, escala de 1 a 5 */
+const dimMed=(ks,f)=>ks.reduce((a,k)=>a+PI_K[k][f],0)/ks.length;
+const DIM2=[['Conhecimento',['orcamento','poupar']],['Comportamento',['controla','compara','guarda']],['Planejamento',['planeja','futuro']]]
+  .map(([l,ks])=>({l,ks,a:dimMed(ks,'media_pre'),b:dimMed(ks,'media_pos')}))
+  .concat([{l:'ITF geral',a:PAR.itf.pre/25+1,b:PAR.itf.pos/25+1,g:true}]);
+const D2V=DIM2.slice(0,3).map(x=>({...x,d:L2P(x.b)-L2P(x.a)})), D2UP=D2V.filter(x=>x.d>=1).sort((x,y)=>y.d-x.d), D2EST=D2V.filter(x=>Math.abs(x.d)<1), D2DOWN=D2V.filter(x=>x.d<=-1);
+const lst=a=>a.map(x=>x.l.toLowerCase()).join(' e ');
+const DIM2TIT=D2UP.length?`${D2UP[0].l} foi a dimensão que mais subiu${D2EST.length?`; ${lst(D2EST)} ${D2EST.length>1?'ficaram estáveis':'ficou estável'}`:''}`:'As dimensões ficaram estáveis';
+const DIM2INS=`${D2UP.map(x=>`${x.l} foi de ${pc(L2P(x.a))} para ${pc(L2P(x.b))}`).join('; ')}.${D2DOWN.length?` Recuou: ${lst(D2DOWN)}.`:''} O ITF geral dos 5 hábitos subiu de ${pc(PAR.itf.pre)} para ${pc(PAR.itf.pos)}.`;
+CH.itfDimS2=ch=>grouped(DIM2.map(x=>ch&&ch.getWidth()<560?({Conhecimento:'Conhec.',Comportamento:'Comport.',Planejamento:'Planej.'}[x.l]||x.l):x.l),[{name:'Antes da trilha',color:C.antes,lblColor:C.muted,data:DIM2.map(x=>L2P(x.a))},
+  {name:'Depois da trilha',color:C.cyan,data:DIM2.map(x=>({value:L2P(x.b),itemStyle:{color:x.g?C.navy:C.cyan}}))}],
+  {min:50,max:80,fmt:v=>pc(v,1),tip:ps=>{const x=DIM2[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Antes: ${pc(L2P(x.a),1)} (${n15(x.a)} na escala de 1 a 5)<br>Depois: ${pc(L2P(x.b),1)} (${n15(x.b)} na escala de 1 a 5)<br>Mesmos ${nf(PAR.n)} estudantes`+(x.ks?`<br>Perguntas: ${x.ks.map(k=>PI_K[k].item.toLowerCase()).join(', ')}`:'');}});
 NUM=0;
 $('#p-s2').innerHTML=wrap(`
-  
+  <div class="filtros visoes2" role="group" aria-label="Escolha a turma">
+    <span class="lbl">Ver:</span>
+    <button class="fbtn on" data-v2="seedf" aria-pressed="true">SEEDF · <b>${nf(t2.inscritos)}</b> inscritos</button>
+    <button class="fbtn" data-v2="cvp" aria-pressed="false">CVP · <b>${nf(cvp.inscritos)}</b> inscritos</button>
+  </div>
+  <div id="s2-seedf" data-grupo="seedf">
   <div class="kpis">
     ${kpi({label:'Inscritos',val:t2.inscritos,sub:`meta ${nf(c2.meta)} · ${pc(c2.atingimento_meta)} da meta`,tip:esc(meta.regras.estudante_2s)})}
     ${kpi({label:'Ativação',val:t2.ativacao,dec:1,suf:'%',color:C.cyan,sub:`${nf(t2.engajados)} iniciaram a trilha`,tip:'Ativação = quem iniciou a trilha ÷ inscritos'})}
@@ -824,8 +842,8 @@ $('#p-s2').innerHTML=wrap(`
   <div class="grid">
     ${card({name:'Funil de engajamento',title:`${nf(t2.inscritos)} inscritos, ${nf(t2.engajados)} iniciaram e ${nf(t2.concluintes)} concluíram`,sub:'Inscritos, estudantes que iniciaram a trilha e concluintes · entre parênteses, a % sobre os inscritos',body:chart('funilS2','h360'),
       insight:`De cada 100 inscritos, cerca de ${nf(t2.ativacao)} começaram a trilha e ${nf(t2.concluintes_sobre_inscritos)} chegaram ao fim.`})}
-    ${card({t:[['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por hábito',title:`${RAD_UP[0].item} foi o hábito que mais cresceu`,sub:`Os 5 hábitos do ITF em % (0% = nunca, 100% = sempre) · mesmos ${nf(PAR.n)} estudantes antes e depois da trilha`,body:chart('radarS2','h360'),
-      insight:`No 2º semestre o formulário não separa as dimensões conhecimento, comportamento e planejamento, por isso o gráfico mostra cada hábito do ITF. ${RAD_UP.length} dos ${PI_ITF.length} hábitos avançaram.`})}
+    ${card({t:[['R1'],['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por dimensão',title:DIM2TIT,sub:`Conhecimento, comportamento e planejamento em % (0% = mínimo, 100% = máximo) · mesmos ${nf(PAR.n)} estudantes · cinza = antes da trilha, ciano = depois · azul-marinho = ITF geral depois da trilha`,body:chart('itfDimS2','h320')+selo('aprox','O formulário do 2º semestre não separa as três dimensões. Agrupamos as perguntas: conhecimento = sabe organizar um orçamento e entende a importância de poupar; comportamento = controla os gastos, compara preços e guarda dinheiro; planejamento = planeja os gastos e pensa no futuro antes de gastar. O ITF geral é o dos 5 hábitos. Não comparar diretamente com as dimensões publicadas do 1º semestre.'),
+      insight:DIM2INS})}
   </div>
   <div class="grid wide">${duasCard(Object.assign({},c2,t2),'duasS2')}</div>
   <div class="grid">
@@ -853,20 +871,40 @@ $('#p-s2').innerHTML=wrap(`
     ${card({t:[['R3','3.3']],name:'Antes x depois: os mesmos estudantes',title:`${F2UP[0].item} e ${F2UP[1].item.toLowerCase()} foram os hábitos que mais avançaram`,sub:`Hábitos do ITF (Índice de Transformação Financeira): % que faz "frequentemente" ou "sempre" · Conhecimento e atitude: % que concorda ou concorda totalmente · mesmos ${nf(PAR.n)} estudantes no Inicial e no Final`,body:`<div class="mini"><h4>Hábitos do ITF</h4>${chart('f2ParItf','h280')}</div><div class="mini" style="margin-top:14px"><h4>Conhecimento e atitude (fora do ITF)</h4>${chart('f2ParFora','h160')}</div>`,insight:`<b>Hábitos do ITF:</b> ${F2UP.length} dos ${PI_ITF.length} ficaram mais frequentes. ${F2DOWN.length?'Recuaram: '+F2DOWN.map(x=>x.item.toLowerCase()).join(' e ')+'.':''}<br><b>Conhecimento e atitude (fora do ITF):</b> ${PI_FORA.map(x=>mudouTxt(x.item,x.pct_alto_pre,x.pct_alto_pos)).join('; ')}.`})}
     ${card({t:[['R4']],name:'O que mudou, nas palavras deles',title:`"${esc(DM[0].rotulo)}" é a mudança mais citada`,sub:`Resposta aberta do Formulário Final agrupada por tema · % das ${nf(AD.descreve_mudanca.n_validas)} respostas com conteúdo (sem "outros")`,body:chart('f2Desc','h360')})}
   </div>
-  <sl-details summary="Ver mais: semanas de uso, módulos por turma e a turma CVP">
+  <sl-details summary="Ver mais: hábitos, semanas de uso e módulos por turma">
+    <div class="grid wide">${card({t:[['R3','3.3']],name:'ITF (Índice de Transformação Financeira) por hábito',title:`${RAD_UP[0].item} foi o hábito que mais cresceu`,sub:`Os 5 hábitos do ITF em % (0% = nunca, 100% = sempre) · mesmos ${nf(PAR.n)} estudantes antes e depois da trilha`,body:chart('radarS2','h360'),
+      insight:`No 2º semestre o formulário não separa as dimensões conhecimento, comportamento e planejamento, por isso o gráfico mostra cada hábito do ITF. ${RAD_UP.length} dos ${PI_ITF.length} hábitos avançaram.`})}</div>
     <div class="grid wide">${card({name:'Uso da trilha por semana',title:'',sub:'Estudantes ativos por semana e total acumulado que chegou ao fim',body:chart('linhaTempo','h280'),
       insight:'A linha termina em 141 porque 1 estudante fez o módulo final sem ter 100% da trilha. O total oficial de concluintes é 140.'})}</div>
     <div class="grid wide">${card({name:'Módulos concluídos por turma',title:'',sub:'% de cada turma que concluiu cada módulo · quanto mais escuro, mais estudantes chegaram lá',body:chart('heatTurmas','h620'),
       insight:'Os dois últimos módulos somam 141 estudantes porque 1 estudante fez o módulo final sem ter 100% da trilha. O total oficial de concluintes é 140.'})}</div>
-    <h2 class="sec"><i data-lucide="layers"></i>CVP Trilha Saldo+ · bloco separado (turma em andamento)</h2>
-    <div class="kpis">
-      ${kpi({label:'Inscritos CVP',val:cvp.inscritos,color:C.navyL,tip:esc(cvp.obs)})}
-      ${kpi({label:'Ativação CVP',val:cvp.ativacao,dec:1,suf:'%',color:C.navyL,sub:`${cvp.engajados} iniciaram`})}
-      ${kpi({label:'Progresso médio',val:cvp.progresso_medio_engajados,dec:1,suf:'%',color:C.navyL,sub:'de quem iniciou'})}
-      ${kpi({label:'Concluintes CVP',val:cvp.concluintes,color:C.navyL,sub:'turma em andamento'})}
-    </div>
   </sl-details>
-  <div class="note"><b>Em resumo:</b> o 2º semestre de 2026 teve ${nf(t2.inscritos)} inscritos em ${c2.escolas} escolas, acima da meta de ${nf(c2.meta)}. Dois em cada três começaram a trilha e ${nf(t2.concluintes)} concluíram os 20 módulos, com nota média de ${pc(t2.nota_media)} na plataforma. ${esc(top3[0])}, ${esc(top3[1])} e ${esc(top3[2])} formam o pódio.</div>`);
+  <div class="note"><b>Em resumo:</b> o 2º semestre de 2026 teve ${nf(t2.inscritos)} inscritos em ${c2.escolas} escolas, acima da meta de ${nf(c2.meta)}. Dois em cada três começaram a trilha e ${nf(t2.concluintes)} concluíram os 20 módulos, com nota média de ${pc(t2.nota_media)} na plataforma. ${esc(top3[0])}, ${esc(top3[1])} e ${esc(top3[2])} formam o pódio.</div>
+  </div>
+  <div id="s2-cvp" data-grupo="cvp" hidden>${(NUM=0,'')}
+  <p class="motivo" style="font-size:13.5px;margin:0 0 16px">Turma da CVP na Trilha Saldo+, ainda em andamento. Ela fica separada da SEEDF e <b>não entra</b> nos ${nf(t2.inscritos)} inscritos do 2º semestre nem no total de 2026.</p>
+  <div class="kpis">
+    ${kpi({label:'Inscritos',val:cvp.inscritos,color:C.navy,sub:'estudantes da turma CVP',tip:esc(cvp.obs)})}
+    ${kpi({label:'Ativação',val:cvp.ativacao,dec:1,suf:'%',color:C.cyan,sub:`${nf(cvp.engajados)} iniciaram a trilha`,tip:'Ativação = quem iniciou a trilha ÷ inscritos'})}
+    ${kpi({label:'Progresso médio',val:cvp.progresso_medio_engajados,dec:1,suf:'%',color:C.navyL,sub:'da trilha, entre quem iniciou'})}
+    ${kpi({label:'Concluintes',val:cvp.concluintes,color:C.ora,sub:'turma em andamento',tip:'Ninguém concluiu ainda porque a turma está em andamento.'})}
+  </div>
+  <div class="grid">
+    ${card({t:['entrega'],name:'Módulos com resposta',title:`A turma está no começo da trilha: ${nf(cvp.modulos_com_resposta[0].estudantes)} estudantes passaram pelas boas-vindas`,sub:`Estudantes que responderam cada módulo · ${nf(cvp.inscritos)} inscritos`,body:chart('cvpModulos','h360'),
+      insight:`${nf(cvp.engajados)} dos ${nf(cvp.inscritos)} inscritos iniciaram a trilha e, em média, fizeram ${pc(cvp.progresso_medio_engajados)} dela.`})}
+    ${card({name:'Indicadores de resultado',title:'Os resultados da CVP ainda não podem ser medidos',sub:'Teoria da Mudança · R1 a R6',chart:false,
+      body:`<div class="tiles">${tile(nf(cvp.formulario_inicial_n),'responderam o Formulário Inicial',C.navy)}${tile('0','responderam o Formulário Final',C.oraD)}</div>
+      <p style="margin:12px 0 6px">${selo('pend','A turma ainda não chegou ao Formulário Final. Sem ele não há antes x depois, ITF nem os demais indicadores de R1 a R6.')}</p>`,
+      insight:'Quando a turma terminar, a CVP ganha os mesmos gráficos de antes x depois da SEEDF, sempre separada dela.'})}
+  </div>
+  <div class="note"><b>Em resumo:</b> a turma da CVP tem ${nf(cvp.inscritos)} inscritos, ${nf(cvp.engajados)} já iniciaram a trilha e ninguém concluiu ainda, porque a turma está em andamento. Ela é acompanhada à parte e não entra nos totais da SEEDF.</div>
+  </div>`);
+CH.cvpModulos=()=>{const R=cvp.modulos_com_resposta;return hbar(R.map(x=>x.modulo.replace(/:.*$/,'')),R.map(x=>x.estudantes),{fmt:v=>nf(v),labelW:180,max:cvp.inscritos,colors:R.map((x,i)=>i===0?C.mag:C.ora),
+  tip:ps=>`<b>${esc(R[ps[0].dataIndex].modulo)}</b><br>${nf(R[ps[0].dataIndex].estudantes)} estudantes`});};
+$('#p-s2').addEventListener('click',ev=>{const b=ev.target.closest('[data-v2]');if(!b)return;const v=b.dataset.v2;
+  $$('#p-s2 [data-grupo]').forEach(x=>x.hidden=x.dataset.grupo!==v);
+  $$('#p-s2 [data-v2]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
+  onShow('s2');});
 
 /* ---------- 4. Teoria da Mudança ---------- */
 const g41=J.guarda_algum_valor, IM=E.itf_individual_s2, QG=E.pareado.quanto_guarda;
@@ -1236,10 +1274,11 @@ function addNav(id){
   body.querySelectorAll('h2.sec, .card > h3, sl-details').forEach(el=>{
     if(el.tagName!=='SL-DETAILS'&&el.closest('sl-details')) return;
     const tgt=el.tagName==='H3'?el.closest('.card'):el; tgt.id=tgt.id||`nav-${id}-${++k}`;
-    if(el.tagName==='H2') html+=`<div class="sg">${esc(el.textContent.trim())}</div>`;
+    const gr=tgt.closest('[data-grupo]'), g=gr?` data-grupo="${gr.dataset.grupo}"${gr.hidden?' hidden':''}`:'';
+    if(el.tagName==='H2') html+=`<div class="sg"${g}>${esc(el.textContent.trim())}</div>`;
     else{const txt=el.tagName==='SL-DETAILS'?(el.getAttribute('summary')||'Ver mais'):el.textContent.trim();
       const cor=NAVCOR[alvos.length%NAVCOR.length];
-      html+=`<a href="#${tgt.id}" data-alvo="${tgt.id}"><span class="dt" style="background:${cor}"></span>${esc(txt)}</a>`; alvos.push(tgt);}
+      html+=`<a href="#${tgt.id}" data-alvo="${tgt.id}"${g}><span class="dt" style="background:${cor}"></span>${esc(txt)}</a>`; alvos.push(tgt);}
   });
   if(!alvos.length){P.replaceChildren(...(kp?[kp]:[]),...nodes);return;}
   nav.innerHTML=html;
