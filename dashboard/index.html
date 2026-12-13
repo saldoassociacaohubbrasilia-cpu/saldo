@@ -430,11 +430,12 @@ function ichip(code){
   else if(I.status==='pendente'){extra=selo('pend',I.motivo);}
   else if(I.tipo==='pre_pos'){const b=s2of(code),a=J[PAIRKEY[code]]||null,m=a||b;
     v=`<span class="pre">${fu(m.pre,u)}</span><span class="ar">→</span><span class="pos">${fu(m.pos,u)}</span>`;
-    d=a?`T0 → T1 · ${nf(a.n_pre)} / ${nf(a.n_pos)} respostas`:`2º sem · ${b.pareado?`mesmos ${b.n_pos} estudantes`:`N ${b.n_pre} / ${b.n_pos}`}`;
+    d=a?`T0 → T1 · ${nf(a.n_pre)} / ${nf(a.n_pos)} respostas (grupos diferentes)${b&&b.pareado?`<br><b>mesmos ${b.n_pos} estudantes do 2º sem: ${fu(b.pre,u)} → ${fu(b.pos,u)}</b>`:''}`:`2º sem · ${b.pareado?`mesmos ${b.n_pos} estudantes`:`N ${b.n_pre} / ${b.n_pos}`}`;
     tipx=(u==='1–5'?'Média de 1 a 5 convertida em %: 1 (discordo totalmente) = 0%, 5 (concordo totalmente) = 100%.<br>':u==='pts'?'Nota de 0 a 100, mostrada em % de acerto.<br>':'')+(a?`Antes (T0) → depois (T1), 1º e 2º semestre juntos: ${fuD(a.pre,u)} → ${fuD(a.pos,u)}`+(b&&b.pareado?`<br>Só os mesmos ${b.n_pos} estudantes do 2º semestre: ${fuD(b.pre,u)} → ${fuD(b.pos,u)}`:''):`2º sem: ${fuD(b.pre,u)} → ${fuD(b.pos,u)}`);}
   else if(I.tipo==='pos'){v=`<span class="pos">${pc(I.s2.valor)}</span>`;d=`nota média ${pc(I.s2.nota_media)} · ${nf(I.s2.n)} estudantes`;}
   else if(I.tipo==='pre'){const x=code==='4.2'?J.conta_bancaria_t0:I.s2;v=`<span class="pre">${pc(x.pct)}</span>`;d=code==='4.2'?`só antes da trilha (T0) · ${nf(x.n)} respostas`:'só a linha de base (início)';}
   else if(I.tipo==='por_escola'){v=pc(I.s2.geral);d='dos engajados jogaram fora da aula';}
+  if(code==='3.2')extra+=`<div class="d">Medido pela pergunta "compara preços antes de comprar". Não é o hábito "planeja os gastos", do ITF.</div>`;
   return `<div class="ichip" style="--ic:${RCOL(r)}"><div class="t"><span>${code}</span>${stBadge(I.status)}</div><div class="n">${esc(SHORT[code])}</div>
     <div class="v">${v}</div>${d?`<div class="d">${d}</div>`:''}${extra}<span class="how" data-tippy-content="${attr(how+(tipx?'<br><br>'+tipx:''))}"><i data-lucide="circle-help"></i>como é medido</span></div>`;
 }
@@ -686,30 +687,31 @@ function cmpChart(){
 }
 const HABK=['passou_planejar','passou_pensar','passou_guardar','passou_controlar'], HABV=HABK.map(k=>J.so_t1[k].pct);
 const ITFI=E.itf_individual_s2, QGV={pre:J.quanto_guarda.t0,pos:J.quanto_guarda.t1};
-const TT=`antes (T0) e depois (T1) da trilha · 1º e 2º semestre juntos`;
+const TT=`antes (T0) e depois (T1) · grupos diferentes, 1º e 2º semestre juntos`;
+const MESMOS=(k,f=pc)=>`mesmos ${nf(PAR.n)} estudantes do 2º sem: ${f(PAR[k].pre)} → ${f(PAR[k].pos)}`;
 const DESTAQUES=[
-  {n:'8 em cada 10',f:'dizem ter mudado hábitos financeiros depois da trilha',s:`depois da trilha (T1) · ${nf(J.n_t1)} estudantes · de ${pc(Math.min(...HABV))} a ${pc(Math.max(...HABV))}, conforme o hábito`,c:C.cyan,t:C.cyanD,
+  {n:'8 em cada 10',f:`dos ${nf(J.n_t1)} estudantes que responderam o formulário final dizem ter mudado hábitos financeiros`,s:`Formulário Final (T1) · base: ${nf(J.n_t1)} respondentes, não o total de inscritos · de ${pc(Math.min(...HABV))} a ${pc(Math.max(...HABV))}, conforme o hábito`,c:C.cyan,t:C.cyanD,
    tip:'Formulário Final (T1), 1º e 2º semestre juntos: passou a planejar os gastos, pensar antes de comprar, guardar dinheiro e controlar os gastos.'},
-  {n:`${pc(J.guarda_algum_valor.pre)} → ${pc(J.guarda_algum_valor.pos)}`,f:'dos estudantes guardam algum dinheiro todo mês',s:TT,c:C.ora,t:C.oraD,
+  {n:`${pc(J.guarda_algum_valor.pre)} → ${pc(J.guarda_algum_valor.pos)}`,f:'dos estudantes guardam algum dinheiro todo mês',s:`${TT} · ${MESMOS('guarda_algum_valor')}`,c:C.ora,t:C.oraD,
    tip:`${nf(J.guarda_algum_valor.n_pre)} respostas antes e ${nf(J.guarda_algum_valor.n_pos)} depois. Só os mesmos ${nf(PAR.n)} estudantes do 2º semestre: ${pc(PAR.guarda_algum_valor.pre)} → ${pc(PAR.guarda_algum_valor.pos)}.`},
   {n:`${pc(QGV.pre.itens[4].pct)} → ${pc(QGV.pos.itens[4].pct)}`,f:'quase dobrou a parcela que guarda mais de R$ 300 por mês',s:TT,c:C.ora,t:C.oraD,
    tip:`Faixa "acima de R$ 300", entre quem respondeu quanto guarda: ${nf(QGV.pre.n)} antes e ${nf(QGV.pos.n)} depois da trilha.`},
   {n:pc(USA_SIM),f:'dizem usar melhor o dinheiro que recebem',s:`Formulário Final · ${nf(AD.n)} estudantes · 2º semestre`,c:C.cyan,t:C.cyanD,
    tip:'"Sim, muito melhor" ou "sim, um pouco melhor".'},
-  {n:`${pc(J.itf.pre)} → ${pc(J.itf.pos)}`,f:'subiu a prática dos bons hábitos financeiros (ITF, Índice de Transformação Financeira)',s:TT,c:C.navy,t:C.navy,
+  {n:`${pc(J.itf.pre)} → ${pc(J.itf.pos)}`,f:'subiu a prática dos bons hábitos financeiros (ITF, Índice de Transformação Financeira)',s:`${TT} · ${MESMOS('itf')}`,c:C.navy,t:C.navy,
    tip:`ITF: 0% = nunca praticam os bons hábitos, 100% = sempre. ${nf(J.itf.n_pre)} respostas antes e ${nf(J.itf.n_pos)} depois. No 2º semestre, entre os mesmos ${nf(ITFI.n)} estudantes, ${pc(ITFI.melhorou)} melhoraram o próprio índice.`},
   {n:pc(J.so_t1.familia.pct),f:'conversaram sobre dinheiro com a família',s:`depois da trilha (T1) · ${nf(J.so_t1.familia.n)} estudantes dos dois semestres`,c:C.mag,t:C.magD,
    tip:'O aprendizado chega em casa: sinal de que o aprendizado se espalha (resultado 6).'}];
 const META_SOMA=sum(KS.map(k=>cic[k].meta||0)), PART_ESC=sum(KS.map(k=>cic[k].escolas||0)), INSC=sum(KS.map(k=>cic[k].inscritos));
 $('#p-visao').innerHTML=wrap(`
   <div class="kpis">
-    ${kpi({label:'Inscrições',val:ac.estudantes_mobilizados,sub:'nos 3 ciclos',tip:`Piloto ${nf(cic.piloto.inscritos)} + 1º sem ${nf(c1.inscritos)} + 2º sem ${nf(c2.inscritos)}. Quem participou de mais de um ciclo conta mais de uma vez.`})}
+    ${kpi({label:'Inscrições',val:ac.estudantes_mobilizados,sub:'nos 3 ciclos',tip:`Piloto ${nf(cic.piloto.inscritos)} + 1º sem ${nf(c1.inscritos)} + 2º sem ${nf(c2.inscritos)}. Quem participou de mais de um ciclo conta mais de uma vez. A turma CVP (${nf(E.cvp.inscritos)} inscritos, em andamento) fica separada e não entra nesses totais.`})}
     ${kpi({label:'Iniciaram a trilha',val:sum(ENG),color:C.cyan,sub:'engajados nos 3 ciclos',tip:`Piloto ${nf(ENG[0])} + 1º sem ${nf(ENG[1])} + 2º sem ${nf(ENG[2])}`})}
     ${kpi({label:'Concluíram',val:sum(CONC),color:C.ora,sub:'nos 3 ciclos',tip:`Piloto ${nf(CONC[0])} + 1º sem ${nf(CONC[1])} + 2º sem ${nf(CONC[2])}`})}
     ${kpi({label:'Escolas em 2026',val:ac.escolas_distintas_1s_2s,color:C.mag,sub:`${nf(ac.turmas_soma)} turmas em 2026`,tip:`Escolas diferentes no 1º e no 2º semestre. Piloto: ${ac.escolas_por_ciclo.piloto} escolas.`})}
   </div>
   <div class="grid wide">
-    ${card({t:[['R3'],['R4'],['R6']],name:'Destaques do impacto',title:`Quase ${nf(Math.round(INSC/1000))} mil estudantes inscritos no programa, e 8 em cada 10 dizem ter mudado hábitos financeiros depois da trilha`,sub:'Principais resultados dos formulários de avaliação · passe o mouse para ver a explicação e clique para ver os detalhes',chart:false,
+    ${card({t:[['R3'],['R4'],['R6']],name:'Destaques do impacto',title:`Quase ${nf(Math.round(INSC/1000))} mil estudantes inscritos no programa; entre os ${nf(J.n_t1)} que responderam o formulário final, 8 em cada 10 dizem ter mudado hábitos financeiros`,sub:'Principais resultados dos formulários de avaliação · passe o mouse para ver a explicação e clique para ver os detalhes',chart:false,
       body:`<div class="tiles t2 t3">${DESTAQUES.map(d=>`<button class="tile imp" data-ir="tdm" data-tippy-content="${attr(d.tip+'<br><br>Clique para ver na aba Impacto Social.')}"><span class="n" style="color:${d.t}">${d.n}</span><span class="l">${d.f}</span><span class="src">${d.s}</span></button>`).join('')}</div>`,
       insight:'A trilha mudou a forma como os estudantes lidam com o dinheiro: mais estudantes planejam, guardam e levam o assunto para casa.'})}
   </div>
@@ -725,7 +727,7 @@ $('#p-visao').innerHTML=wrap(`
   <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`De ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)} inscritos e de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)} concluintes`,sub:'Cada barra vai do número do Piloto (azul) à soma do 1º e do 2º semestre de 2026 (laranja)',body:chart('cresc26','h240'),
     insight:`Somando os dois semestres de 2026, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. O Piloto foi pequeno (${nf(CRESC26[2].a)} concluintes), e 2026 soma dois semestres: por isso o crescimento em % fica muito alto e não deve ser lido como ganho de eficiência. Para comparar eficiência, veja as taxas de ativação, conclusão e retenção.`})}</div>
   <div class="grid wide">
-    ${card({t:[['R3','3.2'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:'Cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'levaram o aprendizado para casa (resultado 6)']]),
+    ${card({t:[['R3'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:`Entre os ${nf(J.n_t1)} que responderam o formulário final, cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa`,sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'levaram o aprendizado para casa (resultado 6)']]),
       insight:`De ${pc(Math.min(...HABV))} a ${pc(Math.max(...HABV))} dizem ter mudado cada um dos quatro hábitos. ${pc(J.so_t1.compartilhou.pct)} compartilharam o que aprenderam e ${pc(J.so_t1.familia.pct)} conversaram sobre dinheiro com a família.`})}
   </div>
   <div class="grid">
@@ -1012,11 +1014,12 @@ NUM=0;
 $('#p-tdm').innerHTML=wrap(`
   
   <div class="kpis">
-    ${kpi({label:'ITF',html:`${cu(J.itf.pre)}%<span class="ar">→</span>${cu(J.itf.pos)}%`,color:C.cyan,sub:'Índice de Transformação Financeira: prática dos bons hábitos, antes (T0) e depois (T1)',tip:`O ITF mostra o quanto os estudantes praticam os bons hábitos financeiros: 0% = nunca praticam, 100% = sempre praticam.<br>${pc(J.itf.pre,1)} → ${pc(J.itf.pos,1)} · ${nf(J.itf.n_pre)} respostas antes e ${nf(J.itf.n_pos)} depois, 1º e 2º semestre juntos.`})}
+    ${kpi({label:'ITF',html:`${cu(J.itf.pre)}%<span class="ar">→</span>${cu(J.itf.pos)}%`,color:C.cyan,sub:`Índice de Transformação Financeira, antes (T0) e depois (T1) · ${MESMOS('itf')}`,tip:`O ITF mostra o quanto os estudantes praticam os bons hábitos financeiros: 0% = nunca praticam, 100% = sempre praticam.<br>${pc(J.itf.pre,1)} → ${pc(J.itf.pos,1)} · ${nf(J.itf.n_pre)} respostas antes e ${nf(J.itf.n_pos)} depois, 1º e 2º semestre juntos.`})}
     ${kpi({label:'Melhoraram o ITF',val:IM.melhorou,suf:'%',color:C.mag,sub:`dos mesmos ${IM.n} estudantes do 2º semestre`,tip:`Estudantes que responderam os dois formulários, comparados com eles mesmos.<br>Melhorou: ${pc(IM.melhorou,1)} · ficou igual: ${pc(IM.igual,1)} · piorou: ${pc(IM.piorou,1)}`})}
-    ${kpi({label:'Guardam dinheiro todo mês',html:`${cu(g41.pre)}%<span class="ar">→</span>${cu(g41.pos)}%`,color:C.ora,sub:'antes (T0) e depois (T1) da trilha',tip:`${nf(g41.n_pre)} respostas antes e ${nf(g41.n_pos)} depois, 1º e 2º semestre juntos.`})}
-    ${kpi({label:'Controlam os gastos',html:`${cu(J.controla.pre)}%<span class="ar">→</span>${cu(J.controla.pos)}%`,color:C.navy,sub:'"frequentemente" ou "sempre", antes (T0) e depois (T1)',tip:`${nf(J.controla.n_pre)} respostas antes e ${nf(J.controla.n_pos)} depois, 1º e 2º semestre juntos.`})}
+    ${kpi({label:'Guardam dinheiro todo mês',html:`${cu(g41.pre)}%<span class="ar">→</span>${cu(g41.pos)}%`,color:C.ora,sub:`antes (T0) e depois (T1) · ${MESMOS('guarda_algum_valor')}`,tip:`${nf(g41.n_pre)} respostas antes e ${nf(g41.n_pos)} depois, 1º e 2º semestre juntos.`})}
+    ${kpi({label:'Controlam os gastos',html:`${cu(J.controla.pre)}%<span class="ar">→</span>${cu(J.controla.pos)}%`,color:C.navy,sub:`"frequentemente" ou "sempre" · ${MESMOS('controla')}`,tip:`${nf(J.controla.n_pre)} respostas antes e ${nf(J.controla.n_pos)} depois, 1º e 2º semestre juntos.`})}
   </div>
+  <div class="note" style="border-left-color:var(--orange)"><b>Como ler o antes x depois:</b> T0 (${nf(J.n_t0)} estudantes) e T1 (${nf(J.n_t1)}) são grupos diferentes: reúnem todos que responderam cada formulário nos dois semestres, e só parte respondeu os dois. A comparação mais forte é a dos <b>mesmos ${nf(PAR.n)} estudantes</b> do 2º semestre, que aparece nos cards como "mesmos ${nf(PAR.n)} estudantes".</div>
   <div class="scrolly">
     <aside class="snav" aria-label="Resultados">${['R1','R2','R3','R4','R5','R6'].map(r=>`<a href="#sec-${r}" data-r="${r}" style="--ic:${['#00B4AA','#EC8322','#FC027D','#2C4A87','#7B8CB0','#00756F'][+r.slice(1)-1]}"><i data-lucide="${RICON[r]}"></i>${r.slice(1)} · ${RSHORT[r]}</a>`).join('')}
       <a href="#sec-R7" data-r="R7" style="--ic:#C4005F"><i data-lucide="sparkles"></i>7 a 9 · próximos marcos</a><a href="#sec-matriz" data-r="matriz" style="--ic:#002364"><i data-lucide="table-2"></i>Matriz completa</a></aside>
@@ -1033,7 +1036,7 @@ $('#p-tdm').innerHTML=wrap(`
 
       <section class="step" id="sec-R3" data-r="R3">${stepHead('R3',`O comportamento financeiro melhorou depois da trilha. "${LKG[0].item}" e "${LKG[1].item.toLowerCase()}" foram os maiores avanços.`)}
         <div class="grid wide">${card({t:[['R3','3.1'],['R3','3.2']],name:'Controle de gastos e comparação de preços',title:'Mais estudantes passaram a controlar os gastos',sub:'% que faz "frequentemente" ou "sempre" · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos · passe o mouse para ver quantos responderam',body:chart('r3Bars','h200'),
-          insight:`Controlar os gastos passou de ${pc(J.controla.pre)} para ${pc(J.controla.pos)}. Comparar preços já era comum e quase não mudou (${pc(J.compara.pre)} para ${pc(J.compara.pos)}).`})}</div>
+          insight:`Controlar os gastos passou de ${pc(J.controla.pre)} para ${pc(J.controla.pos)}. <b>Comparar preços</b> é a pergunta que mede o indicador 3.2 (planejar antes de comprar): já era comum e quase não mudou com os dois semestres juntos (${pc(J.compara.pre)} para ${pc(J.compara.pos)}), e caiu entre os mesmos ${nf(PAR.n)} estudantes do 2º semestre (${pc(PAR.compara.pre)} para ${pc(PAR.compara.pos)}). Já <b>"planeja os gastos"</b> é outro hábito, do ITF, e foi o que mais avançou: são duas perguntas diferentes.`})}</div>
         <div class="grid">
           ${card({t:[['R3','3.3']],name:'Índice de Transformação Financeira (ITF)',title:'O índice de comportamento financeiro subiu depois da trilha',sub:`ITF em %: 0% = nunca praticam os bons hábitos financeiros, 100% = sempre praticam · ${nf(J.itf.n_pre)} respostas antes (T0) e ${nf(J.itf.n_pos)} depois (T1), 1º e 2º semestre juntos`,body:chart('itf','h280'),
             insight:`O ITF passou de ${pc(J.itf.pre)} para ${pc(J.itf.pos)}. Entre os mesmos ${nf(PAR.n)} estudantes do 2º semestre, foi de ${pc(PAR.itf.pre)} para ${pc(PAR.itf.pos)}.`})}
@@ -1050,7 +1053,7 @@ $('#p-tdm').innerHTML=wrap(`
           ${card({t:[['R3','3.3']],name:'Ganho por hábito',title:`"${HJG[0].l}" foi o hábito que mais ganhou estudantes praticando com frequência`,sub:'Variação, em pontos percentuais, de quem faz "frequentemente" ou "sempre", do antes (T0) para o depois (T1) da trilha · 1º e 2º semestre juntos',body:chart('ganhoHab','h240'),
             insight:`"${HJG[0].l}" ganhou ${nf(HJG[0].tb-HJG[0].ta,0)} pontos: de ${pc(HJG[0].ta)} para ${pc(HJG[0].tb)} dos estudantes.`})}
         </div>
-        <div class="grid wide">${card({t:[['R3','3.2']],name:'Mudanças de comportamento',title:'Cerca de 8 em cada 10 dizem ter mudado hábitos depois da trilha',sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280')})}</div></section>
+        <div class="grid wide">${card({t:[['R3']],name:'Mudanças de comportamento',title:`Entre os ${nf(J.n_t1)} que responderam o formulário final, cerca de 8 em cada 10 dizem ter mudado hábitos`,sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280')})}</div></section>
 
       <section class="step" id="sec-R4" data-r="R4">${stepHead('R4','Mais estudantes passaram a guardar dinheiro e a perceber mudanças no uso do próprio dinheiro.')}
         <div class="grid wide">
@@ -1062,7 +1065,7 @@ $('#p-tdm').innerHTML=wrap(`
             body:sbar('1º semestre · percebeu mudança na forma de usar o dinheiro?',pctOf(F.s1.percebeu_mudanca,PERC1).map((p,i)=>({rot:PERC1[i],pct:p,cor:MUDCOR[i],txt:i===0||i===3?'#fff':C.navy})),nPerc)
               +sbar('2º semestre · sente que usa melhor o dinheiro que recebe?',pctOf(F.s2.usa_melhor,USA).map((p,i)=>({rot:USA[i],pct:p,cor:MUDCOR[i],txt:i===0||i===3?'#fff':C.navy})),nUsa)
               +leg([[MUDCOR[0],'grande mudança / muito melhor'],[MUDCOR[1],'alguma mudança / um pouco melhor'],[MUDCOR[2],'pouca mudança / não mudou'],[MUDCOR[3],'nenhuma mudança / piorou']]),
-            insight:'Quase 8 em cada 10 estudantes perceberam mudança. As perguntas foram um pouco diferentes em cada semestre.'})}
+            insight:'Quase 8 em cada 10 dos estudantes que responderam o formulário final perceberam mudança. As perguntas foram um pouco diferentes em cada semestre.'})}
           ${card({t:[['R4','4.1']],name:'Quanto guardam por mês',title:'Quase dobrou a parcela que guarda mais de R$ 300 por mês',sub:`Quanto guarda por mês · ${nf(J.quanto_guarda.t0.n)} respostas antes (T0) e ${nf(J.quanto_guarda.t1.n)} depois (T1), 1º e 2º semestre juntos`,body:chart('guardaS2','h280'),
             insight:`Quem guarda mais de R$ 300 passou de ${pc(J.quanto_guarda.t0.itens[4].pct)} para ${pc(J.quanto_guarda.t1.itens[4].pct)}. Quem não guarda nada caiu de ${pc(J.quanto_guarda.t0.itens[0].pct)} para ${pc(J.quanto_guarda.t1.itens[0].pct)}.`})}
         </div>
@@ -1319,7 +1322,13 @@ window.opcoesDownload=el=>{const disp=new WeakMap(),emFluxo=x=>{const p=x.parent
     return /^(IMG|IFRAME|VIDEO|SCRIPT|NOSCRIPT)$/.test(x.tagName);}};};
 document.addEventListener('click',ev=>{const b=ev.target.closest('.dl-btn');if(!b||!window.html2canvas||b.dataset.busy)return;const el=b.closest('.card');
   const rot=b.innerHTML;b.dataset.busy='1';b.disabled=true;b.innerHTML='Gerando imagem…';
-  requestAnimationFrame(()=>setTimeout(()=>html2canvas(el,opcoesDownload(el)).then(cv=>{const t=(el.querySelector('h3')||{}).textContent||'grafico';
+  requestAnimationFrame(()=>setTimeout(()=>html2canvas(el,opcoesDownload(el)).then(cv0=>{const t=(el.querySelector('h3')||{}).textContent||'grafico';
+    const aba=(document.querySelector('#abas button.ativa')||{}).textContent||'', vis=el.closest('[data-grupo]'), sc=2, H=46*sc;
+    const cv=document.createElement('canvas'); cv.width=cv0.width; cv.height=cv0.height+H; const g=cv.getContext('2d');
+    g.fillStyle='#ffffff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(cv0,0,0);
+    g.fillStyle='#E3E8F2'; g.fillRect(0,cv0.height,cv.width,1*sc); g.fillStyle='#002364'; g.textBaseline='middle';
+    g.font=`600 ${12*sc}px Poppins, sans-serif`; g.fillText(`Saldo+ · ${aba.trim()}${vis?' · '+(vis.dataset.grupo==='cvp'?'CVP':'SEEDF'):''} · Dados de referência: ${DADOS.meta.data_referencia}`,16*sc,cv0.height+15*sc);
+    g.fillStyle='#4A5675'; g.font=`400 ${10.5*sc}px Poppins, sans-serif`; g.fillText('Fonte: API Ludos Pro e formulários de avaliação do Saldo+ · a base (N) de cada gráfico está no subtítulo do card',16*sc,cv0.height+33*sc);
     cv.toBlob(bl=>{const a=document.createElement('a'),u=URL.createObjectURL(bl);a.download='saldo-'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,60)+'.png';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);},'image/png');})
     .catch(e=>{console.error(e);alert('Não foi possível gerar a imagem. Tente de novo.');})
     .finally(()=>{b.innerHTML=rot;b.disabled=false;delete b.dataset.busy;}),30));});
