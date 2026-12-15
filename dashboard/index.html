@@ -940,10 +940,6 @@ const modBars=(rows,ch)=>{const o=hbar(rows.map(r=>r.l),rows.map(r=>r.nota),{max
 const ENG2=t2.engajados;
 const pendAviso=(itens,motivo)=>`<div class="note" style="border-left-color:#A9B4CC">${selo('pend')}${itens.map(([c,n])=>`<b>${c} ${esc(n)}</b>`).join(' e ')}: ${esc(motivo)}</div>`;
 const wafHTML=on=>`<div class="waf" role="img" aria-label="${on} de cada 10 estudantes">${Array.from({length:10},(_,i)=>`<span class="${i<on?'on':''}"><i data-lucide="user"></i></span>`).join('')}</div>`;
-const r1Visual=()=>`<div class="grid wide">
-  ${card({t:[['R1','1.3']],name:'Conscientização, antes x depois',title:'A conscientização já era alta e se manteve depois da trilha',sub:'Em %: 0% = nada, 100% = máximo · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos',body:chart('r1Bars','h200'),
-    insight:`Conscientização sobre poupar e planejar (orçamento e importância de poupar): ${pc(L2P(JC.pre))} antes e ${pc(L2P(JC.pos))} depois da trilha. Como os estudantes já chegam conscientes, o ganho maior aparece na prática (resultado 3).`})}
-</div>`;
 /* ---- R2 a R6 em gráficos ---- */
 const IND=c=>M['R'+c.split('.')[0]].indicadores[c];
 const wafCard=(code,{name,title,sub,lbl,insight})=>{const I=IND(code),on=Math.round(I.s2.valor/10);
@@ -1030,19 +1026,27 @@ $('#p-tdm').innerHTML=wrap(`
     <aside class="snav" aria-label="Resultados">${['R1','R2','R3','R4','R5','R6'].map(r=>`<a href="#sec-${r}" data-r="${r}" style="--ic:${['#00B4AA','#EC8322','#FC027D','#2C4A87','#7B8CB0','#00756F'][+r.slice(1)-1]}"><i data-lucide="${RICON[r]}"></i>${r.slice(1)} · ${RSHORT[r]}</a>`).join('')}
       <a href="#sec-R7" data-r="R7" style="--ic:#C4005F"><i data-lucide="sparkles"></i>7 a 9 · próximos marcos</a><a href="#sec-matriz" data-r="matriz" style="--ic:#002364"><i data-lucide="table-2"></i>Matriz completa</a></aside>
     <div>
-      <section class="step" id="sec-R1" data-r="R1">${stepHead('R1','Os estudantes já chegam conscientes sobre poupar e planejar, e continuam assim depois da trilha.')}${r1Visual()}
-        <div class="grid wide">${card({t:[['R1','1.3']],name:'Percepção e transformação',title:'A maioria pretende continuar aplicando o que aprendeu',sub:`Concordância com três afirmações do Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('percepcao','h200'),
-          insight:`${pc(top2(J.percepcao_t1.continuar.pct))} pretendem continuar aplicando o que aprenderam e ${pc(top2(J.percepcao_t1.preparado.pct))} se sentem mais preparados para lidar com dinheiro.`})}</div>
-        ${pendAviso([['1.1','Conhecimento adequado'],['1.2','Nota de conhecimento']],'o teste de conhecimento ainda não foi aplicado.')}</section>
+      <section class="step" id="sec-R1" data-r="R1">${stepHead('R1','Os estudantes já chegam conscientes sobre poupar e planejar, e continuam assim depois da trilha.')}
+        <div class="grid">
+          ${card({t:[['R1','1.3']],name:'Conscientização, antes x depois',title:'A conscientização já era alta e se manteve depois da trilha',sub:'Em %: 0% = nada, 100% = máximo · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos',body:chart('r1Bars','h200'),
+    insight:`Conscientização sobre poupar e planejar (orçamento e importância de poupar): ${pc(L2P(JC.pre))} antes e ${pc(L2P(JC.pos))} depois da trilha. Como os estudantes já chegam conscientes, o ganho maior aparece na prática (resultado 3).`})}
+          ${card({t:[['R1','1.3']],name:'Percepção e transformação',title:'A maioria pretende continuar aplicando o que aprendeu',sub:`Concordância com três afirmações do Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('percepcao','h200'),
+          insight:`${pc(top2(J.percepcao_t1.continuar.pct))} pretendem continuar aplicando o que aprenderam e ${pc(top2(J.percepcao_t1.preparado.pct))} se sentem mais preparados para lidar com dinheiro.`})}
+        </div></section>
 
       <section class="step" id="sec-R2" data-r="R2">${stepHead('R2',`${pc(s2.engajamento_espontaneo.geral)} dos estudantes que iniciaram a trilha voltaram à plataforma por conta própria, fora do horário de aula.`)}
-        <div class="grid wide">${card({t:[['R2','2.3']],name:'Engajamento espontâneo',title:'Muitos estudantes jogaram fora do horário de aula',sub:'% que jogou no fim de semana, antes das 7h ou depois das 19h · 2º semestre',body:chart('espontaneo','h280')})}</div>
-        <div class="grid wide">${card({t:[['R2','2.2']],name:'O que querem aprender',title:`${esc(QA[0].rotulo)} é o que eles mais querem aprender`,sub:'Respostas abertas do 2º semestre · sinal de interesse',body:chart('querAprender','h280')+selo('pend',IND('2.2').motivo)})}</div>
+        <div class="grid">
+          ${card({t:[['R2','2.3']],name:'Engajamento espontâneo',title:'Muitos estudantes jogaram fora do horário de aula',sub:'% que jogou no fim de semana, antes das 7h ou depois das 19h · 2º semestre',body:chart('espontaneo','h280')})}
+          ${card({t:[['R2','2.2']],name:'O que querem aprender',title:`${esc(QA[0].rotulo)} é o que eles mais querem aprender`,sub:'Respostas abertas do 2º semestre · sinal de interesse',body:chart('querAprender','h280')+selo('pend',IND('2.2').motivo)})}
+        </div>
         ${pendAviso([['2.1','Acerto em juros e risco']],'o teste de conhecimento ainda não foi aplicado.')}</section>
 
       <section class="step" id="sec-R3" data-r="R3">${stepHead('R3',`O comportamento financeiro melhorou depois da trilha. "${LKG[0].item}" e "${LKG[1].item.toLowerCase()}" foram os maiores avanços.`)}
-        <div class="grid wide">${card({t:[['R3','3.1'],['R3','3.2']],name:'Controle de gastos e comparação de preços',title:'Mais estudantes passaram a controlar os gastos',sub:'% que faz "frequentemente" ou "sempre" · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos · passe o mouse para ver quantos responderam',body:chart('r3Bars','h200'),
-          insight:`Controlar os gastos passou de ${pc(J.controla.pre)} para ${pc(J.controla.pos)}. <b>Comparar preços</b> é a pergunta que mede o indicador 3.2 (planejar antes de comprar): já era comum e quase não mudou com os dois semestres juntos (${pc(J.compara.pre)} para ${pc(J.compara.pos)}), e caiu entre os mesmos ${nf(PAR.n)} estudantes do 2º semestre (${pc(PAR.compara.pre)} para ${pc(PAR.compara.pos)}). Já <b>"planeja os gastos"</b> é outro hábito, do ITF, e foi o que mais avançou: são duas perguntas diferentes.`})}</div>
+        <div class="grid">
+          ${card({t:[['R3','3.1'],['R3','3.2']],name:'Controle de gastos e comparação de preços',title:'Mais estudantes passaram a controlar os gastos',sub:'% que faz "frequentemente" ou "sempre" · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos · passe o mouse para ver quantos responderam',body:chart('r3Bars','h280'),
+          insight:`Controlar os gastos passou de ${pc(J.controla.pre)} para ${pc(J.controla.pos)}. <b>Comparar preços</b> é a pergunta que mede o indicador 3.2 (planejar antes de comprar): já era comum e quase não mudou com os dois semestres juntos (${pc(J.compara.pre)} para ${pc(J.compara.pos)}), e caiu entre os mesmos ${nf(PAR.n)} estudantes do 2º semestre (${pc(PAR.compara.pre)} para ${pc(PAR.compara.pos)}). Já <b>"planeja os gastos"</b> é outro hábito, do ITF, e foi o que mais avançou: são duas perguntas diferentes.`})}
+          ${card({t:[['R3']],name:'Mudanças de comportamento',title:`Entre os ${nf(J.n_t1)} que responderam o formulário final, cerca de 8 em cada 10 dizem ter mudado hábitos`,sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280')})}
+        </div>
         <div class="grid">
           ${card({t:[['R3','3.3']],name:'Índice de Transformação Financeira (ITF)',title:'O índice de comportamento financeiro subiu depois da trilha',sub:`ITF em %: 0% = nunca praticam os bons hábitos financeiros, 100% = sempre praticam · ${nf(J.itf.n_pre)} respostas antes (T0) e ${nf(J.itf.n_pos)} depois (T1), 1º e 2º semestre juntos`,body:chart('itf','h280'),
             insight:`O ITF passou de ${pc(J.itf.pre)} para ${pc(J.itf.pos)}. Entre os mesmos ${nf(PAR.n)} estudantes do 2º semestre, foi de ${pc(PAR.itf.pre)} para ${pc(PAR.itf.pos)}.`})}
@@ -1053,13 +1057,12 @@ $('#p-tdm').innerHTML=wrap(`
         <div class="grid wide">${card({t:[['R3','3.3']],name:'Hábitos financeiros antes e depois',title:`"${LKG[0].item}" foi o hábito que mais avançou`,sub:`Hábitos do ITF (Índice de Transformação Financeira): frequência (nunca a sempre) · conhecimento e atitude: concordância (discordo totalmente a concordo totalmente) · antes (T0) e depois (T1) da trilha · 1º e 2º semestre juntos`,
           body:`<div class="mini"><h4>Hábitos do ITF</h4>${chart('likJ','h460')}</div><div class="mini" style="margin-top:14px"><h4>Conhecimento e atitude (fora do ITF)</h4>${chart('likJf','h240')}</div>`,
           insight:`<b>Hábitos do ITF:</b> as respostas "frequentemente" e "sempre" cresceram em ${LKG.filter(x=>x.g>=1).length} dos ${LKG.length} hábitos. ${LKG.filter(x=>x.g<=-1).length?'Recuaram: '+LKG.filter(x=>x.g<=-1).map(x=>x.item.toLowerCase()).join(' e ')+'. ':''}${LKG.filter(x=>Math.abs(x.g)<1).length?'Ficou estável: '+LKG.filter(x=>Math.abs(x.g)<1).map(x=>x.item.toLowerCase()).join(' e ')+'.':''}<br><b>Conhecimento e atitude (fora do ITF),</b> em "concordo" e "concordo totalmente": ${LKF.map(x=>mudouTxt(x.item,x.a,x.b)).join('; ')}.`})}</div>
-        <div class="grid wide">${card({t:[['R3','3.3']],name:'ITF por hábito',title:`${HSUB.length} dos ${HJ.length} hábitos subiram; "${HJM[0].l.toLowerCase()}" teve o maior salto`,sub:'Índice de cada hábito em %: 0% = nunca pratica, 100% = sempre pratica · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos · passe o mouse para ver quantos responderam',body:chart('itfHab','h360'),
-          insight:`"${HJM[0].l}" passou de ${pc(HJM[0].a)} para ${pc(HJM[0].b)}, o maior avanço.${HEST.length?` ${HEST.map(h=>`"${h.l}"`).join(' e ')} ficou igual (${HEST.map(h=>pc(h.a)).join(' e ')}): é o hábito a reforçar na trilha.`:''}`})}</div>
-        <div class="grid wide">
-          ${card({t:[['R3','3.3']],name:'Ganho por hábito',title:`"${HJG[0].l}" foi o hábito que mais ganhou estudantes praticando com frequência`,sub:'Variação, em pontos percentuais, de quem faz "frequentemente" ou "sempre", do antes (T0) para o depois (T1) da trilha · 1º e 2º semestre juntos',body:chart('ganhoHab','h240'),
+        <div class="grid">
+          ${card({t:[['R3','3.3']],name:'ITF por hábito',title:`${HSUB.length} dos ${HJ.length} hábitos subiram; "${HJM[0].l.toLowerCase()}" teve o maior salto`,sub:'Índice de cada hábito em %: 0% = nunca pratica, 100% = sempre pratica · cinza = antes da trilha (T0), ciano = depois (T1) · 1º e 2º semestre juntos · passe o mouse para ver quantos responderam',body:chart('itfHab','h360'),
+          insight:`"${HJM[0].l}" passou de ${pc(HJM[0].a)} para ${pc(HJM[0].b)}, o maior avanço.${HEST.length?` ${HEST.map(h=>`"${h.l}"`).join(' e ')} ficou igual (${HEST.map(h=>pc(h.a)).join(' e ')}): é o hábito a reforçar na trilha.`:''}`})}
+          ${card({t:[['R3','3.3']],name:'Ganho por hábito',title:`"${HJG[0].l}" foi o hábito que mais ganhou estudantes praticando com frequência`,sub:'Variação, em pontos percentuais, de quem faz "frequentemente" ou "sempre", do antes (T0) para o depois (T1) da trilha · 1º e 2º semestre juntos',body:chart('ganhoHab','h360'),
             insight:`"${HJG[0].l}" ganhou ${nf(HJG[0].tb-HJG[0].ta,0)} pontos: de ${pc(HJG[0].ta)} para ${pc(HJG[0].tb)} dos estudantes.`})}
-        </div>
-        <div class="grid wide">${card({t:[['R3']],name:'Mudanças de comportamento',title:`Entre os ${nf(J.n_t1)} que responderam o formulário final, cerca de 8 em cada 10 dizem ter mudado hábitos`,sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('habitos','h280')})}</div></section>
+        </div></section>
 
       <section class="step" id="sec-R4" data-r="R4">${stepHead('R4','Mais estudantes passaram a guardar dinheiro e a perceber mudanças no uso do próprio dinheiro.')}
         <div class="grid wide">
