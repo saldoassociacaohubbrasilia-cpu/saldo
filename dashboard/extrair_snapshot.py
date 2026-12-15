@@ -584,7 +584,7 @@ acumulado = {
 APROX = "Indicador aproximado: o teste de conhecimento (C1–C8) ainda não foi aplicado nos formulários."
 
 
-MOTIVO_TESTE = "O teste de conhecimento (C1 a C8) ainda não foi aplicado. O gráfico mostra a nota nos módulos da plataforma, que não substitui o teste."
+MOTIVO_TESTE = "O teste de conhecimento (C1 a C8) ainda não foi aplicado. A nota dos módulos da plataforma, na aba 2º Semestre, não substitui o teste."
 
 
 def sem_valor(d):
