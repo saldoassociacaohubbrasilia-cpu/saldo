@@ -224,8 +224,8 @@ sl-details::part(header){font-family:'Poppins',sans-serif;font-weight:600;font-s
 blockquote.q{margin:0;background:#fff;border-radius:18px;box-shadow:0 2px 10px rgba(0,35,100,.06);padding:16px;border-top:4px solid var(--qc);font-size:13px;line-height:1.55;display:flex;flex-direction:column;gap:10px}
 blockquote.q svg{width:18px;height:18px;color:var(--qc)}
 blockquote.q cite{font-style:normal;font-size:11.5px;color:var(--muted);margin-top:auto;display:flex;align-items:center;gap:10px}
-blockquote.q cite .av{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden}
-blockquote.q cite .av svg{width:38px;height:38px;color:inherit}
+blockquote.q cite .av{width:52px;height:52px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--qc)}
+blockquote.q cite .av svg{width:100%;height:100%;display:block;color:inherit}
 .tgrupo{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
 .tgrupo:first-child{margin-top:4px}
 .tgrupo h3{font-family:'Fredoka',sans-serif;font-size:18px;font-weight:600;color:var(--navy);margin:0}
@@ -1136,14 +1136,28 @@ function matrizTabela(){
 /* ---------- 5. Vozes dos Estudantes ---------- */
 const TCOR={'Aprendizado':[C.cyan,C.cyanD],'Mudança de hábito':[C.ora,C.oraD],'Rodas de Apoio e troca entre colegas':[C.navy,C.navy],'Plataforma e gamificação':[C.mag,C.magD],'Sugestões':[C.navyL,'#4F5B76']};
 const tc=t=>TCOR[t]||[C.navyL,'#4F5B76'];
-/* avatar ilustrado genérico (não é o avatar do estudante): varia pelo texto, cor do tema no fundo */
-const PELE=['#F2D3B3','#E0AC7E','#C68642','#8D5524','#F1C27D'], CAB=['#2B1B12','#4A2E1F','#7B4B2A','#1F1F2E','#A0522D','#E6B85C'];
-const hashT=t=>{let h=0;for(const ch of t)h=(h*31+ch.charCodeAt(0))>>>0;return h;};
-function avatarSVG(texto,cor){const h=hashT(texto),pele=PELE[h%5],cab=CAB[(h>>3)%6],est=(h>>6)%3;
-  const cabelo=est===0?`<path d="M10 18c0-6 4-9 9-9s9 3 9 9v1c-2-3-5-4-9-4s-7 1-9 4z" fill="${cab}"/>`
-    :est===1?`<path d="M9 20c0-7 4-11 10-11s10 4 10 11v6h-3v-8c-2-2-4-3-7-3s-5 1-7 3v8H9z" fill="${cab}"/>`
-    :`<circle cx="19" cy="12" r="5" fill="${cab}"/><path d="M10 19c0-5 4-8 9-8s9 3 9 8c-3-2-6-3-9-3s-6 1-9 3z" fill="${cab}"/>`;
-  return `<span class="av" aria-hidden="true"><svg viewBox="0 0 38 38"><rect width="38" height="38" fill="${cor}" opacity=".22"/><path d="M6 38c1-7 6-11 13-11s12 4 13 11z" fill="${cor}"/><circle cx="19" cy="19" r="7.5" fill="${pele}"/>${cabelo}</svg></span>`;}
+/* Avatar ilustrado: desenho próprio do painel, escolhido só pela posição da frase na lista.
+   Nunca usa a imagem, o nome nem nenhum dado do estudante. */
+const PELE=['#F6D7BC','#E8B88F','#C98D5E','#A0683C','#70452A','#D9A06F'], CAB=['#1E1A1D','#3B2417','#6B3F22','#A35A2A','#2A2140','#C98A3A'], ROUPA=['#002364','#00756F','#C40061','#EC8322','#2C4A87','#00A39B'];
+const FRANJA='M20 27c0-9 5-14.500 12-14.500S44 18 44 27c-3-4.500-6.500-7.500-9-8.500-3 4-9 7-15 8.500z', TOPO='M20 26c.5-8 5-13 12-13s11.500 5 12 13c-3-4-7-5.500-12-5.500S23 22 20 26z';
+const CABELO=[ /* [atrás da cabeça, na frente] */
+  c=>['',`<path d="M19.500 28c-1.500-11 5-17 12.500-17s14 6 12.500 17c-1.200-4-2.500-6.500-4.500-7.500-5 1.500-11 1.500-16 0-2 1-3.300 3.500-4.500 7.500z" fill="${c}"/>`],
+  c=>[`<path d="M17 30c0-12 6-19 15-19s15 7 15 19v18H17z" fill="${c}"/>`,`<path d="${FRANJA}" fill="${c}"/>`],
+  c=>[`<circle cx="32" cy="23" r="17.500" fill="${c}"/>`,`<path d="${TOPO}" fill="${c}"/>`],
+  c=>[`<circle cx="32" cy="9" r="6.500" fill="${c}"/>`,`<path d="${TOPO}" fill="${c}"/>`],
+  c=>['',`<g fill="${c}"><circle cx="21" cy="21" r="5"/><circle cx="26" cy="15.500" r="5.500"/><circle cx="33" cy="13.500" r="6"/><circle cx="39.500" cy="16.500" r="5.500"/><circle cx="43.500" cy="22" r="4.500"/></g>`],
+  c=>[`<path d="M42 14c10 0 12 9 10 17-1 5-3 8-6 10 1-7 0-13-4-18z" fill="${c}"/>`,`<path d="${FRANJA}" fill="${c}"/>`],
+  c=>[`<g fill="${c}"><rect x="15.500" y="24" width="7" height="25" rx="3.500"/><rect x="41.500" y="24" width="7" height="25" rx="3.500"/></g>`,`<path d="M19.500 28c-.5-10 5-16 12.500-16s13 6 12.500 16c-3-2-9-5-12.500-11-3.500 6-9.500 9-12.500 11z" fill="${c}"/>`],
+  (c,r)=>[`<path d="M19 24h26v9H19z" fill="${c}"/>`,`<path d="M19 22c0-7 5-12 13-12s13 5 13 12z" fill="${r}"/><path d="M18 21h33c1.500 0 1.500 3 0 3H18z" fill="${r}"/><path d="M18 24h33v1H18z" fill="#000" opacity=".18"/>`]];
+function avatarSVG(i,cor){
+  const pele=PELE[(i*5+(i/6|0))%6],cab=CAB[(i*5+2*(i/8|0)+1)%6],est=(i*3+(i/8|0))%8,roupa=ROUPA[(i+(i/6|0))%6],bone=ROUPA[(i+(i/6|0)+2)%6];
+  const [tras,frente]=CABELO[est](cab,bone);
+  const oculos=i%4===1?'<g fill="none" stroke="#2B2B3A" stroke-width="1.300"><circle cx="27" cy="29" r="3.900"/><circle cx="37" cy="29" r="3.900"/><path d="M30.900 28.500q1.100-.8 2.200 0"/></g>':'';
+  const boca=i%3===0?'<path d="M27.500 34q4.500 5.500 9 0z" fill="#fff" stroke="#8A3B3B" stroke-width=".8" stroke-linejoin="round"/>':'<path d="M28 34.500q4 3.500 8 0" fill="none" stroke="#8A3B3B" stroke-width="1.400" stroke-linecap="round"/>';
+  return `<span class="av" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${cor}" opacity=".25"/>${tras}
+    <path d="M9 64c0-12 9-18 23-18s23 6 23 18z" fill="${roupa}"/><path d="M27 37h10v9c0 3.500-10 3.500-10 0z" fill="${pele}"/><path d="M27 40.500c3 2 7 2 10 0v2.500c-3 2-7 2-10 0z" fill="#000" opacity=".12"/>
+    <circle cx="20" cy="29.500" r="2.700" fill="${pele}"/><circle cx="44" cy="29.500" r="2.700" fill="${pele}"/><ellipse cx="32" cy="28" rx="12" ry="13.500" fill="${pele}"/>
+    <g fill="#2B2B3A"><circle cx="27" cy="29" r="1.600"/><circle cx="37" cy="29" r="1.600"/></g><g fill="#E8636B" opacity=".28"><circle cx="24" cy="33.500" r="2.300"/><circle cx="40" cy="33.500" r="2.300"/></g>${boca}${oculos}${frente}</svg></span>`;}
 const PCM=CM.perfil;
 const pcIt=(o,re)=>sum(o.itens.filter(x=>re.test(x.rotulo)).map(x=>x.n))/o.n*100;
 const IDM=PCM.idade.itens.slice().sort((a,b)=>b.n-a.n)[0];
@@ -1170,7 +1184,7 @@ $('#p-vozes').innerHTML=wrap(`
     ${card({name:'De que escolas vêm os comentários',title:`${esc(Object.keys(PCM.por_escola)[0])} teve mais estudantes comentando`,sub:'Número de estudantes que deixaram pelo menos um comentário · 2º semestre',body:chart('vozEscolas','h240')})}
   </div>
   <div class="temas">${CM.temas.map(t=>`<button class="tema" data-tema="${attr(t.tema)}" style="--tc:${tc(t.tema)[0]};--tt:${tc(t.tema)[1]}"><div class="n">${nf(t.n)}</div><div class="l">${esc(t.tema)}</div><div class="p">${pc(t.n/CM.total*100)} dos comentários</div></button>`).join('')}</div>
-  <p class="motivo" style="margin:-4px 0 12px">Comentários do 2º semestre de 2026. ${esc(CM.s1.motivo)}</p>
+  <p class="motivo" style="margin:-4px 0 12px">Comentários do 2º semestre de 2026. ${esc(CM.s1.motivo)} Os avatares são desenhos ilustrativos: não representam quem escreveu.</p>
   <div id="vozesLista" style="scroll-margin-top:96px"></div>
   </div></div>
   <div class="note"><b>Em resumo:</b> os estudantes deixaram ${nf(CM.total)} comentários abertos no 2º semestre, nas Rodas de Apoio, na Mentoria, nos módulos e no formulário final. Os temas mais frequentes são ${temasOrd.slice(0,3).map(t=>t.tema.toLowerCase()).join(', ').replace(/, ([^,]*)$/,' e $1')}. Os comentários aparecem só com a escola e o semestre, sem nome.</div>`);
@@ -1178,7 +1192,7 @@ let FT='',FS='2º semestre 2026';
 function renderVozes(){
   const box=$('#vozesLista');
   if(FS.startsWith('1º')){box.innerHTML=`<div class="card"><h3>Comentários do 1º semestre</h3>${selo('pend',CM.s1.motivo)}</div>`;return;}
-  const q=a=>`<blockquote class="q" style="--qc:${tc(a.tema)[0]}"><i data-lucide="quote"></i><span>“${esc(a.texto)}”</span><cite>${avatarSVG(a.texto,tc(a.tema)[0])}<span>Estudante · <b>${esc(a.escola)}</b><br>${esc(a.semestre)}</span></cite></blockquote>`;
+  const q=a=>`<blockquote class="q" style="--qc:${tc(a.tema)[0]}"><i data-lucide="quote"></i><span>“${esc(a.texto)}”</span><cite>${avatarSVG(CM.amostra.indexOf(a),tc(a.tema)[0])}<span>Estudante · <b>${esc(a.escola)}</b><br>${esc(a.semestre)}</span></cite></blockquote>`;
   const temas=FT?[FT]:CM.temas.map(t=>t.tema);
   box.innerHTML=temas.map(t=>{const L=CM.amostra.filter(a=>a.tema===t);if(!L.length)return '';const T=CM.temas.find(x=>x.tema===t);
     return `<div class="tgrupo" style="--tc:${tc(t)[0]}"><span class="bar"></span><h3>${esc(t)}</h3><span class="c">${nf(T.n)} comentários no total · ${L.length} em destaque</span></div><div class="quotes">${L.map(q).join('')}</div>`;}).join('');
