@@ -1113,6 +1113,13 @@ cvp = {
     "obs": "Turma em andamento; regra: grupo 'CVP - 46', login no padrão cvp<data>.nome, sem contas da equipe.",
 }
 
+# Se o JSON atual já tem o bloco da CVP vindo do relatório geral (atualizar_cvp.py), ele é mantido
+if os.path.exists(SAIDA):
+    with open(SAIDA, encoding="utf-8") as f:
+        _cvp_atual = json.load(f).get("enquetes", {}).get("cvp", {})
+    if "modulos" in _cvp_atual:
+        cvp = _cvp_atual
+
 enquetes = {
     "fonte": "Export de enquetes da Ludos Pro (ludospro_enquetes_2026-12-04T16-26-50.xlsx)",
     "perfil": perfil,

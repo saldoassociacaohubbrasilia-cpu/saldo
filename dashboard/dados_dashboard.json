@@ -4177,52 +4177,554 @@
   ],
   "cvp": {
    "curso": "CVP Trilha Saldo+ (CourseId 45)",
+   "data_referencia": "18/12/2026",
+   "fonte": "API Ludos Pro e enquetes da CVP (extração de 18/12/2026)",
    "inscritos": 35,
-   "engajados": 13,
-   "concluintes": 0,
-   "ativacao": 37.1,
-   "retencao": 0.0,
-   "progresso_medio_engajados": 20.2,
-   "formulario_inicial_n": 12,
-   "modulos_com_resposta": [
+   "engajados": 15,
+   "concluintes": 4,
+   "ativacao": 42.9,
+   "retencao": 26.7,
+   "concluintes_sobre_inscritos": 11.4,
+   "progresso_medio_engajados": 32.5,
+   "nota_media": 99.4,
+   "tempo_medio_min": 140,
+   "turmas": 1,
+   "perfil": {
+    "idade": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "21 ou mais",
+       "n": 10,
+       "pct": 71.4
+      }
+     ]
+    },
+    "trabalha": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "Sim",
+       "n": 13,
+       "pct": 92.9
+      },
+      {
+       "rotulo": "Não",
+       "n": 1,
+       "pct": 7.1
+      }
+     ]
+    },
+    "conta_bancaria": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "Sim",
+       "n": 13,
+       "pct": 92.9
+      },
+      {
+       "rotulo": "Não",
+       "n": 1,
+       "pct": 7.1
+      }
+     ]
+    },
+    "renda_propria": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "Sim, renda fixa mensal",
+       "n": 13,
+       "pct": 92.9
+      },
+      {
+       "rotulo": "Não possuo renda",
+       "n": 1,
+       "pct": 7.1
+      }
+     ]
+    },
+    "como_usa_dinheiro": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "Gasto quase tudo e não consigo guardar",
+       "n": 6,
+       "pct": 42.9
+      },
+      {
+       "rotulo": "Gasto uma parte e guardo outra",
+       "n": 5,
+       "pct": 35.7
+      },
+      {
+       "rotulo": "Gasto todo o dinheiro",
+       "n": 2,
+       "pct": 14.3
+      },
+      {
+       "rotulo": "Guardo a maior parte do dinheiro",
+       "n": 1,
+       "pct": 7.1
+      }
+     ]
+    },
+    "quanto_guarda": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "Não guardo nada",
+       "n": 6,
+       "pct": 42.9
+      },
+      {
+       "rotulo": "Acima de R$ 300",
+       "n": 4,
+       "pct": 28.6
+      },
+      {
+       "rotulo": "De R$ 51 a R$ 100",
+       "n": 2,
+       "pct": 14.3
+      },
+      {
+       "rotulo": "De R$ 101 a R$ 300",
+       "n": 2,
+       "pct": 14.3
+      }
+     ]
+    },
+    "conhece_pe_de_meia": {
+     "n": 14,
+     "itens": [
+      {
+       "rotulo": "Sim",
+       "n": 8,
+       "pct": 57.1
+      },
+      {
+       "rotulo": "Não",
+       "n": 6,
+       "pct": 42.9
+      }
+     ]
+    },
+    "n": 14
+   },
+   "autodeclaracao": {
+    "n": 4,
+    "sim_nao": [
+     {
+      "item": "Passou a planejar melhor os gastos",
+      "pct_sim": 100.0,
+      "n": 4
+     },
+     {
+      "item": "Passou a controlar ou registrar gastos",
+      "pct_sim": 75.0,
+      "n": 4
+     },
+     {
+      "item": "Passou a guardar dinheiro",
+      "pct_sim": 75.0,
+      "n": 4
+     },
+     {
+      "item": "Passou a pensar mais antes de comprar",
+      "pct_sim": 100.0,
+      "n": 4
+     }
+    ],
+    "concordancia": [
+     {
+      "item": "Sente-se mais preparado(a) para lidar com dinheiro",
+      "media": 4.25,
+      "pct_concorda": 100.0
+     },
+     {
+      "item": "Mudou a forma de pensar sobre consumo",
+      "media": 3.5,
+      "pct_concorda": 75.0
+     },
+     {
+      "item": "Pretende continuar aplicando o que aprendeu",
+      "media": 4,
+      "pct_concorda": 75.0
+     },
+     {
+      "item": "Tem objetivos financeiros definidos",
+      "media": 3.75,
+      "pct_concorda": 75.0
+     }
+    ],
+    "usa_melhor": {
+     "n": 4,
+     "itens": [
+      {
+       "rotulo": "Sim, muito melhor",
+       "n": 2,
+       "pct": 50.0
+      },
+      {
+       "rotulo": "Sim, um pouco melhor",
+       "n": 1,
+       "pct": 25.0
+      },
+      {
+       "rotulo": "Não mudou",
+       "n": 1,
+       "pct": 25.0
+      }
+     ]
+    },
+    "descreve_mudanca": {
+     "n_validas": 3,
+     "n_sem_conteudo": 1,
+     "itens": [
+      {
+       "rotulo": "Anotar e controlar gastos",
+       "n": 2,
+       "pct": 66.7
+      },
+      {
+       "rotulo": "Evitar compras por impulso",
+       "n": 1,
+       "pct": 33.3
+      },
+      {
+       "rotulo": "Pensar antes de gastar / dar valor ao dinheiro",
+       "n": 2,
+       "pct": 66.7
+      }
+     ]
+    }
+   },
+   "linha_do_tempo": [
+    {
+     "semana": "28/09",
+     "estudantes_ativos": 1,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "05/10",
+     "estudantes_ativos": 0,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "12/10",
+     "estudantes_ativos": 2,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "19/10",
+     "estudantes_ativos": 6,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "26/10",
+     "estudantes_ativos": 6,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "02/11",
+     "estudantes_ativos": 1,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "09/11",
+     "estudantes_ativos": 3,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "16/11",
+     "estudantes_ativos": 0,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "23/11",
+     "estudantes_ativos": 1,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "30/11",
+     "estudantes_ativos": 2,
+     "chegaram_ao_final_acum": 0
+    },
+    {
+     "semana": "07/12",
+     "estudantes_ativos": 3,
+     "chegaram_ao_final_acum": 1
+    },
+    {
+     "semana": "14/12",
+     "estudantes_ativos": 5,
+     "chegaram_ao_final_acum": 4
+    }
+   ],
+   "formulario_inicial_n": 14,
+   "formulario_final_n": 4,
+   "modulos": [
     {
      "modulo": "Boas-vindas: conte-nos um pouco mais sobre você!",
-     "estudantes": 12
+     "iniciaram": 15,
+     "concluiram": 14,
+     "nota_media": 100
     },
     {
      "modulo": "Canvas de Vida",
-     "estudantes": 8
+     "iniciaram": 9,
+     "concluiram": 7,
+     "nota_media": 100
     },
     {
      "modulo": "Dinheiro, e agora?",
-     "estudantes": 6
+     "iniciaram": 6,
+     "concluiram": 6,
+     "nota_media": 96.6
+    },
+    {
+     "modulo": "Grana com propósito: decisões inteligentes",
+     "iniciaram": 6,
+     "concluiram": 5,
+     "nota_media": 99.7
     },
     {
      "modulo": "Comunicação Positiva",
-     "estudantes": 4
+     "iniciaram": 5,
+     "concluiram": 5,
+     "nota_media": 98.5
+    },
+    {
+     "modulo": "Grana na mão: controle e organização",
+     "iniciaram": 5,
+     "concluiram": 4,
+     "nota_media": 99.8
     },
     {
      "modulo": "Dinheiro virtual",
-     "estudantes": 2
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
     },
     {
      "modulo": "1ª Roda de Apoio",
-     "estudantes": 2
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
     },
     {
      "modulo": "1ª Mentoria Coletiva",
-     "estudantes": 2
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 90.6
     },
     {
      "modulo": "Falando bem e melhor, como?",
-     "estudantes": 1
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 98.5
     },
     {
      "modulo": "Hackeando as novas economias",
-     "estudantes": 1
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 99.0
+    },
+    {
+     "modulo": "Empreender: do sonho à ação",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 96.4
+    },
+    {
+     "modulo": "Dinheiro que cresce",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 95.8
+    },
+    {
+     "modulo": "2ª Roda de Apoio",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
+    },
+    {
+     "modulo": "2ª Mentoria Coletiva",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 94.1
+    },
+    {
+     "modulo": "Marca pessoal: seu lugar no mercado",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 99.7
+    },
+    {
+     "modulo": "Atividade Multiplicadora",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
+    },
+    {
+     "modulo": "Revisando o Canvas de Vida",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
+    },
+    {
+     "modulo": "Não para por aqui, viu?",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
+    },
+    {
+     "modulo": "Atividade de encerramento",
+     "iniciaram": 4,
+     "concluiram": 4,
+     "nota_media": 100
     }
    ],
-   "obs": "Turma em andamento; regra: grupo 'CVP - 46', login no padrão cvp<data>.nome, sem contas da equipe."
+   "pareado": {
+    "n": 4,
+    "itf": {
+     "pre": 62.5,
+     "pos": 78.8
+    },
+    "itf_todos_t0": 63.9,
+    "habitos": [
+     {
+      "chave": "planeja",
+      "item": "Planeja os gastos",
+      "pre": 62.5,
+      "pos": 62.5
+     },
+     {
+      "chave": "futuro",
+      "item": "Pensa no futuro antes de gastar",
+      "pre": 62.5,
+      "pos": 81.2
+     },
+     {
+      "chave": "controla",
+      "item": "Controla os gastos",
+      "pre": 56.2,
+      "pos": 81.2
+     },
+     {
+      "chave": "compara",
+      "item": "Compara preços",
+      "pre": 68.8,
+      "pos": 87.5
+     },
+     {
+      "chave": "guarda",
+      "item": "Guarda dinheiro",
+      "pre": 62.5,
+      "pos": 81.2
+     }
+    ],
+    "itens": [
+     {
+      "item": "Planeja os gastos",
+      "chave": "planeja",
+      "n": 4,
+      "itf": true,
+      "media_pre": 3.5,
+      "media_pos": 3.5,
+      "pct_alto_pre": 50.0,
+      "pct_alto_pos": 50.0
+     },
+     {
+      "item": "Pensa no futuro antes de gastar",
+      "chave": "futuro",
+      "n": 4,
+      "itf": true,
+      "media_pre": 3.5,
+      "media_pos": 4.25,
+      "pct_alto_pre": 50.0,
+      "pct_alto_pos": 75.0
+     },
+     {
+      "item": "Controla/registra gastos",
+      "chave": "controla",
+      "n": 4,
+      "itf": true,
+      "media_pre": 3.25,
+      "media_pos": 4.25,
+      "pct_alto_pre": 25.0,
+      "pct_alto_pos": 75.0
+     },
+     {
+      "item": "Compara preços",
+      "chave": "compara",
+      "n": 4,
+      "itf": true,
+      "media_pre": 3.75,
+      "media_pos": 4.5,
+      "pct_alto_pre": 50.0,
+      "pct_alto_pos": 75.0
+     },
+     {
+      "item": "Guarda dinheiro quando possível",
+      "chave": "guarda",
+      "n": 4,
+      "itf": true,
+      "media_pre": 3.5,
+      "media_pos": 4.25,
+      "pct_alto_pre": 50.0,
+      "pct_alto_pos": 75.0
+     },
+     {
+      "item": "Sabe organizar um orçamento",
+      "chave": "orcamento",
+      "n": 4,
+      "itf": false,
+      "media_pre": 2.25,
+      "media_pos": 4,
+      "pct_alto_pre": 0.0,
+      "pct_alto_pos": 100.0
+     },
+     {
+      "item": "Entende a importância de poupar",
+      "chave": "poupar",
+      "n": 4,
+      "itf": false,
+      "media_pre": 4.5,
+      "media_pos": 4.75,
+      "pct_alto_pre": 100.0,
+      "pct_alto_pos": 100.0
+     }
+    ]
+   },
+   "mudancas": {
+    "planejar": {
+     "sim": 4,
+     "n": 4
+    },
+    "pensar": {
+     "sim": 4,
+     "n": 4
+    },
+    "controlar": {
+     "sim": 3,
+     "n": 4
+    },
+    "guardar": {
+     "sim": 3,
+     "n": 4
+    },
+    "compartilhou": {
+     "sim": 3,
+     "n": 4
+    },
+    "familia": {
+     "sim": 1,
+     "n": 4
+    }
+   },
+   "obs": "Turma em andamento; regra: turma CVP 46, sem equipe, coordenação e contas de teste."
   },
   "likert": {
    "frequencia": {
