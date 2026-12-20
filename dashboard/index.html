@@ -669,7 +669,7 @@ const QA=E.qualitativo.o_que_querem_aprender.itens.filter(x=>!/^(Outros|Nenhum|T
 CH.querAprender=()=>hbar(QA.map(x=>x.rotulo),QA.map(x=>x.pct),{max:Math.ceil(QA[0].pct/10)*10+10,colors:QA.map((x,i)=>i===0?C.mag:C.ora),fmt:v=>pc(v,1),labelW:190});
 
 /* ================= ABAS ================= */
-$('#ref').innerHTML=`<i data-lucide="calendar-days"></i>Dados de referência: ${esc(meta.data_referencia)}`;
+$('#ref').innerHTML=`<i data-lucide="calendar-days"></i>Dados de referência: SEEDF ${esc(meta.data_referencia)} · CVP ${esc(E.cvp.data_referencia)}`;
 const ENG=KS.map(k=>cic[k].engajados), CONC=KS.map(k=>cic[k].concluintes);
 const wrap=html=>html;
 
@@ -1311,7 +1311,7 @@ $('#rodape').innerHTML=`<p><b>Saldo+ · Resultados 2026 e trajetória 2025–202
   </dl>
   <p><b>Como comparamos antes e depois (T0 x T1):</b> T0 é o Formulário Inicial, respondido antes da trilha, e T1 é o Formulário Final, respondido depois. Juntamos as respostas do 1º e do 2º semestre: ${nf(J.n_t0)} estudantes responderam o T0 (${nf(J.n_t0_s1)} no 1º e ${nf(J.n_t0_s2)} no 2º semestre) e ${nf(J.n_t1)} responderam o T1 (${nf(J.n_t1_s1)} e ${nf(J.n_t1_s2)}). São todos que responderam cada formulário, não só quem respondeu os dois. Quando o card diz "mesmos estudantes", são os ${nf(PAR.n)} estudantes do 2º semestre que responderam o T0 e o T1.</p>
   <p><b>Vozes dos Estudantes · ouvir para reformular:</b> Ao longo do 2º semestre, os estudantes deixaram mais de ${nf(Math.floor(CM.total/100)*100)} comentários nas Rodas de Apoio, na Mentoria, nos módulos da trilha e no Formulário Final. Contaram o que aprenderam, o que mudou na relação com o dinheiro, como foi a troca com os colegas e o que poderia ser diferente. Dessas respostas, selecionamos ${nf(CM.amostra.length)} comentários que mostram, nas palavras dos próprios estudantes, como o Saldo+ foi vivido na prática. A ideia é escutar a versão de quem participou e usar o que eles trouxeram para reformular o programa: o que manter, o que ajustar e o que incluir nos próximos ciclos. Os comentários aparecem sem nome e organizados por tema: aprendizado, mudança de hábito, Rodas de Apoio, plataforma e sugestões.</p>
-  <p><b>Fonte dos dados:</b> API Ludos Pro (extração de ${esc(meta.data_referencia)}) e formulários de avaliação do Saldo+. Piloto e 1º semestre: números validados pela equipe e publicados no relatório do 1º semestre. <b>Atualizado em:</b> ${esc(meta.data_referencia)}; turma CVP em ${esc(DADOS.enquetes.cvp.data_referencia)}.</p>`;
+  <p><b>Fonte dos dados:</b> API Ludos Pro (SEEDF: extração de ${esc(meta.data_referencia)}; CVP: ${esc(E.cvp.data_referencia)}) e formulários de avaliação do Saldo+. Piloto e 1º semestre: números validados pela equipe e publicados no relatório do 1º semestre. <b>Atualizado em:</b> SEEDF em ${esc(meta.data_referencia)}; turma CVP em ${esc(DADOS.enquetes.cvp.data_referencia)}.</p>`;
 
 /* ================= interações ================= */
 const rendered=new WeakSet();
@@ -1424,7 +1424,7 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('.dl-btn');if(!
     const cv=document.createElement('canvas'); cv.width=cv0.width; cv.height=cv0.height+H; const g=cv.getContext('2d');
     g.fillStyle='#ffffff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(cv0,0,0);
     g.fillStyle='#E3E8F2'; g.fillRect(0,cv0.height,cv.width,1*sc); g.fillStyle='#002364'; g.textBaseline='middle';
-    g.font=`600 ${12*sc}px Poppins, sans-serif`; g.fillText(`Saldo+ · ${aba.trim()}${vis?' · '+(vis.dataset.grupo==='cvp'?'CVP':'SEEDF'):''} · Dados de referência: ${vis&&vis.dataset.grupo==='cvp'?DADOS.enquetes.cvp.data_referencia:DADOS.meta.data_referencia}`,16*sc,cv0.height+15*sc);
+    g.font=`600 ${12*sc}px Poppins, sans-serif`; g.fillText(`Saldo+ · ${aba.trim()}${vis?' · '+(vis.dataset.grupo==='cvp'?'CVP':'SEEDF'):''} · Dados de referência: ${vis&&vis.dataset.grupo==='cvp'?DADOS.enquetes.cvp.data_referencia:el.closest('#p-visao')?`SEEDF ${DADOS.meta.data_referencia} e CVP ${DADOS.enquetes.cvp.data_referencia}`:DADOS.meta.data_referencia}`,16*sc,cv0.height+15*sc);
     g.fillStyle='#4A5675'; g.font=`400 ${10.5*sc}px Poppins, sans-serif`; g.fillText('Fonte: API Ludos Pro e formulários de avaliação do Saldo+ · a base (N) de cada gráfico está no subtítulo do card',16*sc,cv0.height+33*sc);
     cv.toBlob(bl=>{const a=document.createElement('a'),u=URL.createObjectURL(bl);a.download='saldo-'+t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').slice(0,60)+'.png';a.href=u;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);},'image/png');})
     .catch(e=>{console.error(e);alert('Não foi possível gerar a imagem. Tente de novo.');})
