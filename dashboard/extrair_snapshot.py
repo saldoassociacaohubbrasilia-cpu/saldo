@@ -77,11 +77,12 @@ def likert(v):
 
 
 def parse_dt(s):
+    """A Ludos manda o horário em UTC; devolve em horário de Brasília (UTC−3)."""
     if not s:
         return None
     s = str(s).replace("Z", "")[:19]
     try:
-        return dt.datetime.fromisoformat(s)
+        return dt.datetime.fromisoformat(s) - dt.timedelta(hours=3)
     except ValueError:
         return None
 
@@ -478,6 +479,8 @@ def indicadores_form(R):
 
 
 form_s2 = indicadores_form(resp_s2)
+# quantos dos que responderam o formulário final concluíram a trilha (o "depois" fala de quem terminou)
+form_s2["pos_concluintes"] = sum(1 for p in resp_s2["pos"] if estudantes[p]["concluinte"])
 form_s1 = indicadores_form(resp_s1)
 
 # ITF do 1º semestre: usa o número publicado no relatório do semestre (média das 3 dimensões, 1 a 5)
@@ -792,7 +795,13 @@ mobilizacao = {
         "CED 104 Recanto das Emas": [],
         "CEMI Taguatinga": ["Gestão descontínua"],
     },
-    "feedback_professores": pendente("Formulário de avaliação dos educadores do 2º semestre ainda não aplicado."),
+    # só totais: nada de nome, escola ou resposta individual de professor
+    "feedback_professores": {
+        "status": "medido", "fonte": "Formulário de avaliação dos educadores do 2º semestre (planilha de 14/12/2026)",
+        "respostas": 7, "professores_com_turma": 8, "satisfacao_media": 4.4, "nota_10": 6, "nota_7": 1,
+        "uso_trilha_completa": 5, "uso_talvez": 2,
+        "dificuldades_empatadas": {"n": 4, "itens": ["problemas de login", "internet fraca", "falta de computador"]},
+    },
 }
 
 # ============================================================================= 6b. Enquetes da Ludos (export do painel)

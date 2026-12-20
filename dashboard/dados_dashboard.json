@@ -406,7 +406,7 @@
     "professores": 1,
     "lat": -15.7404,
     "lng": -48.1704,
-    "engajamento_espontaneo": 100.0,
+    "engajamento_espontaneo": 0.0,
     "indice_ranking": 98.6,
     "posicao": 1
    },
@@ -423,7 +423,7 @@
     "professores": 1,
     "lat": -15.8368,
     "lng": -48.0528,
-    "engajamento_espontaneo": 71.4,
+    "engajamento_espontaneo": 23.8,
     "indice_ranking": 68.9,
     "posicao": 2
    },
@@ -440,7 +440,7 @@
     "professores": 2,
     "lat": -15.7483,
     "lng": -47.7592,
-    "engajamento_espontaneo": 41.2,
+    "engajamento_espontaneo": 38.8,
     "indice_ranking": 66.1,
     "posicao": 3
    },
@@ -474,7 +474,7 @@
     "professores": 2,
     "lat": -15.7386,
     "lng": -47.8594,
-    "engajamento_espontaneo": 26.8,
+    "engajamento_espontaneo": 25.0,
     "indice_ranking": 54.9,
     "posicao": 5
    },
@@ -491,7 +491,7 @@
     "professores": 1,
     "lat": -15.815,
     "lng": -48.1072,
-    "engajamento_espontaneo": 44.4,
+    "engajamento_espontaneo": 38.9,
     "indice_ranking": 47.9,
     "posicao": 6
    }
@@ -1462,9 +1462,10 @@
    "Atividade de encerramento"
   ],
   "engajamento_espontaneo": {
-   "geral": 45.6,
+   "geral": 28.4,
    "janela": "sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)",
-   "base": "estudantes engajados (progresso > 0)"
+   "base": "estudantes engajados (progresso > 0)",
+   "motivo_aprox": "Calculado pelo export da Ludos de 18/12/2026, que traz a primeira e a última vez em cada atividade, não todas as jogadas. O valor exato pode ser cerca de 1 ponto maior."
   },
   "premiacao_top3_30_11": [
    "CED Incra 08",
@@ -1751,7 +1752,8 @@
      "n_pos": 141,
      "variacao": 9.9
     }
-   }
+   },
+   "pos_concluintes": 140
   },
   "juntos": {
    "descricao": "T0 = todos que responderam o Formulário Inicial (1º e 2º semestre); T1 = todos que responderam o Formulário Final (1º e 2º semestre). Grupos não pareados.",
@@ -2225,12 +2227,13 @@
      "nome": "Engajamento espontâneo na plataforma",
      "s1": null,
      "s2": {
-      "geral": 45.6,
+      "geral": 28.4,
       "janela": "sábado/domingo, ou dia útil antes das 7h ou a partir das 19h (horário de Brasília)",
-      "base": "estudantes engajados (progresso > 0)"
+      "base": "estudantes engajados (progresso > 0)",
+      "motivo_aprox": "Calculado pelo export da Ludos de 18/12/2026, que traz a primeira e a última vez em cada atividade, não todas as jogadas. O valor exato pode ser cerca de 1 ponto maior."
      },
      "status": "medido",
-     "aproximado": false,
+     "aproximado": true,
      "motivo": "1º semestre: jogadas não disponíveis na API.",
      "unidade": "%",
      "tipo": "por_escola",
@@ -2725,9 +2728,23 @@
    ]
   },
   "feedback_professores": {
-   "valor": null,
-   "status": "pendente",
-   "motivo": "Formulário de avaliação dos educadores do 2º semestre ainda não aplicado."
+   "status": "medido",
+   "fonte": "Formulário de avaliação dos educadores do 2º semestre (planilha de 14/12/2026)",
+   "respostas": 7,
+   "professores_com_turma": 8,
+   "satisfacao_media": 4.4,
+   "nota_10": 6,
+   "nota_7": 1,
+   "uso_trilha_completa": 5,
+   "uso_talvez": 2,
+   "dificuldades_empatadas": {
+    "n": 4,
+    "itens": [
+     "problemas de login",
+     "internet fraca",
+     "falta de computador"
+    ]
+   }
   }
  },
  "enquetes": {
@@ -3596,12 +3613,12 @@
    },
    {
     "semana": "07/09",
-    "estudantes_ativos": 85,
+    "estudantes_ativos": 86,
     "chegaram_ao_final_acum": 0
    },
    {
     "semana": "14/09",
-    "estudantes_ativos": 82,
+    "estudantes_ativos": 81,
     "chegaram_ao_final_acum": 0
    },
    {
@@ -3611,12 +3628,12 @@
    },
    {
     "semana": "28/09",
-    "estudantes_ativos": 28,
+    "estudantes_ativos": 29,
     "chegaram_ao_final_acum": 4
    },
    {
     "semana": "05/10",
-    "estudantes_ativos": 11,
+    "estudantes_ativos": 10,
     "chegaram_ao_final_acum": 6
    },
    {
@@ -3641,13 +3658,13 @@
    },
    {
     "semana": "09/11",
-    "estudantes_ativos": 148,
+    "estudantes_ativos": 150,
     "chegaram_ao_final_acum": 93
    },
    {
     "semana": "16/11",
-    "estudantes_ativos": 65,
-    "chegaram_ao_final_acum": 119
+    "estudantes_ativos": 64,
+    "chegaram_ao_final_acum": 120
    },
    {
     "semana": "23/11",
