@@ -500,7 +500,7 @@ CH.cicloLinha=()=>{const X=KS.map(k=>cic[k].nome.replace(' 2026',''));
     series:S.map(([n,f,col,pos])=>({name:n,type:'line',data:KS.map((k,i)=>{const v=f(k),o=f===S[0][1]?S[1][1](k):S[0][1](k);return {value:v,label:{position:i===0?(v>=o?[10,-22]:[10,10]):(v>=o?'top':'bottom')}};}),symbol:'circle',symbolSize:12,lineStyle:{color:col,width:3},itemStyle:{color:col,borderColor:'#fff',borderWidth:2},
       label:{show:true,position:pos,distance:10,color:col===C.cyan?C.cyanD:C.navy,fontWeight:700,fontSize:12,formatter:p=>pc(p.value,1)}}))};};
 CH.metaDonut=ch=>{const W=ch?ch.getWidth():900,R=Math.min(115,Math.floor(W/6)-6),cel=W<560&&window.matchMedia('(max-width:768px)').matches,rad=cel?[Math.round(R*.76),R]:['36%','48%'],fv=cel?14:19;return {tooltip:{trigger:'item',formatter:p=>p.data.tip||''},
-  series:[{...c1,cor:CIC.s1},{...c2,cor:CIC.s2},{nome:'Total 2026',meta:T26.meta,inscritos:T26.inscritos,atingimento_meta:T26.atingimento,cor:C.mag}].map((c,i)=>{const a=c.atingimento_meta,ok=a!=null,col=c.cor;
+  series:[{...c1,cor:CIC.s1},{...c2,cor:CIC.s2},{nome:'Total 2026',meta:T26.meta,inscritos:T26.seedf,atingimento_meta:T26.atingimento,cor:C.mag}].map((c,i)=>{const a=c.atingimento_meta,ok=a!=null,col=c.cor;
     const nm=c.nome.replace(' Semestre 2026',' semestre');
     const lab={show:true,position:'center',formatter:ok?`{v|${pc(a)}}\n{n|${nm}}`:`{p|meta pendente}\n{n|${nm}}`,
       rich:{v:{fontSize:fv,fontWeight:700,color:C.navy,fontFamily:'Poppins, sans-serif'},n:{fontSize:cel?9:11,color:C.muted,padding:[cel?3:5,0,0,0],fontFamily:'Poppins, sans-serif'},p:{fontSize:12,fontWeight:600,color:C.muted,fontFamily:'Poppins, sans-serif'}}};
@@ -600,7 +600,7 @@ const DIM1=PUB.itf_dimensoes;
 const DIMB=[...DIM1.itens.map(x=>({l:x.dimensao,a:x.pre,b:x.pos})),{l:'ITF geral',a:Math.round((F.s1.itf.pre/25+1)*100)/100,b:Math.round((F.s1.itf.pos/25+1)*100)/100,g:true}];
 const n15=v=>nf(v,2);
 const crescRows=fb=>[['Inscritos','inscritos'],['Iniciaram a trilha','engajados'],['Concluíram','concluintes']].map(([l,k])=>({l,a:cic.piloto[k],b:fb(k)})).map(x=>Object.assign(x,{g:Math.round((x.b-x.a)/x.a*100)}));
-const CRESC=crescRows(k=>c1[k]), CRESC26=crescRows(k=>c1[k]+c2[k]);
+const CRESC=crescRows(k=>c1[k]), CRESC26=crescRows(k=>c1[k]+c2[k]+E.cvp[k]);
 function crescOpt(R,nomeB,ch,pctNaBarra=true){const mx=Math.max(...R.map(x=>x.b)),nar=ch&&ch.getWidth()<560;
   return {grid:{left:nar?118:170,right:nar?44:64,top:34,bottom:24},legend:{top:0,left:0,data:['Piloto',nomeB]},
     tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:ps=>{const x=R[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Piloto: ${nf(x.a)}<br>${nomeB}: ${nf(x.b)}<br>Crescimento: +${nf(x.b-x.a)} (+${nf(x.g)}%)`;}},
@@ -614,7 +614,7 @@ function crescOpt(R,nomeB,ch,pctNaBarra=true){const mx=Math.max(...R.map(x=>x.b)
       {name:nomeB,type:'scatter',symbolSize:14,itemStyle:{color:C.oraD},data:R.map((x,i)=>[x.b,i]),z:5,
         label:{show:true,position:'right',distance:8,color:C.oraD,fontWeight:700,fontSize:11.5,formatter:p=>nf(p.value[0])}}]};}
 CH.crescS1=ch=>crescOpt(CRESC,'1º semestre 2026',ch);
-CH.cresc26=ch=>crescOpt(CRESC26,'2026 (1º + 2º semestre)',ch,false);
+CH.cresc26=ch=>crescOpt(CRESC26,'2026 (1º e 2º semestre + CVP)',ch,false);
 CH.itfDimS1=ch=>grouped(DIMB.map(x=>ch&&ch.getWidth()<560?({Conhecimento:'Conhec.',Comportamento:'Comport.',Planejamento:'Planej.'}[x.l]||x.l):x.l),[{name:'Antes da trilha',color:C.antes,lblColor:C.muted,data:DIMB.map(x=>L2P(x.a))},
   {name:'Depois da trilha',color:C.cyan,data:DIMB.map(x=>({value:L2P(x.b),itemStyle:{color:x.g?C.navy:C.cyan}}))}],
   {min:50,max:80,fmt:v=>pc(v,1),tip:ps=>{const x=DIMB[ps[0].dataIndex];return `<b>${esc(x.l)}</b><br>Antes: ${pc(L2P(x.a),1)} (${n15(x.a)} na escala de 1 a 5)<br>Depois: ${pc(L2P(x.b),1)} (${n15(x.b)} na escala de 1 a 5)<br>N ${DIM1.n_pre} antes e ${DIM1.n_pos} depois`;}});
@@ -706,32 +706,32 @@ const DESTAQUES=[
   {n:pc(J.so_t1.familia.pct),f:'conversaram sobre dinheiro com a família',s:`depois da trilha (T1) · ${nf(J.so_t1.familia.n)} estudantes dos dois semestres`,c:C.mag,t:C.magD,
    tip:'O aprendizado chega em casa: sinal de que o aprendizado se espalha (resultado 6).'}];
 const META_SOMA=sum(KS.map(k=>cic[k].meta||0)), PART_ESC=sum(KS.map(k=>cic[k].escolas||0)), INSC=sum(KS.map(k=>cic[k].inscritos));
-/* Recorte principal = 2026 (1º + 2º semestre). O Piloto aconteceu em 2025 e entra só na trajetória do programa. */
-const K26=['s1','s2'], T26={inscritos:sum(K26.map(k=>cic[k].inscritos)),engajados:sum(K26.map(k=>cic[k].engajados)),concluintes:sum(K26.map(k=>cic[k].concluintes)),
+/* Recorte principal = 2026 (1º + 2º semestre da SEEDF + turma CVP, somada a pedido da equipe em 20/12/2026). A % da meta usa só a SEEDF, porque a meta de 1.000 não incluía a CVP. O Piloto aconteceu em 2025 e entra só na trajetória do programa. */
+const K26=['s1','s2'], T26={seedf:sum(K26.map(k=>cic[k].inscritos)),inscritos:sum(K26.map(k=>cic[k].inscritos))+E.cvp.inscritos,engajados:sum(K26.map(k=>cic[k].engajados))+E.cvp.engajados,concluintes:sum(K26.map(k=>cic[k].concluintes))+E.cvp.concluintes,
   meta:sum(K26.map(k=>cic[k].meta)),participacoes:sum(K26.map(k=>cic[k].escolas)),escolas:ac.escolas_distintas_1s_2s,turmas:ac.turmas_soma};
-T26.ativacao=T26.engajados/T26.inscritos*100; T26.conclusao=T26.concluintes/T26.inscritos*100; T26.atingimento=T26.inscritos/T26.meta*100;
+T26.ativacao=T26.engajados/T26.inscritos*100; T26.conclusao=T26.concluintes/T26.inscritos*100; T26.atingimento=T26.seedf/T26.meta*100;
 $('#p-visao').innerHTML=wrap(`
   <div class="kpis">
-    ${kpi({label:'Inscrições em 2026',val:T26.inscritos,sub:`${pc(T26.atingimento)} da meta de ${nf(T26.meta)}`,tip:`1º semestre ${nf(c1.inscritos)} + 2º semestre ${nf(c2.inscritos)}. Quem participou dos dois semestres conta duas vezes. O Piloto (2025) aparece só na trajetória do programa. A turma CVP (${nf(E.cvp.inscritos)} inscritos, em andamento) fica separada e não entra nesses totais.`})}
-    ${kpi({label:'Iniciaram a trilha em 2026',val:T26.engajados,color:C.cyan,sub:`${pc(T26.ativacao)} das inscrições`,tip:`1º semestre ${nf(c1.engajados)} + 2º semestre ${nf(c2.engajados)}`})}
-    ${kpi({label:'Concluíram em 2026',val:T26.concluintes,color:C.ora,sub:`${pc(T26.conclusao,1)} das inscrições`,tip:`1º semestre ${nf(c1.concluintes)} + 2º semestre ${nf(c2.concluintes)}`})}
-    ${kpi({label:'Escolas em 2026',val:ac.escolas_distintas_1s_2s,color:C.mag,sub:`${nf(ac.turmas_soma)} turmas em 2026`,tip:`Escolas diferentes no 1º e no 2º semestre (${nf(c1.escolas)} + ${nf(c2.escolas)} = ${nf(T26.participacoes)} participações; algumas escolas participaram dos dois). O Piloto (2025, ${ac.escolas_por_ciclo.piloto} escolas) não entra.`})}
+    ${kpi({label:'Inscrições em 2026',val:T26.inscritos,sub:`SEEDF ${nf(T26.seedf)} + CVP ${nf(E.cvp.inscritos)}`,tip:`1º semestre ${nf(c1.inscritos)} + 2º semestre ${nf(c2.inscritos)} + CVP ${nf(E.cvp.inscritos)}. A SEEDF atingiu ${pc(T26.atingimento)} da meta de ${nf(T26.meta)}; a meta não incluía a CVP. Quem participou dos dois semestres conta duas vezes. O Piloto (2025) aparece só na trajetória do programa. Dados da SEEDF de ${esc(meta.data_referencia)} e da CVP de ${esc(E.cvp.data_referencia)}.`})}
+    ${kpi({label:'Iniciaram a trilha em 2026',val:T26.engajados,color:C.cyan,sub:`${pc(T26.ativacao)} das inscrições`,tip:`1º semestre ${nf(c1.engajados)} + 2º semestre ${nf(c2.engajados)} + CVP ${nf(E.cvp.engajados)}`})}
+    ${kpi({label:'Concluíram em 2026',val:T26.concluintes,color:C.ora,sub:`${pc(T26.conclusao,1)} das inscrições`,tip:`1º semestre ${nf(c1.concluintes)} + 2º semestre ${nf(c2.concluintes)} + CVP ${nf(E.cvp.concluintes)}`})}
+    ${kpi({label:'Escolas em 2026',val:ac.escolas_distintas_1s_2s,color:C.mag,sub:`${nf(ac.turmas_soma)} turmas da SEEDF em 2026`,tip:`Escolas diferentes no 1º e no 2º semestre (${nf(c1.escolas)} + ${nf(c2.escolas)} = ${nf(T26.participacoes)} participações; algumas escolas participaram dos dois). O Piloto (2025, ${ac.escolas_por_ciclo.piloto} escolas) não entra.`})}
   </div>
   <h2 class="sec"><i data-lucide="calendar-check"></i>Resultados de 2026 · 1º e 2º semestre</h2>
-  <p class="motivo" style="font-size:13px;margin:-6px 0 16px">Recorte usado no relatório da SEEDF e na prestação de contas do ano. Não inclui o Piloto (2025) nem a turma CVP.</p>
+  <p class="motivo" style="font-size:13px;margin:-6px 0 16px">Inscrições, quem iniciou e quem concluiu somam a SEEDF (1º e 2º semestre) e a turma CVP (${nf(E.cvp.inscritos)} inscritos, ${nf(E.cvp.engajados)} iniciaram e ${nf(E.cvp.concluintes)} concluíram, ainda em andamento). Só a SEEDF: ${nf(T26.seedf)} inscrições, ${nf(T26.engajados-E.cvp.engajados)} iniciaram e ${nf(T26.concluintes-E.cvp.concluintes)} concluíram. Meta, escolas, turmas e formulários são só da SEEDF. Não inclui o Piloto (2025).</p>
   <div class="grid wide">
     ${card({t:[['R3'],['R4'],['R6']],name:'Destaques do impacto',title:`${nf(T26.inscritos)} inscrições em 2026; entre os ${nf(J.n_t1)} que responderam o formulário final, 8 em cada 10 dizem ter mudado hábitos financeiros`,sub:'Principais resultados dos formulários de avaliação · passe o mouse para ver a explicação e clique para ver os detalhes',chart:false,
       body:`<div class="tiles t2 t3">${DESTAQUES.map(d=>`<button class="tile imp" data-ir="tdm" data-tippy-content="${attr(d.tip+'<br><br>Clique para ver na aba Impacto Social.')}"><span class="n" style="color:${d.t}">${d.n}</span><span class="l">${d.f}</span><span class="src">${d.s}</span></button>`).join('')}</div>`,
       insight:'Depois da trilha, mais estudantes dizem planejar, guardar e levar o assunto para casa.'})}
   </div>
   <div class="grid">
-    ${card({name:'Estrutura de 2026',title:`${nf(T26.inscritos)} inscrições, ${nf(T26.concluintes)} concluintes e ${nf(T26.escolas)} escolas em 2026`,sub:'1º semestre + 2º semestre de 2026',chart:false,
+    ${card({name:'Estrutura de 2026',title:`${nf(T26.inscritos)} inscrições, ${nf(T26.concluintes)} concluintes e ${nf(T26.escolas)} escolas em 2026`,sub:'SEEDF (1º e 2º semestre de 2026) + turma CVP',chart:false,
       body:`<div class="tiles">${tile(nf(T26.inscritos),'Inscrições',C.navy)}${tile(nf(T26.engajados),'Iniciaram a trilha',C.cyanD)}${tile(nf(T26.concluintes),'Concluíram',C.oraD)}
-      ${tile(nf(T26.meta),`Meta · ${pc(T26.atingimento)} atingida`,C.magD)}${tile(nf(T26.escolas),`Escolas diferentes · ${nf(T26.participacoes)} participações`,C.navy)}${tile(nf(T26.turmas),'Turmas',C.navyL)}</div>
-      <p class="motivo" style="margin-top:10px">Meta: ${nf(c1.meta)} + ${nf(c2.meta)}. Escolas: ${nf(c1.escolas)} no 1º semestre e ${nf(c2.escolas)} no 2º, ${nf(T26.participacoes)} participações; como algumas escolas participaram dos dois semestres, são ${nf(T26.escolas)} escolas diferentes. Turmas: ${nf(c1.turmas)} + ${nf(c2.turmas)}.</p>`,
-      insight:`Em 2026, o Saldo+ teve ${nf(T26.inscritos)} inscrições para uma meta de ${nf(T26.meta)} (${pc(T26.atingimento)} da meta). ${nf(T26.engajados)} estudantes iniciaram a trilha e ${nf(T26.concluintes)} concluíram, ${pc(T26.conclusao,1)} das inscrições.`})}
-    ${card({name:'Meta x realizado em 2026',title:`Os dois semestres superaram a meta: ${pc(T26.atingimento)} em 2026`,sub:'Inscritos em relação à meta de inscritos',body:chart('metaDonut','h240'),
-      insight:`O 1º semestre chegou a ${pc(c1.atingimento_meta)} da meta e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}). No ano, foram ${nf(T26.inscritos)} inscrições para uma meta de ${nf(T26.meta)}.`})}
+      ${tile(nf(T26.meta),`Meta da SEEDF · ${pc(T26.atingimento)} atingida`,C.magD)}${tile(nf(T26.escolas),`Escolas diferentes · ${nf(T26.participacoes)} participações`,C.navy)}${tile(nf(T26.turmas),'Turmas da SEEDF',C.navyL)}</div>
+      <p class="motivo" style="margin-top:10px">Inscrições: SEEDF ${nf(T26.seedf)} + CVP ${nf(E.cvp.inscritos)}. Meta: ${nf(c1.meta)} + ${nf(c2.meta)}, sem a CVP. Escolas: ${nf(c1.escolas)} no 1º semestre e ${nf(c2.escolas)} no 2º, ${nf(T26.participacoes)} participações; como algumas escolas participaram dos dois semestres, são ${nf(T26.escolas)} escolas diferentes. Turmas: ${nf(c1.turmas)} + ${nf(c2.turmas)}.</p>`,
+      insight:`Em 2026, o Saldo+ teve ${nf(T26.inscritos)} inscrições, somando SEEDF e CVP. Só na SEEDF foram ${nf(T26.seedf)}, para uma meta de ${nf(T26.meta)} (${pc(T26.atingimento)} da meta). ${nf(T26.engajados)} estudantes iniciaram a trilha e ${nf(T26.concluintes)} concluíram, ${pc(T26.conclusao,1)} das inscrições.`})}
+    ${card({name:'Meta x realizado em 2026',title:`Os dois semestres superaram a meta: ${pc(T26.atingimento)} em 2026`,sub:'Inscritos da SEEDF em relação à meta de inscritos · a meta não incluía a CVP',body:chart('metaDonut','h240'),
+      insight:`O 1º semestre chegou a ${pc(c1.atingimento_meta)} da meta e o 2º semestre a ${pc(c2.atingimento_meta)} (${nf(c2.inscritos)} inscritos para uma meta de ${nf(c2.meta)}). No ano, a SEEDF teve ${nf(T26.seedf)} inscrições para uma meta de ${nf(T26.meta)}.`})}
   </div>
   <div class="grid wide">
     ${card({t:[['R3'],['R6','6.1']],name:'O que os estudantes passaram a fazer',title:`Entre os ${nf(J.n_t1)} que responderam o formulário final, cerca de 8 em cada 10 mudaram hábitos, e metade levou o assunto para casa`,sub:`% que respondeu "sim" no Formulário Final (T1) · ${nf(J.n_t1)} estudantes do 1º e do 2º semestre juntos`,body:chart('fazer','h320')+leg([[C.cyan,'hábitos financeiros'],[C.ora,'levaram o aprendizado para casa (resultado 6)']]),
@@ -739,8 +739,8 @@ $('#p-visao').innerHTML=wrap(`
   </div>
   <h2 class="sec"><i data-lucide="trending-up"></i>Trajetória do programa · 2025–2026</h2>
   <p class="motivo" style="font-size:13px;margin:-6px 0 16px">Leitura histórica: Piloto (2025), 1º e 2º semestre de 2026 lado a lado. O Piloto é a linha de base; os números desta seção não devem ser somados como resultado de 2026.</p>
-  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`De ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)} inscritos e de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)} concluintes`,sub:'Cada barra vai do número do Piloto (azul) à soma do 1º e do 2º semestre de 2026 (laranja)',body:chart('cresc26','h240'),
-    insight:`Somando os dois semestres de 2026, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. O Piloto foi pequeno (${nf(CRESC26[2].a)} concluintes), e 2026 soma dois semestres: por isso o crescimento em % fica muito alto e não deve ser lido como ganho de eficiência. Para comparar eficiência, veja as taxas de ativação, conclusão e retenção.`})}</div>
+  <div class="grid wide">${card({name:'Crescimento absoluto: Piloto → 2026',title:`De ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)} inscritos e de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)} concluintes`,sub:'Cada barra vai do número do Piloto (azul) à soma de 2026: 1º e 2º semestre da SEEDF + CVP (laranja)',body:chart('cresc26','h240'),
+    insight:`Somando os dois semestres de 2026 e a CVP, os inscritos foram de ${nf(CRESC26[0].a)} para ${nf(CRESC26[0].b)}, os que iniciaram a trilha de ${nf(CRESC26[1].a)} para ${nf(CRESC26[1].b)} e os concluintes de ${nf(CRESC26[2].a)} para ${nf(CRESC26[2].b)}. O Piloto foi pequeno (${nf(CRESC26[2].a)} concluintes), e 2026 soma dois semestres e a CVP: por isso o crescimento em % fica muito alto e não deve ser lido como ganho de eficiência. Para comparar eficiência, veja as taxas de ativação, conclusão e retenção.`})}</div>
   <div class="grid">
     ${card({name:'Inscritos, iniciaram e concluíram por ciclo',title:'O 2º semestre teve menos inscritos e uma taxa de conclusão maior',sub:'Inscritos, estudantes que iniciaram e concluintes por ciclo · traço magenta = meta de inscritos',body:chart('ciclosVolume','h320'),
       insight:`O 1º semestre reuniu o maior volume (${nf(c1.inscritos)} inscritos). O 2º semestre, com menos escolas, teve ${nf(c2.concluintes)} concluintes, contra ${nf(c1.concluintes)} no 1º.`})}
@@ -755,7 +755,7 @@ $('#p-visao').innerHTML=wrap(`
     ${card({name:'Comparativo entre os ciclos',title:'O 2º semestre tem as maiores taxas; o 1º, o maior volume',sub:'Cada linha compara os três ciclos num indicador · a barra mais longa é o maior valor daquela linha',body:cmpChart(),
       insight:'Nota do 1º semestre e regionais: números publicados no relatório do 1º semestre. "Pendente" = dado ainda não registrado. As notas médias dos dois semestres têm bases diferentes e não devem ser comparadas diretamente.'})}
   </div>
-  <div class="note"><b>Em resumo:</b> em 2026, o Saldo+ teve ${nf(T26.inscritos)} inscrições em ${nf(T26.escolas)} escolas (${pc(T26.atingimento)} da meta), ${nf(T26.engajados)} estudantes iniciaram a trilha e ${nf(T26.concluintes)} concluíram. Na trajetória desde o Piloto de 2025, a ativação subiu a cada ciclo, de ${pc(cic.piloto.ativacao)} para ${pc(c2.ativacao)} no 2º semestre.</div>`);
+  <div class="note"><b>Em resumo:</b> em 2026, o Saldo+ teve ${nf(T26.inscritos)} inscrições, somando ${nf(T26.escolas)} escolas da SEEDF e a turma CVP, ${nf(T26.engajados)} estudantes iniciaram a trilha e ${nf(T26.concluintes)} concluíram. Na trajetória desde o Piloto de 2025, a ativação subiu a cada ciclo, de ${pc(cic.piloto.ativacao)} para ${pc(c2.ativacao)} no 2º semestre.</div>`);
 
 /* ---------- 2. 1º Semestre ---------- */
 const nF=s1.turmas.map(t=>faixa(t.ativacao)).reduce((a,f)=>(a[f]++,a),[0,0,0]);
@@ -916,7 +916,7 @@ $('#p-s2').innerHTML=wrap(`
   <div class="note"><b>Em resumo:</b> o 2º semestre de 2026 teve ${nf(t2.inscritos)} inscritos em ${c2.escolas} escolas, acima da meta de ${nf(c2.meta)}. Dois em cada três começaram a trilha e ${nf(t2.concluintes)} concluíram os 20 módulos, com nota média de ${pc(t2.nota_media)} na plataforma. ${esc(top3[0])}, ${esc(top3[1])} e ${esc(top3[2])} formam o pódio.</div>
   </div>
   <div id="s2-cvp" data-grupo="cvp" hidden>${(NUM=0,'')}
-  <p class="motivo" style="font-size:13.5px;margin:0 0 16px">Turma da CVP na Trilha Saldo+, ainda em andamento. Dados de ${esc(cvp.data_referencia)}. Ela fica separada da SEEDF e <b>não entra</b> nos ${nf(t2.inscritos)} inscritos do 2º semestre nem no total de 2026.</p>
+  <p class="motivo" style="font-size:13.5px;margin:0 0 16px">Turma da CVP na Trilha Saldo+, ainda em andamento. Dados de ${esc(cvp.data_referencia)}. Ela <b>não entra</b> nos ${nf(t2.inscritos)} inscritos da SEEDF no 2º semestre, mas é somada ao total de 2026 na Visão Geral.</p>
   <div class="kpis">
     ${kpi({label:'Inscritos',val:cvp.inscritos,sub:'estudantes da turma CVP',tip:esc(cvp.obs)})}
     ${kpi({label:'Ativação',val:cvp.ativacao,dec:1,suf:'%',color:C.cyan,sub:`${nf(cvp.engajados)} iniciaram a trilha`,tip:'Ativação = quem iniciou a trilha ÷ inscritos'})}
@@ -1184,7 +1184,7 @@ $('#p-tdm').innerHTML=wrap(`
     <div class="elo" style="--sc:${C.oraB};--st:${C.oraD}"><h4><i data-lucide="activity"></i>Atividades</h4><ul>
       <li>Trilha com <b>${MODS.length}</b> módulos</li><li>Rodas de Apoio e Mentoria Coletiva</li><li>Atividade Multiplicadora (<b>${nf(E.multiplicacao.estudantes_com_registro)}</b> registros)</li><li><b>${nf(MOB.escolas_visitadas)}</b> visitas às escolas</li><li>Formulários antes e depois da trilha</li></ul></div>
     <div class="elo" style="--sc:${C.navy};--st:${C.navy}"><h4><i data-lucide="package-check"></i>Produtos</h4>
-      <div class="pn"><span class="big">${nf(T26.inscritos)}</span> inscrições em 2026</div><div class="pn"><span class="big">${nf(T26.engajados)}</span> iniciaram a trilha</div><div class="pn"><span class="big">${nf(T26.concluintes)}</span> concluíram</div><div class="pn"><span class="big">${pc(c2.ativacao)}</span> de ativação no 2º sem</div></div>
+      <div class="pn"><span class="big">${nf(T26.inscritos)}</span> inscrições em 2026 (SEEDF + CVP)</div><div class="pn"><span class="big">${nf(T26.engajados)}</span> iniciaram a trilha</div><div class="pn"><span class="big">${nf(T26.concluintes)}</span> concluíram</div><div class="pn"><span class="big">${pc(c2.ativacao)}</span> de ativação no 2º sem</div></div>
     <div class="elo" style="--sc:${C.cyan};--st:${C.cyanD}"><h4><i data-lucide="lightbulb"></i>Resultados</h4><div class="rlist">${['R1','R2','R3','R4','R5','R6'].map(rlink).join('')}</div></div>
     <div class="elo" style="--sc:${C.mag};--st:${C.magD}"><h4><i data-lucide="sparkles"></i>Impacto</h4><div class="rlist">${['R7','R8','R9'].map(rlink).join('')}</div></div>
   </div>
