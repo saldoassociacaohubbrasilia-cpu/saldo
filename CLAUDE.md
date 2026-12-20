@@ -12,7 +12,7 @@ Se esses arquivos mudarem, eles valem mais que o resumo abaixo. Nesse caso, avis
 
 ## O programa
 - Educação financeira gamificada para estudantes do ensino médio da rede pública do DF (SEEDF), na plataforma Ludos Pro.
-- Trilha Saldo+ = CourseId 41. CVP Trilha Saldo+ = CourseId 45 (fica em bloco separado). Trilha Pocket = CourseId 43 (NUNCA entra).
+- Trilha Saldo+ = CourseId 41. CVP Trilha Saldo+ = CourseId 45 (tem visão própria na aba 2º Semestre; ver a regra da CVP em "Regras de dados"). Trilha Pocket = CourseId 43 (NUNCA entra).
 - Ciclos: Piloto, 1º Semestre 2026 e 2º Semestre 2026.
 - No Saldo+, "professor" e "multiplicador" são a mesma coisa: o ponto focal da escola.
 
@@ -72,6 +72,9 @@ R6. Jovens como multiplicadores (ODS 4.7)
 - Alternativas Likert são normalizadas pelo número inicial ("4 – Concordo" e "4 – Concordo." são a mesma resposta).
 - Indicador calculado por aproximação leva o selo "indicador aproximado", com uma linha explicando o motivo.
 - Nunca invente número. Dado que falta aparece no card com o selo "dado pendente" e o motivo. O indicador nunca é escondido.
+- CVP: a turma aparece no botão "CVP" da aba 2º Semestre e é somada ao total de 2026 na Visão Geral (inscrições, iniciaram e concluíram). Fica fora da meta, das escolas, das turmas, dos rankings, dos formulários da SEEDF e dos números do 2º semestre da SEEDF. Mostrar sempre a conta separada (SEEDF + CVP). Com poucas respostas, usar "3 de 4" em vez de percentual. Atualização: dashboard/atualizar_cvp.py com o relatório geral da CVP, que tem nomes e logins e nunca pode ficar na pasta do projeto nem ir para o git.
+- Horário da Ludos: a API e o export de enquetes gravam em UTC (3 horas a mais). Converter para o horário de Brasília (UTC−3) antes de qualquer conta com hora ou data. Os CSVs exportados pelo painel da Ludos (Usuarios e TurmasCompleto) já vêm em horário de Brasília.
+- Engajamento espontâneo (2.3) = quem jogou no sábado ou domingo, ou em dia útil antes das 7h ou a partir das 19h (horário de Brasília) ÷ engajados. No 2º semestre = cerca de 28%, com o selo "indicador aproximado" até a próxima extração. O valor antigo, 45,6%, estava errado por causa do fuso e não pode voltar.
 - API Ludos: os relatórios não têm paginação (devolvem tudo numa chamada); cota estourada = erro 403. A chave fica só no .env do saldo_backend.
 - Dados pessoais: nada de e-mail ou login no dashboard; nos rankings, só o primeiro nome e a inicial do sobrenome; frases de estudantes sempre anônimas.
 
