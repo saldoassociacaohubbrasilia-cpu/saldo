@@ -87,7 +87,7 @@ R6. Jovens como multiplicadores (ODS 4.7)
 
 ## Identidade visual
 - Paleta: navy #002364 (principal), ciano #00B4AA, magenta #FC027D, laranja #EC8322. Fonte Poppins.
-- Faixa de "maisinhos" (+) no topo, padrão do dashboard "Saldo+ CVP 46".
+- Sem a faixa de "maisinhos" (+) coloridos no topo e no rodapé: foi retirada a pedido da equipe em 20/12/2026 (parecia confete).
 - Fundo com gradiente suave, cards com efeito vidro leve tingidos na cor do KPI, abas em formato de pílula.
 - Ícones SVG; NUNCA emoji.
 - Rodapé com as fórmulas de Ativação e Retenção, a explicação do ITF, a nota "Indicadores conforme a Matriz de Indicadores do Saldo+, alinhada à Teoria da Mudança" e a fonte com a data da extração.
