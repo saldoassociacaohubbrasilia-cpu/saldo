@@ -164,6 +164,40 @@ cvp = {
     "obs": "Turma em andamento; regra: turma CVP 46, sem equipe, coordenação e contas de teste.",
 }
 
+# Premiação da CVP por faixa de progresso na trilha: só contagens, nunca nomes nem valores (a lista com nomes fica fora do projeto)
+cvp["premiacao"] = {
+    "fonte": "Lista de premiação da turma CVP (dezembro de 2026); contas de teste fora",
+    "estudantes": 15,
+    "criterio": "progresso na trilha",
+    "faixas": [
+        {
+            "faixa": "Até 25% da trilha",
+            "estudantes": 10,
+            "pct": 66.7
+        },
+        {
+            "faixa": "De 26% a 50%",
+            "estudantes": 1,
+            "pct": 6.7
+        },
+        {
+            "faixa": "De 51% a 75%",
+            "estudantes": 0,
+            "pct": 0.0
+        },
+        {
+            "faixa": "De 76% a 99%",
+            "estudantes": 0,
+            "pct": 0.0
+        },
+        {
+            "faixa": "100% · concluíram a trilha",
+            "estudantes": 4,
+            "pct": 26.7
+        }
+    ]
+}
+
 saida = PASTA / "dados_dashboard.json"
 dados = json.loads(saida.read_text(encoding="utf-8"))
 dados["enquetes"]["cvp"] = cvp
